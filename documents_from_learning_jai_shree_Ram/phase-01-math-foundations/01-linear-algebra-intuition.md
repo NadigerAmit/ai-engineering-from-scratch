@@ -146,8 +146,21 @@ Ask yourself: what does NumPy do for you that the scratch version makes you writ
 
 ---
 
+## 8a. Why a big dot product means "same direction"
+
+Learner's first answer: "both vectors are moving in the same direction means same meaning" (partly right).
+
+Corrected explanation:
+
+- **Same direction:** every position has the same sign, so every product `aᵢ × bᵢ` is positive, and they add up to a big total.
+- **Opposite directions:** the signs flip, so the total is negative.
+- **Perpendicular:** the mixed signs cancel to exactly 0.
+- **"Same meaning":** that comes later, with embeddings. Here, "same direction" is just the geometry.
+
+Worked check: `a = [1, 2]`, `c = [1, -2]` gives `1×1 + 2×(-2) = -3`. The signs differ, so the total is negative.
+
 ## 9. Open items
 
-- [ ] Your reasoning sentence for the prediction (why a big total when vectors point the same way).
+- [x] Reasoning for the prediction. Learner's answer: "both vectors are moving in the same direction means same meaning" (partly right). Corrected: same direction means every `aᵢ × bᵢ` is positive, so the products add up. Opposite directions make the sum negative, and perpendicular vectors cancel to 0.
 - [ ] Walk through the `dot` method line by line in `vectors.py`.
 - [ ] Post-quiz from `quiz.json`, and log the score in `LEARNING.md`.
