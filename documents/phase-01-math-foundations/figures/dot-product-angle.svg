@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="320" viewBox="0 0 420 320" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arrowA" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1f6feb"/>
+    </marker>
+    <marker id="arrowB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#d1242f"/>
+    </marker>
+    <marker id="arrowAxis" markerWidth="8" markerHeight="8" refX="6" refY="2" orient="auto">
+      <path d="M0,0 L0,4 L6,2 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect width="420" height="320" fill="#ffffff"/>
+
+  <!-- axes -->
+  <line x1="40" y1="260" x2="330" y2="260" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrowAxis)"/>
+  <line x1="60" y1="290" x2="60" y2="30" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrowAxis)"/>
+  <text x="335" y="264" font-size="13" fill="#57606a">x</text>
+  <text x="66" y="40" font-size="13" fill="#57606a">y</text>
+  <text x="44" y="276" font-size="12" fill="#57606a">origin (0,0)</text>
+
+  <!-- angle arc (45 degrees) -->
+  <path d="M104.7 237.6 A50 50 0 0 0 75.8 212.6" fill="none" stroke="#9a6700" stroke-width="2"/>
+  <text x="112" y="198" font-size="13" fill="#9a6700">θ = 45°</text>
+
+  <!-- vector a = (4, 2) -->
+  <line x1="60" y1="260" x2="220" y2="180" stroke="#1f6feb" stroke-width="3" marker-end="url(#arrowA)"/>
+  <text x="228" y="172" font-size="14" font-weight="bold" fill="#1f6feb">a = (4, 2)</text>
+
+  <!-- vector b = (1, 3) -->
+  <line x1="60" y1="260" x2="100" y2="140" stroke="#d1242f" stroke-width="3" marker-end="url(#arrowB)"/>
+  <text x="106" y="132" font-size="14" font-weight="bold" fill="#d1242f">b = (1, 3)</text>
+
+  <!-- formula box -->
+  <rect x="200" y="200" width="205" height="100" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="212" y="222" font-size="13" fill="#24292f">a · b = 4×1 + 2×3 = 10</text>
+  <text x="212" y="242" font-size="13" fill="#24292f">|a| = √20 ≈ 4.47</text>
+  <text x="212" y="262" font-size="13" fill="#24292f">|b| = √10 ≈ 3.16</text>
+  <text x="212" y="284" font-size="13" fill="#24292f">cos θ = 10 / 14.14 ≈ 0.707</text>
+</svg>
