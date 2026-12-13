@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" role="img" aria-labelledby="fig-independence-rank-title fig-independence-rank-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-independence-rank-title">Dependent vectors fill a line, independent vectors fill a plane</title>
+  <desc id="fig-independence-rank-desc">Left panel: vectors u = [1, 2] and w = [2, 4] lie on the same dashed line through the origin because w = 2u, so the rank is 1. Right panel: vectors a = [2, 1] and b = [1, 2] point in different directions, and their combinations fill the whole plane, so the rank is 2.</desc>
+  <rect x="10" y="10" width="620" height="330" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="32" y="36" font-size="11" letter-spacing="1.2" fill="var(--m-rose-ink, #b0344d)">DEPENDENT: RANK 1</text>
+  <text x="352" y="36" font-size="11" letter-spacing="1.2" fill="var(--m-green-ink, #336b40)">INDEPENDENT: RANK 2</text>
+  <line x1="320" y1="50" x2="320" y2="320" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="70" y1="270" x2="280" y2="270" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="70" y1="270" x2="70" y2="62" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="78" y="290" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">origin</text>
+  <line x1="50" y1="310" x2="180" y2="50" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="70" y1="270" x2="146.4" y2="117.2" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="3"/>
+  <polygon points="150,110 141.6,117.1 149.3,121.0" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <line x1="70" y1="270" x2="106.4" y2="197.2" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="3"/>
+  <polygon points="110,190 101.6,197.1 109.3,201.0" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="118" y="200" font-size="12" font-weight="700" fill="var(--m-blue-ink, #2f5d9a)">u = [1, 2]</text>
+  <text x="158" y="112" font-size="12" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">w = [2, 4] = 2u</text>
+  <text x="32" y="328" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">u and w stay on one line</text>
+  <line x1="390" y1="270" x2="600" y2="270" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="390" y1="270" x2="390" y2="62" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="380" y="290" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">origin</text>
+  <polygon points="390,270 510,210 570,90 450,150" fill="var(--m-blue-fill, #e6edf6)" fill-opacity="0.8" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="390" y1="270" x2="502.8" y2="213.6" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="3"/>
+  <polygon points="510,210 499.0,210.7 502.9,218.4" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <line x1="390" y1="270" x2="446.4" y2="157.2" stroke="var(--m-green-ink, #336b40)" stroke-width="3"/>
+  <polygon points="450,150 441.6,157.1 449.3,161.0" fill="var(--m-green-ink, #336b40)"/>
+  <text x="516" y="214" font-size="12" font-weight="700" fill="var(--m-blue-ink, #2f5d9a)">a = [2, 1]</text>
+  <text x="398" y="124" font-size="12" font-weight="700" fill="var(--m-green-ink, #336b40)">b = [1, 2]</text>
+  <text x="352" y="328" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">c1*a + c2*b reaches every point</text>
+</svg>
