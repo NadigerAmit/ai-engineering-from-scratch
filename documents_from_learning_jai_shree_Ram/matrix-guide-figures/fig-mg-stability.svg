@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 355" role="img" aria-labelledby="fig-mg-stability-title fig-mg-stability-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-mg-stability-title">Repeated multiplication by W shrinks, keeps, or grows a vector depending on |lambda|</title>
+  <desc id="fig-mg-stability-desc">Three plots show h(k+1) = W h(k) for W = r times a 30 degree rotation, starting at (2,0) and running 12 steps. With r = 0.9 the points spiral in toward the origin. With r = 1.0 they stay on a circle of radius 2. With r = 1.1 they spiral out to a radius of about 6.3. The eigenvalues of W have magnitude r.</desc>
+  <rect x="10" y="10" width="620" height="335" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="29" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">|LAMBDA| = 0.9</text>
+  <polygon points="25,46 215,46 215,236 25,236" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="52.14" y1="46" x2="52.14" y2="236" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="187.86" y1="46" x2="187.86" y2="236" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="25" y1="208.86" x2="215" y2="208.86" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="25" y1="73.14" x2="215" y2="73.14" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="120" y1="46" x2="120" y2="236" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="25" y1="141" x2="215" y2="141" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="52.14" y="252" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="120" y="252" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="187.86" y="252" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="21" y="212.86" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="21" y="145" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="21" y="77.14" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <polyline points="147.14,141 141.16,128.79 130.99,121.96 120,121.21 111.1,125.58 106.12,132.99 105.58,141 108.76,147.49 114.16,151.12 120,151.52 124.73,149.2 127.38,145.26 127.67,141" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="147.14" cy="141" r="4" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="141.16" cy="128.79" r="2.6" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="130.99" cy="121.96" r="2.6" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="120" cy="121.21" r="2.6" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="111.1" cy="125.58" r="2.6" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="106.12" cy="132.99" r="2.6" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="105.58" cy="141" r="2.6" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="108.76" cy="147.49" r="2.6" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="114.16" cy="151.12" r="2.6" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="120" cy="151.52" r="2.6" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="124.73" cy="149.2" r="2.6" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="127.38" cy="145.26" r="2.6" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="127.67" cy="141" r="2.6" fill="var(--m-green-ink, #336b40)"/>
+  <rect class="m-knock" x="151.14" y="145.42" width="37" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="153.14" y="155" font-size="11" fill="var(--m-ink, #1a1a1a)">k = 0</text>
+  <rect class="m-knock" x="131.67" y="121.42" width="43.6" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="133.67" y="131" font-size="11" font-weight="700" fill="var(--m-green-ink, #336b40)">k = 12</text>
+  <text x="29" y="276" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">W = 0.9 R(30)</text>
+  <text x="29" y="293" font-size="11" font-weight="700" fill="var(--m-green-ink, #336b40)">shrinks to 0</text>
+  <text x="29" y="310" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">|h(12)| = 0.56</text>
+  <text x="229" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">|LAMBDA| = 1.0</text>
+  <polygon points="225,46 415,46 415,236 225,236" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="252.14" y1="46" x2="252.14" y2="236" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="387.86" y1="46" x2="387.86" y2="236" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="225" y1="208.86" x2="415" y2="208.86" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="225" y1="73.14" x2="415" y2="73.14" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="320" y1="46" x2="320" y2="236" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="225" y1="141" x2="415" y2="141" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="252.14" y="252" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="320" y="252" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="387.86" y="252" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="221" y="212.86" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="221" y="145" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="221" y="77.14" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <polyline points="347.14,141 343.51,127.43 333.57,117.49 320,113.86 306.43,117.49 296.49,127.43 292.86,141 296.49,154.57 306.43,164.51 320,168.14 333.57,164.51 343.51,154.57 347.14,141" fill="none" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="347.14" cy="141" r="4" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <circle cx="343.51" cy="127.43" r="2.6" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <circle cx="333.57" cy="117.49" r="2.6" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <circle cx="320" cy="113.86" r="2.6" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <circle cx="306.43" cy="117.49" r="2.6" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <circle cx="296.49" cy="127.43" r="2.6" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <circle cx="292.86" cy="141" r="2.6" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <circle cx="296.49" cy="154.57" r="2.6" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <circle cx="306.43" cy="164.51" r="2.6" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <circle cx="320" cy="168.14" r="2.6" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <circle cx="333.57" cy="164.51" r="2.6" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <circle cx="343.51" cy="154.57" r="2.6" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <circle cx="347.14" cy="141" r="2.6" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <rect class="m-knock" x="351.14" y="145.42" width="37" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="353.14" y="155" font-size="11" fill="var(--m-ink, #1a1a1a)">k = 0</text>
+  <rect class="m-knock" x="351.14" y="159.42" width="70" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="353.14" y="169" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">and k = 12</text>
+  <text x="229" y="276" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">W = 1.0 R(30)</text>
+  <text x="229" y="293" font-size="11" font-weight="700" fill="var(--m-blue-ink, #2f5d9a)">keeps its size</text>
+  <text x="229" y="310" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">|h(12)| = 2.00</text>
+  <text x="429" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">|LAMBDA| = 1.1</text>
+  <polygon points="425,46 615,46 615,236 425,236" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="452.14" y1="46" x2="452.14" y2="236" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="587.86" y1="46" x2="587.86" y2="236" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="425" y1="208.86" x2="615" y2="208.86" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="425" y1="73.14" x2="615" y2="73.14" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="520" y1="46" x2="520" y2="236" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="425" y1="141" x2="615" y2="141" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="452.14" y="252" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="520" y="252" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="587.86" y="252" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="421" y="212.86" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="421" y="145" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="421" y="77.14" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <polyline points="547.14,141 545.86,126.07 536.42,112.56 520,104.87 500.13,106.58 482.14,119.14 471.91,141 474.19,167.45 490.91,191.39 520,205 555.2,201.97 587.07,179.72 605.19,141" fill="none" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="547.14" cy="141" r="4" fill="var(--m-rose-ink, #b0344d)"/>
+  <circle cx="545.86" cy="126.07" r="2.6" fill="var(--m-rose-ink, #b0344d)"/>
+  <circle cx="536.42" cy="112.56" r="2.6" fill="var(--m-rose-ink, #b0344d)"/>
+  <circle cx="520" cy="104.87" r="2.6" fill="var(--m-rose-ink, #b0344d)"/>
+  <circle cx="500.13" cy="106.58" r="2.6" fill="var(--m-rose-ink, #b0344d)"/>
+  <circle cx="482.14" cy="119.14" r="2.6" fill="var(--m-rose-ink, #b0344d)"/>
+  <circle cx="471.91" cy="141" r="2.6" fill="var(--m-rose-ink, #b0344d)"/>
+  <circle cx="474.19" cy="167.45" r="2.6" fill="var(--m-rose-ink, #b0344d)"/>
+  <circle cx="490.91" cy="191.39" r="2.6" fill="var(--m-rose-ink, #b0344d)"/>
+  <circle cx="520" cy="205" r="2.6" fill="var(--m-rose-ink, #b0344d)"/>
+  <circle cx="555.2" cy="201.97" r="2.6" fill="var(--m-rose-ink, #b0344d)"/>
+  <circle cx="587.07" cy="179.72" r="2.6" fill="var(--m-rose-ink, #b0344d)"/>
+  <circle cx="605.19" cy="141" r="2.6" fill="var(--m-rose-ink, #b0344d)"/>
+  <rect class="m-knock" x="551.14" y="145.42" width="37" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="553.14" y="155" font-size="11" fill="var(--m-ink, #1a1a1a)">k = 0</text>
+  <rect class="m-knock" x="557.59" y="121.42" width="43.6" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="599.19" y="131" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-rose-ink, #b0344d)">k = 12</text>
+  <text x="429" y="276" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">W = 1.1 R(30)</text>
+  <text x="429" y="293" font-size="11" font-weight="700" fill="var(--m-rose-ink, #b0344d)">grows without bound</text>
+  <text x="429" y="310" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">|h(12)| = 6.28</text>
+  <text x="25" y="337" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Backpropagation multiplies by W at every step, so |lambda| decides explode or vanish.</text>
+</svg>

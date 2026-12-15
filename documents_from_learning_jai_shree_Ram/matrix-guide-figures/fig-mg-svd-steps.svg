@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 650" role="img" aria-labelledby="fig-mg-svd-steps-title fig-mg-svd-steps-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-mg-svd-steps-title">Any matrix is a rotation, then an axis stretch, then another rotation</title>
+  <desc id="fig-mg-svd-steps-desc">Four plots follow the unit circle through A = [[3,0],[4,5]] = U S V^T. Step 1: the circle with right singular vectors v1 and v2. Step 2: V^T rotates so v1 and v2 lie on the x and y axes. Step 3: S stretches x by sigma1 = 6.71 and y by sigma2 = 2.24. Step 4: U rotates the ellipse into its final position. The tracked point p moves from (1,0) to (3,4).</desc>
+  <rect x="10" y="10" width="620" height="630" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="30" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">1 INPUT CIRCLE, AXES V1 V2</text>
+  <polygon points="40,42 280,42 280,282 40,282" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="74.29" y1="42" x2="74.29" y2="282" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="245.71" y1="42" x2="245.71" y2="282" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="40" y1="247.71" x2="280" y2="247.71" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="40" y1="76.29" x2="280" y2="76.29" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="160" y1="42" x2="160" y2="282" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="40" y1="162" x2="280" y2="162" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="74.29" y="298" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="160" y="298" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="245.71" y="298" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="36" y="251.71" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="36" y="166" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="36" y="80.29" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <polygon points="177.14,162 177.08,160.51 176.88,159.02 176.56,157.56 176.11,156.14 175.54,154.76 174.85,153.43 174.04,152.17 173.13,150.98 172.12,149.88 171.02,148.87 169.83,147.96 168.57,147.15 167.24,146.46 165.86,145.89 164.44,145.44 162.98,145.12 161.49,144.92 160,144.86 158.51,144.92 157.02,145.12 155.56,145.44 154.14,145.89 152.76,146.46 151.43,147.15 150.17,147.96 148.98,148.87 147.88,149.88 146.87,150.98 145.96,152.17 145.15,153.43 144.46,154.76 143.89,156.14 143.44,157.56 143.12,159.02 142.92,160.51 142.86,162 142.92,163.49 143.12,164.98 143.44,166.44 143.89,167.86 144.46,169.24 145.15,170.57 145.96,171.83 146.87,173.02 147.88,174.12 148.98,175.13 150.17,176.04 151.43,176.85 152.76,177.54 154.14,178.11 155.56,178.56 157.02,178.88 158.51,179.08 160,179.14 161.49,179.08 162.98,178.88 164.44,178.56 165.86,178.11 167.24,177.54 168.57,176.85 169.83,176.04 171.02,175.13 172.12,174.12 173.13,173.02 174.04,171.83 174.85,170.57 175.54,169.24 176.11,167.86 176.56,166.44 176.88,164.98 177.08,163.49" fill="none" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <polygon points="177.14,162 177.08,160.51 176.88,159.02 176.56,157.56 176.11,156.14 175.54,154.76 174.85,153.43 174.04,152.17 173.13,150.98 172.12,149.88 171.02,148.87 169.83,147.96 168.57,147.15 167.24,146.46 165.86,145.89 164.44,145.44 162.98,145.12 161.49,144.92 160,144.86 158.51,144.92 157.02,145.12 155.56,145.44 154.14,145.89 152.76,146.46 151.43,147.15 150.17,147.96 148.98,148.87 147.88,149.88 146.87,150.98 145.96,152.17 145.15,153.43 144.46,154.76 143.89,156.14 143.44,157.56 143.12,159.02 142.92,160.51 142.86,162 142.92,163.49 143.12,164.98 143.44,166.44 143.89,167.86 144.46,169.24 145.15,170.57 145.96,171.83 146.87,173.02 147.88,174.12 148.98,175.13 150.17,176.04 151.43,176.85 152.76,177.54 154.14,178.11 155.56,178.56 157.02,178.88 158.51,179.08 160,179.14 161.49,179.08 162.98,178.88 164.44,178.56 165.86,178.11 167.24,177.54 168.57,176.85 169.83,176.04 171.02,175.13 172.12,174.12 173.13,173.02 174.04,171.83 174.85,170.57 175.54,169.24 176.11,167.86 176.56,166.44 176.88,164.98 177.08,163.49" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.6" stroke-linejoin="round" fill-opacity="0.7"/>
+  <line x1="160" y1="162" x2="168.16" y2="153.84" stroke="var(--m-olive-ink, #515f26)" stroke-width="2.4"/>
+  <polygon points="172.12,149.88 169.25,156.91 165.09,152.75" fill="var(--m-olive-ink, #515f26)"/>
+  <line x1="160" y1="162" x2="151.84" y2="153.84" stroke="var(--m-olive-ink, #515f26)" stroke-width="2.4"/>
+  <polygon points="147.88,149.88 154.91,152.75 150.75,156.91" fill="var(--m-olive-ink, #515f26)"/>
+  <circle cx="177.14" cy="162" r="4" fill="var(--m-plum-ink, #8a3d72)"/>
+  <rect class="m-knock" x="177.55" y="132.87" width="17.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="179.55" y="142.45" font-size="11" font-weight="700" fill="var(--m-olive-ink, #515f26)">v1</text>
+  <rect class="m-knock" x="125.25" y="132.87" width="17.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="140.45" y="142.45" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-olive-ink, #515f26)">v2</text>
+  <rect class="m-knock" x="183.14" y="168.42" width="103" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="185.14" y="178" font-size="11" font-weight="700" fill="var(--m-plum-ink, #8a3d72)">p = (1.00,0.00)</text>
+  <text x="330" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">2 AFTER V^T: AXES ALIGNED</text>
+  <polygon points="340,42 580,42 580,282 340,282" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="374.29" y1="42" x2="374.29" y2="282" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="545.71" y1="42" x2="545.71" y2="282" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="340" y1="247.71" x2="580" y2="247.71" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="340" y1="76.29" x2="580" y2="76.29" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="460" y1="42" x2="460" y2="282" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="340" y1="162" x2="580" y2="162" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="374.29" y="298" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="460" y="298" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="545.71" y="298" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="336" y="251.71" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="336" y="166" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="336" y="80.29" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <polygon points="477.14,162 477.08,160.51 476.88,159.02 476.56,157.56 476.11,156.14 475.54,154.76 474.85,153.43 474.04,152.17 473.13,150.98 472.12,149.88 471.02,148.87 469.83,147.96 468.57,147.15 467.24,146.46 465.86,145.89 464.44,145.44 462.98,145.12 461.49,144.92 460,144.86 458.51,144.92 457.02,145.12 455.56,145.44 454.14,145.89 452.76,146.46 451.43,147.15 450.17,147.96 448.98,148.87 447.88,149.88 446.87,150.98 445.96,152.17 445.15,153.43 444.46,154.76 443.89,156.14 443.44,157.56 443.12,159.02 442.92,160.51 442.86,162 442.92,163.49 443.12,164.98 443.44,166.44 443.89,167.86 444.46,169.24 445.15,170.57 445.96,171.83 446.87,173.02 447.88,174.12 448.98,175.13 450.17,176.04 451.43,176.85 452.76,177.54 454.14,178.11 455.56,178.56 457.02,178.88 458.51,179.08 460,179.14 461.49,179.08 462.98,178.88 464.44,178.56 465.86,178.11 467.24,177.54 468.57,176.85 469.83,176.04 471.02,175.13 472.12,174.12 473.13,173.02 474.04,171.83 474.85,170.57 475.54,169.24 476.11,167.86 476.56,166.44 476.88,164.98 477.08,163.49" fill="none" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <polygon points="472.12,174.12 473.13,173.02 474.04,171.83 474.85,170.57 475.54,169.24 476.11,167.86 476.56,166.44 476.88,164.98 477.08,163.49 477.14,162 477.08,160.51 476.88,159.02 476.56,157.56 476.11,156.14 475.54,154.76 474.85,153.43 474.04,152.17 473.13,150.98 472.12,149.88 471.02,148.87 469.83,147.96 468.57,147.15 467.24,146.46 465.86,145.89 464.44,145.44 462.98,145.12 461.49,144.92 460,144.86 458.51,144.92 457.02,145.12 455.56,145.44 454.14,145.89 452.76,146.46 451.43,147.15 450.17,147.96 448.98,148.87 447.88,149.88 446.87,150.98 445.96,152.17 445.15,153.43 444.46,154.76 443.89,156.14 443.44,157.56 443.12,159.02 442.92,160.51 442.86,162 442.92,163.49 443.12,164.98 443.44,166.44 443.89,167.86 444.46,169.24 445.15,170.57 445.96,171.83 446.87,173.02 447.88,174.12 448.98,175.13 450.17,176.04 451.43,176.85 452.76,177.54 454.14,178.11 455.56,178.56 457.02,178.88 458.51,179.08 460,179.14 461.49,179.08 462.98,178.88 464.44,178.56 465.86,178.11 467.24,177.54 468.57,176.85 469.83,176.04 471.02,175.13" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.6" stroke-linejoin="round" fill-opacity="0.7"/>
+  <line x1="460" y1="162" x2="471.54" y2="162" stroke="var(--m-olive-ink, #515f26)" stroke-width="2.4"/>
+  <polygon points="477.14,162 470.14,164.94 470.14,159.06" fill="var(--m-olive-ink, #515f26)"/>
+  <line x1="460" y1="162" x2="460" y2="150.46" stroke="var(--m-olive-ink, #515f26)" stroke-width="2.4"/>
+  <polygon points="460,144.86 462.94,151.86 457.06,151.86" fill="var(--m-olive-ink, #515f26)"/>
+  <circle cx="472.12" cy="174.12" r="4" fill="var(--m-plum-ink, #8a3d72)"/>
+  <rect class="m-knock" x="483.57" y="147.42" width="17.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="485.57" y="157" font-size="11" font-weight="700" fill="var(--m-olive-ink, #515f26)">e1</text>
+  <rect class="m-knock" x="439.8" y="126.85" width="17.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="455" y="136.43" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-olive-ink, #515f26)">e2</text>
+  <rect class="m-knock" x="478.12" y="180.54" width="109.6" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="480.12" y="190.12" font-size="11" font-weight="700" fill="var(--m-plum-ink, #8a3d72)">p = (0.71,-0.71)</text>
+  <text x="30" y="319" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">3 AFTER S: STRETCHED</text>
+  <polygon points="40,327 280,327 280,567 40,567" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="74.29" y1="327" x2="74.29" y2="567" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="245.71" y1="327" x2="245.71" y2="567" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="40" y1="532.71" x2="280" y2="532.71" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="40" y1="361.29" x2="280" y2="361.29" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="160" y1="327" x2="160" y2="567" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="40" y1="447" x2="280" y2="447" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="74.29" y="583" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="160" y="583" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="245.71" y="583" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="36" y="536.71" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="36" y="451" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="36" y="365.29" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <polygon points="177.14,447 177.08,445.51 176.88,444.02 176.56,442.56 176.11,441.14 175.54,439.76 174.85,438.43 174.04,437.17 173.13,435.98 172.12,434.88 171.02,433.87 169.83,432.96 168.57,432.15 167.24,431.46 165.86,430.89 164.44,430.44 162.98,430.12 161.49,429.92 160,429.86 158.51,429.92 157.02,430.12 155.56,430.44 154.14,430.89 152.76,431.46 151.43,432.15 150.17,432.96 148.98,433.87 147.88,434.88 146.87,435.98 145.96,437.17 145.15,438.43 144.46,439.76 143.89,441.14 143.44,442.56 143.12,444.02 142.92,445.51 142.86,447 142.92,448.49 143.12,449.98 143.44,451.44 143.89,452.86 144.46,454.24 145.15,455.57 145.96,456.83 146.87,458.02 147.88,459.12 148.98,460.13 150.17,461.04 151.43,461.85 152.76,462.54 154.14,463.11 155.56,463.56 157.02,463.88 158.51,464.08 160,464.14 161.49,464.08 162.98,463.88 164.44,463.56 165.86,463.11 167.24,462.54 168.57,461.85 169.83,461.04 171.02,460.13 172.12,459.12 173.13,458.02 174.04,456.83 174.85,455.57 175.54,454.24 176.11,452.86 176.56,451.44 176.88,449.98 177.08,448.49" fill="none" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <polygon points="241.32,474.11 248.09,471.64 254.2,468.99 259.59,466.17 264.22,463.2 268.06,460.11 271.08,456.92 273.25,453.66 274.56,450.34 275,447 274.56,443.66 273.25,440.34 271.08,437.08 268.06,433.89 264.22,430.8 259.59,427.83 254.2,425.01 248.09,422.36 241.32,419.89 233.92,417.64 225.96,415.6 217.5,413.8 208.6,412.26 199.33,410.98 189.76,409.97 179.97,409.25 170.02,408.81 160,408.67 149.98,408.81 140.03,409.25 130.24,409.97 120.67,410.98 111.4,412.26 102.5,413.8 94.04,415.6 86.08,417.64 78.68,419.89 71.91,422.36 65.8,425.01 60.41,427.83 55.78,430.8 51.94,433.89 48.92,437.08 46.75,440.34 45.44,443.66 45,447 45.44,450.34 46.75,453.66 48.92,456.92 51.94,460.11 55.78,463.2 60.41,466.17 65.8,468.99 71.91,471.64 78.68,474.11 86.08,476.36 94.04,478.4 102.5,480.2 111.4,481.74 120.67,483.02 130.24,484.03 140.03,484.75 149.98,485.19 160,485.33 170.02,485.19 179.97,484.75 189.76,484.03 199.33,483.02 208.6,481.74 217.5,480.2 225.96,478.4 233.92,476.36" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.6" stroke-linejoin="round" fill-opacity="0.7"/>
+  <line x1="160" y1="447" x2="269.4" y2="447" stroke="var(--m-olive-ink, #515f26)" stroke-width="2.4"/>
+  <polygon points="275,447 268,449.94 268,444.06" fill="var(--m-olive-ink, #515f26)"/>
+  <line x1="160" y1="447" x2="160" y2="414.27" stroke="var(--m-olive-ink, #515f26)" stroke-width="2.4"/>
+  <polygon points="160,408.67 162.94,415.67 157.06,415.67" fill="var(--m-olive-ink, #515f26)"/>
+  <circle cx="241.32" cy="474.11" r="4" fill="var(--m-plum-ink, #8a3d72)"/>
+  <rect class="m-knock" x="281.43" y="432.42" width="37" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="283.43" y="442" font-size="11" font-weight="700" fill="var(--m-olive-ink, #515f26)">s1 e1</text>
+  <rect class="m-knock" x="120" y="390.66" width="37" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="155" y="400.24" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-olive-ink, #515f26)">s2 e2</text>
+  <rect class="m-knock" x="247.32" y="480.53" width="109.6" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="249.32" y="490.11" font-size="11" font-weight="700" fill="var(--m-plum-ink, #8a3d72)">p = (4.74,-1.58)</text>
+  <text x="330" y="319" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">4 AFTER U: A X CIRCLE</text>
+  <polygon points="340,327 580,327 580,567 340,567" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="374.29" y1="327" x2="374.29" y2="567" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="545.71" y1="327" x2="545.71" y2="567" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="340" y1="532.71" x2="580" y2="532.71" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="340" y1="361.29" x2="580" y2="361.29" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="460" y1="327" x2="460" y2="567" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="340" y1="447" x2="580" y2="447" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="374.29" y="583" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="460" y="583" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="545.71" y="583" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="336" y="536.71" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="336" y="451" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="336" y="365.29" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <polygon points="477.14,447 477.08,445.51 476.88,444.02 476.56,442.56 476.11,441.14 475.54,439.76 474.85,438.43 474.04,437.17 473.13,435.98 472.12,434.88 471.02,433.87 469.83,432.96 468.57,432.15 467.24,431.46 465.86,430.89 464.44,430.44 462.98,430.12 461.49,429.92 460,429.86 458.51,429.92 457.02,430.12 455.56,430.44 454.14,430.89 452.76,431.46 451.43,432.15 450.17,432.96 448.98,433.87 447.88,434.88 446.87,435.98 445.96,437.17 445.15,438.43 444.46,439.76 443.89,441.14 443.44,442.56 443.12,444.02 442.92,445.51 442.86,447 442.92,448.49 443.12,449.98 443.44,451.44 443.89,452.86 444.46,454.24 445.15,455.57 445.96,456.83 446.87,458.02 447.88,459.12 448.98,460.13 450.17,461.04 451.43,461.85 452.76,462.54 454.14,463.11 455.56,463.56 457.02,463.88 458.51,464.08 460,464.14 461.49,464.08 462.98,463.88 464.44,463.56 465.86,463.11 467.24,462.54 468.57,461.85 469.83,461.04 471.02,460.13 472.12,459.12 473.13,458.02 474.04,456.83 474.85,455.57 475.54,454.24 476.11,452.86 476.56,451.44 476.88,449.98 477.08,448.49" fill="none" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="3 3"/>
+  <polygon points="511.43,378.43 511.23,371.22 510.65,364.59 509.68,358.58 508.33,353.25 506.61,348.63 504.54,344.76 502.13,341.67 499.4,339.38 496.37,337.9 493.06,337.26 489.5,337.46 485.71,338.48 481.73,340.34 477.59,343 473.31,346.46 468.93,350.68 464.48,355.64 460,361.29 455.52,367.59 451.07,374.5 446.69,381.95 442.41,389.91 438.27,398.3 434.29,407.05 430.5,416.12 426.94,425.42 423.63,434.88 420.6,444.43 417.87,454.01 415.46,463.53 413.39,472.92 411.67,482.12 410.32,491.05 409.35,499.65 408.77,507.84 408.57,515.57 408.77,522.78 409.35,529.41 410.32,535.42 411.67,540.75 413.39,545.37 415.46,549.24 417.87,552.33 420.6,554.62 423.63,556.1 426.94,556.74 430.5,556.54 434.29,555.52 438.27,553.66 442.41,551 446.69,547.54 451.07,543.32 455.52,538.36 460,532.71 464.48,526.41 468.93,519.5 473.31,512.05 477.59,504.09 481.73,495.7 485.71,486.95 489.5,477.88 493.06,468.58 496.37,459.12 499.4,449.57 502.13,439.99 504.54,430.47 506.61,421.08 508.33,411.88 509.68,402.95 510.65,394.35 511.23,386.16" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.6" stroke-linejoin="round" fill-opacity="0.7"/>
+  <line x1="460" y1="447" x2="494.59" y2="343.22" stroke="var(--m-olive-ink, #515f26)" stroke-width="2.4"/>
+  <polygon points="496.37,337.9 496.94,345.47 491.36,343.61" fill="var(--m-olive-ink, #515f26)"/>
+  <line x1="460" y1="447" x2="428.95" y2="436.65" stroke="var(--m-olive-ink, #515f26)" stroke-width="2.4"/>
+  <polygon points="423.63,434.88 431.21,434.3 429.35,439.88" fill="var(--m-olive-ink, #515f26)"/>
+  <circle cx="511.43" cy="378.43" r="4" fill="var(--m-plum-ink, #8a3d72)"/>
+  <rect class="m-knock" x="500.45" y="320.07" width="37" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="502.45" y="329.65" font-size="11" font-weight="700" fill="var(--m-olive-ink, #515f26)">s1 u1</text>
+  <rect class="m-knock" x="380.38" y="419.21" width="37" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="415.38" y="428.79" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-olive-ink, #515f26)">s2 u2</text>
+  <rect class="m-knock" x="517.43" y="384.85" width="103" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="519.43" y="394.43" font-size="11" font-weight="700" fill="var(--m-plum-ink, #8a3d72)">p = (3.00,4.00)</text>
+  <text x="30" y="612" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">sigma1 = 6.71, sigma2 = 2.24: |det A| = sigma1 x sigma2 = 15.00 = 15.</text>
+  <text x="30" y="629" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Olive arrows: singular vectors. Plum dot: one tracked point. Dashed blue: the unit circle.</text>
+</svg>

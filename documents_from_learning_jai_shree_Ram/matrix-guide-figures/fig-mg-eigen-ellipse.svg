@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 395" role="img" aria-labelledby="fig-mg-eigen-ellipse-title fig-mg-eigen-ellipse-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-mg-eigen-ellipse-title">Eigenvectors are the directions A only stretches, and they are the axes of the image ellipse</title>
+  <desc id="fig-mg-eigen-ellipse-desc">Left: the unit circle with eigenvectors v1 = (1,1)/sqrt2 and v2 = (1,-1)/sqrt2 of A = [[2,1],[1,2]], and an ordinary vector u = (1,0). Right: A maps the circle to an ellipse whose axes lie along v1 and v2 with lengths 3 and 1. A v1 = 3 v1 and A v2 = v2, but A u = (2,1) points in a new direction.</desc>
+  <rect x="10" y="10" width="620" height="375" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="30" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">BEFORE: UNIT CIRCLE</text>
+  <text x="340" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">AFTER: ELLIPSE A X</text>
+  <polygon points="45,46 295,46 295,296 45,296" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="62.86" y1="46" x2="62.86" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="98.57" y1="46" x2="98.57" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="134.29" y1="46" x2="134.29" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="205.71" y1="46" x2="205.71" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="241.43" y1="46" x2="241.43" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="277.14" y1="46" x2="277.14" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="278.14" x2="295" y2="278.14" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="242.43" x2="295" y2="242.43" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="206.71" x2="295" y2="206.71" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="135.29" x2="295" y2="135.29" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="99.57" x2="295" y2="99.57" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="63.86" x2="295" y2="63.86" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="170" y1="46" x2="170" y2="296" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="45" y1="171" x2="295" y2="171" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="62.86" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-3</text>
+  <text x="98.57" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-2</text>
+  <text x="134.29" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="170" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="205.71" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="241.43" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="277.14" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="41" y="282.14" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-3</text>
+  <text x="41" y="246.43" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-2</text>
+  <text x="41" y="210.71" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="41" y="175" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="41" y="139.29" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="41" y="103.57" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="41" y="67.86" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <polygon points="355,46 605,46 605,296 355,296" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="372.86" y1="46" x2="372.86" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="408.57" y1="46" x2="408.57" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="444.29" y1="46" x2="444.29" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="515.71" y1="46" x2="515.71" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="551.43" y1="46" x2="551.43" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="587.14" y1="46" x2="587.14" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="355" y1="278.14" x2="605" y2="278.14" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="355" y1="242.43" x2="605" y2="242.43" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="355" y1="206.71" x2="605" y2="206.71" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="355" y1="135.29" x2="605" y2="135.29" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="355" y1="99.57" x2="605" y2="99.57" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="355" y1="63.86" x2="605" y2="63.86" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="480" y1="46" x2="480" y2="296" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="355" y1="171" x2="605" y2="171" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="372.86" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-3</text>
+  <text x="408.57" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-2</text>
+  <text x="444.29" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="480" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="515.71" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="551.43" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="587.14" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="351" y="282.14" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-3</text>
+  <text x="351" y="246.43" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-2</text>
+  <text x="351" y="210.71" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="351" y="175" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="351" y="139.29" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="351" y="103.57" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="351" y="67.86" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <polygon points="205.71,171 205.58,167.89 205.17,164.8 204.5,161.76 203.56,158.78 202.37,155.91 200.93,153.14 199.26,150.52 197.36,148.04 195.25,145.75 192.96,143.64 190.48,141.74 187.86,140.07 185.09,138.63 182.22,137.44 179.24,136.5 176.2,135.83 173.11,135.42 170,135.29 166.89,135.42 163.8,135.83 160.76,136.5 157.78,137.44 154.91,138.63 152.14,140.07 149.52,141.74 147.04,143.64 144.75,145.75 142.64,148.04 140.74,150.52 139.07,153.14 137.63,155.91 136.44,158.78 135.5,161.76 134.83,164.8 134.42,167.89 134.29,171 134.42,174.11 134.83,177.2 135.5,180.24 136.44,183.22 137.63,186.09 139.07,188.86 140.74,191.48 142.64,193.96 144.75,196.25 147.04,198.36 149.52,200.26 152.14,201.93 154.91,203.37 157.78,204.56 160.76,205.5 163.8,206.17 166.89,206.58 170,206.71 173.11,206.58 176.2,206.17 179.24,205.5 182.22,204.56 185.09,203.37 187.86,201.93 190.48,200.26 192.96,198.36 195.25,196.25 197.36,193.96 199.26,191.48 200.93,188.86 202.37,186.09 203.56,183.22 204.5,180.24 205.17,177.2 205.58,174.11" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.4" stroke-linejoin="round" fill-opacity="0.6"/>
+  <line x1="96.76" y1="244.24" x2="243.24" y2="97.76" stroke="var(--m-olive-ink, #515f26)" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="243.24" y1="244.24" x2="96.76" y2="97.76" stroke="var(--m-olive-ink, #515f26)" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="170" y1="171" x2="190.73" y2="150.27" stroke="var(--m-olive-ink, #515f26)" stroke-width="2.6"/>
+  <polygon points="195.25,145.75 191.97,153.78 187.22,149.03" fill="var(--m-olive-ink, #515f26)"/>
+  <line x1="170" y1="171" x2="149.27" y2="150.27" stroke="var(--m-olive-ink, #515f26)" stroke-width="2.6"/>
+  <polygon points="144.75,145.75 152.78,149.03 148.03,153.78" fill="var(--m-olive-ink, #515f26)"/>
+  <line x1="170" y1="171" x2="199.31" y2="171" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="2.2"/>
+  <polygon points="205.71,171 197.71,174.36 197.71,167.64" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <rect class="m-knock" x="201.25" y="132.17" width="17.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="203.25" y="141.75" font-size="11" font-weight="700" fill="var(--m-olive-ink, #515f26)">v1</text>
+  <rect class="m-knock" x="121.55" y="132.17" width="17.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="136.75" y="141.75" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-olive-ink, #515f26)">v2</text>
+  <text x="211.71" y="185" font-size="11" font-weight="700" fill="var(--m-blue-ink, #2f5d9a)">u</text>
+  <polygon points="515.71,171 515.58,167.89 515.17,164.8 514.5,161.76 513.56,158.78 512.37,155.91 510.93,153.14 509.26,150.52 507.36,148.04 505.25,145.75 502.96,143.64 500.48,141.74 497.86,140.07 495.09,138.63 492.22,137.44 489.24,136.5 486.2,135.83 483.11,135.42 480,135.29 476.89,135.42 473.8,135.83 470.76,136.5 467.78,137.44 464.91,138.63 462.14,140.07 459.52,141.74 457.04,143.64 454.75,145.75 452.64,148.04 450.74,150.52 449.07,153.14 447.63,155.91 446.44,158.78 445.5,161.76 444.83,164.8 444.42,167.89 444.29,171 444.42,174.11 444.83,177.2 445.5,180.24 446.44,183.22 447.63,186.09 449.07,188.86 450.74,191.48 452.64,193.96 454.75,196.25 457.04,198.36 459.52,200.26 462.14,201.93 464.91,203.37 467.78,204.56 470.76,205.5 473.8,206.17 476.89,206.58 480,206.71 483.11,206.58 486.2,206.17 489.24,205.5 492.22,204.56 495.09,203.37 497.86,201.93 500.48,200.26 502.96,198.36 505.25,196.25 507.36,193.96 509.26,191.48 510.93,188.86 512.37,186.09 513.56,183.22 514.5,180.24 515.17,177.2 515.58,174.11" fill="none" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 3"/>
+  <polygon points="551.43,135.29 554.27,129.2 556.55,123.42 558.24,118.02 559.34,113.01 559.83,108.44 559.72,104.36 559,100.77 557.67,97.73 555.76,95.24 553.27,93.33 550.23,92 546.64,91.28 542.56,91.17 537.99,91.66 532.98,92.76 527.58,94.45 521.8,96.73 515.71,99.57 509.35,102.96 502.77,106.86 496.01,111.25 489.13,116.09 482.18,121.36 475.22,127 468.29,132.97 461.45,139.24 454.75,145.75 448.24,152.45 441.97,159.29 436,166.22 430.36,173.18 425.09,180.13 420.25,187.01 415.86,193.77 411.96,200.35 408.57,206.71 405.73,212.8 403.45,218.58 401.76,223.98 400.66,228.99 400.17,233.56 400.28,237.64 401,241.23 402.33,244.27 404.24,246.76 406.73,248.67 409.77,250 413.36,250.72 417.44,250.83 422.01,250.34 427.02,249.24 432.42,247.55 438.2,245.27 444.29,242.43 450.65,239.04 457.23,235.14 463.99,230.75 470.87,225.91 477.82,220.64 484.78,215 491.71,209.03 498.55,202.76 505.25,196.25 511.76,189.55 518.03,182.71 524,175.78 529.64,168.82 534.91,161.87 539.75,154.99 544.14,148.23 548.04,141.65" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.6" stroke-linejoin="round" fill-opacity="0.8"/>
+  <line x1="480" y1="171" x2="551.24" y2="99.76" stroke="var(--m-green-ink, #336b40)" stroke-width="2.6"/>
+  <polygon points="555.76,95.24 552.48,103.27 547.73,98.52" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="480" y1="171" x2="459.27" y2="150.27" stroke="var(--m-green-ink, #336b40)" stroke-width="2.6"/>
+  <polygon points="454.75,145.75 462.78,149.03 458.03,153.78" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="480" y1="171" x2="545.7" y2="138.15" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="2"/>
+  <polygon points="551.43,135.29 545.78,141.87 542.77,135.86" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="561.76" y="89.24" font-size="11" font-weight="700" fill="var(--m-green-ink, #336b40)">A v1 = 3 v1</text>
+  <rect class="m-knock" x="383.35" y="114.17" width="63.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="444.75" y="123.75" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-green-ink, #336b40)">A v2 = v2</text>
+  <line x1="446.75" y1="126.75" x2="452.75" y2="141.75" stroke="var(--m-green-ink, #336b40)" stroke-width="1"/>
+  <rect class="m-knock" x="557.43" y="137.71" width="76.6" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="559.43" y="147.29" font-size="11" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">A u = (2,1)</text>
+  <text x="30" y="332" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">det A = 3 x 1 = 3: the product of the eigenvalues. trace A = 3 + 1 = 4.</text>
+  <text x="30" y="349" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Olive: eigenvectors. Green: eigenvectors after A (same line, new length).</text>
+  <text x="30" y="366" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Violet: image of the circle. Dashed blue: the original circle. u turns; v1 and v2 do not.</text>
+  <text x="30" y="383" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">A symmetric matrix has perpendicular eigenvectors: the ellipse axes.</text>
+</svg>

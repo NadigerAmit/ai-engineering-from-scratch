@@ -2,7 +2,7 @@
 
 **Repo lesson:** `phases/01-math-foundations/01-linear-algebra-intuition/`
 **Code:** `code/vectors.py` (pure Python, no NumPy)
-**Status:** lesson complete. Post-quiz score: 3/3.
+**Status:** in progress. Post-quiz 3/3 covers only independence, rank, and LoRA. Still to cover in depth: basis, projection, Gram-Schmidt, matrices as transformations, code walkthrough, NumPy/PyTorch, exercises.
 
 ---
 
@@ -248,6 +248,183 @@ Non-zero rows = 2  →  rank = 2
 
 - **Redundant features:** if one column is a copy or multiple of another, the data really has fewer dimensions than it seems (rank is lower than the column count).
 - **LoRA (Phase 11):** fine-tuning a 1000×1000 weight matrix would change 1,000,000 numbers. LoRA instead learns two thin matrices (1000×8 and 8×1000), which is `8,000 + 8,000 = 16,000` numbers. Their product has rank at most 8. That is about 62× fewer numbers to train.
+
+---
+
+## 5c. Basis — the complete explanation
+
+### 5c.1 The three ideas you need first
+
+| Idea | Meaning | Example |
+|------|---------|---------|
+| **Combination** | Scale each vector by a number, then add: `c1·v1 + c2·v2` | `2·[1,0] + 3·[0,1] = [2,3]` |
+| **Span** | The set of **all** points you can reach with combinations | `[1,2]` alone spans a line; `[1,0]` and `[0,1]` together span the whole plane |
+| **Independent** | No vector is a combination of the others (nothing redundant) | `[1,0]`, `[0,1]` yes. `[1,2]`, `[2,4]` no. |
+
+### 5c.2 Definition
+
+> A **basis** of a space is a set of vectors that is **independent** and **spans** the space.
+
+Each condition does one job:
+
+| Condition | Job | If it fails |
+|-----------|-----|-------------|
+| **Spans** | Every point can be reached (a recipe exists). | Some points are unreachable. |
+| **Independent** | Every point has exactly **one** recipe. | A point has many recipes, so the coordinates are ambiguous. |
+
+**Why independence gives exactly one recipe.** Suppose one point has two recipes:
+
+```
+x = c1·v1 + c2·v2 = d1·v1 + d2·v2
+subtract:   (c1 − d1)·v1 + (c2 − d2)·v2 = 0
+```
+
+If `v1`, `v2` are independent, the only way a combination equals zero is when all the coefficients are zero. So `c1 = d1` and `c2 = d2`: the two recipes are the same recipe.
+
+**Dimension.** Every basis of a space has the same number of vectors, and that number is the dimension. 2D always needs exactly 2 vectors, and 3D exactly 3.
+
+### 5c.3 Coordinates are just the recipe
+
+The numbers you write in `[3, 4]` are the amounts of the standard basis vectors:
+
+```
+e1 = [1, 0]     e2 = [0, 1]
+[3, 4] = 3·e1 + 4·e2        coordinates (3, 4)
+```
+
+The standard basis is the one we use without noticing. A different basis gives the **same point** but different coordinates.
+
+### 5c.4 The same point in a different basis
+
+Take `a = [1, 1]` and `b = [1, -1]`. Find `c1, c2` so that `c1·a + c2·b = [3, 4]`. Write it per position:
+
+```
+position 1:   c1·1 + c2·1    = 3     →   c1 + c2 = 3
+position 2:   c1·1 + c2·(-1) = 4     →   c1 − c2 = 4
+
+add the two equations:        2·c1 = 7   →   c1 = 3.5
+put back into c1 + c2 = 3:    c2 = 3 − 3.5 = −0.5
+```
+
+Check: `3.5·[1,1] + (−0.5)·[1,−1] = [3.5 − 0.5, 3.5 + 0.5] = [3, 4]` ✓
+
+![The same point [3, 4] described in two different bases](figures/basis-coordinates.svg)
+
+**Figure 1.4. The point `[3, 4]` does not change; only the recipe changes with the basis.** Left: 3 of `e1` plus 4 of `e2`. Right: 3.5 of `a` plus −0.5 of `b`. Source: this section.
+
+### 5c.5 The same thing in matrix form
+
+Put the basis vectors in the **columns** of a matrix `B`:
+
+```
+B = [[1,  1],        column 1 = a = [1, 1]
+     [1, -1]]        column 2 = b = [1, -1]
+```
+
+Key fact: **a matrix times a vector is a combination of the matrix's columns.**
+
+```
+B @ [c1, c2] = c1·(column 1) + c2·(column 2)
+
+B @ [3.5, -0.5] = [1·3.5 + 1·(-0.5),  1·3.5 + (-1)·(-0.5)] = [3, 4]  ✓
+```
+
+So "find the coordinates of `x`" means "solve `B c = x`", which gives `c = B⁻¹ x`. For a 2×2 matrix `[[p, q], [r, s]]`:
+
+```
+det = p·s − q·r              inverse = (1/det) · [[ s, −q], [−r,  p]]
+
+B: det = (1)(−1) − (1)(1) = −2
+B⁻¹ = (−1/2) · [[−1, −1], [−1, 1]] = [[0.5, 0.5], [0.5, −0.5]]
+
+c = B⁻¹ @ [3, 4] = [0.5·3 + 0.5·4,  0.5·3 − 0.5·4] = [3.5, −0.5]  ✓
+```
+
+NumPy agrees: `np.linalg.solve(B, [3, 4])` gives `[3.5, -0.5]`.
+
+This matrix-times-vector idea is exactly what Lesson 2 builds on, and it is why a neural network layer (`W @ x`) can be read as "mix the columns of `W`".
+
+### 5c.6 When a set is NOT a basis (three failure cases)
+
+| Set (in 2D) | Spans the plane? | Independent? | Basis? | What goes wrong |
+|-------------|------------------|--------------|--------|-----------------|
+| `[1,0]`, `[0,1]` | yes | yes | **yes** | |
+| `[1,1]`, `[1,-1]` | yes | yes | **yes** | |
+| `[1,2]`, `[2,4]` | no | no | **no** | Everything is a multiple of `[1,2]`, so it spans only a line. |
+| `[1,2]` alone | no | yes | **no** | Too few vectors. One vector spans only a line. |
+| `[1,0]`, `[0,1]`, `[3,2]` | yes | no | **no** | Too many. Recipes are not unique. |
+
+**Proof that `[1,2]`, `[2,4]` cannot reach `[1, 0]`:**
+
+```
+c1·[1,2] + c2·[2,4] = [1, 0]
+position 1:   c1 + 2·c2   = 1
+position 2:   2·c1 + 4·c2 = 0   →  divide by 2:  c1 + 2·c2 = 0
+
+c1 + 2·c2 would have to equal both 1 and 0. Impossible.  →  [1, 0] is unreachable.
+```
+
+**Non-unique recipes with too many vectors** (all give `[3, 2]`):
+
+```
+3·[1,0] + 2·[0,1] + 0·[3,2]      = [3, 2]
+0·[1,0] + 0·[0,1] + 1·[3,2]      = [3, 2]
+1.5·[1,0] + 1·[0,1] + 0.5·[3,2]  = [3, 2]
+```
+
+### 5c.7 A quick test: is it a basis?
+
+For `n` vectors in `n`-dimensional space, put them in the columns of a square matrix `M`. These statements are all equivalent:
+
+```
+the vectors form a basis
+⟺  they are independent
+⟺  rank(M) = n
+⟺  det(M) ≠ 0
+⟺  M has an inverse
+```
+
+| Columns | Matrix | det | Basis? |
+|---------|--------|-----|--------|
+| `[1,1]`, `[1,-1]` | `[[1,1],[1,-1]]` | −2 | yes |
+| `[1,2]`, `[2,4]` | `[[1,2],[2,4]]` | 1·4 − 2·2 = **0** | no |
+| `[1,1]`, `[1,2]` | `[[1,1],[1,2]]` | 1·2 − 1·1 = 1 | yes |
+| `[1,0,0]`, `[0,1,0]`, `[2,1,0]` | 3×3 | 0 (rank 2) | no in 3D |
+
+Rank, determinant, and inverse are three views of one fact: **do the columns cover all directions without repeating?**
+
+### 5c.8 Rank in terms of a basis
+
+Rank = the dimension of the space the columns can reach = the number of vectors in a basis of that space. `[[1,2],[2,4]]` has rank 1 because the columns span only a line, and one vector `[1,2]` is a basis for that line.
+
+### 5c.9 Special bonus: a basis made of perpendicular vectors is easy
+
+`a = [1,1]` and `b = [1,-1]` are perpendicular: `a · b = 1·1 + 1·(−1) = 0`. For a perpendicular basis, you do not need to solve equations. Each coordinate is a projection:
+
+```
+c1 = (x · a) / (a · a) = (3·1 + 4·1) / 2        = 7/2  = 3.5   ✓
+c2 = (x · b) / (b · b) = (3·1 + 4·(−1)) / 2     = −1/2 = −0.5  ✓
+```
+
+This previews **projection** (next topic) and **Gram-Schmidt**, which turns any basis into a perpendicular one so the coordinates are easy.
+
+### 5c.10 Why AI cares about basis
+
+- **Embeddings:** a 768-number embedding is a set of coordinates in some basis. A neural-network layer changes the basis (and more), which changes how the same information is described.
+- **PCA (Phase 2):** pick a new basis whose directions line up with where the data varies most, then keep only the first few coordinates.
+- **Features:** a set of dependent features is a set that is not a basis. The model has infinitely many weight settings that fit equally well.
+- **Rank and LoRA:** rank counts the dimensions of the basis you actually need.
+
+### 5c.11 Practice and answers
+
+1. Are `[1,1]`, `[1,2]` a basis for 2D? Find the coordinates of `[3,4]`.
+2. Are `[1,2]`, `[2,4]` a basis for 2D?
+3. Are `[1,0,0]`, `[0,1,0]`, `[2,1,0]` a basis for 3D?
+
+Answers:
+1. **Yes.** det = 1·2 − 1·1 = 1 ≠ 0. Solve `c1 + c2 = 3` and `c1 + 2·c2 = 4`: subtract to get `c2 = 1`, so `c1 = 2`. Coordinates **(2, 1)**: `2·[1,1] + 1·[1,2] = [3,4]` ✓
+2. **No.** det = 0, since the second vector is 2× the first. They span only a line.
+3. **No.** `[2,1,0] = 2·[1,0,0] + [0,1,0]`, so the rank is 2, not 3. They stay in the flat xy-plane and can never reach `[0,0,1]`.
 
 ---
 

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 395" role="img" aria-labelledby="fig-mg-covariance-whitening-title fig-mg-covariance-whitening-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-mg-covariance-whitening-title">A covariance matrix draws an ellipse, and whitening turns it into a circle where distance is Mahalanobis distance</title>
+  <desc id="fig-mg-covariance-whitening-desc">Left: contours of a Gaussian with covariance [[4,2],[2,3]]. The ellipses mark Mahalanobis distance 1 and 2, with axes along the eigenvectors. Points P = (2,2) and Q = (2,-2) are both 2.83 from the centre in a straight line, but their Mahalanobis distances are 1.22 and 2.35. Right: after whitening the ellipses are circles and ordinary distance equals Mahalanobis distance.</desc>
+  <rect x="10" y="10" width="620" height="375" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="30" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">BEFORE: DATA SPACE</text>
+  <text x="340" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">AFTER WHITENING: Z = L^-1/2 V^T X</text>
+  <polygon points="45,46 295,46 295,296 45,296" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="45" y1="46" x2="45" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="70" y1="46" x2="70" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="95" y1="46" x2="95" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="120" y1="46" x2="120" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="145" y1="46" x2="145" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="195" y1="46" x2="195" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="220" y1="46" x2="220" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="245" y1="46" x2="245" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="270" y1="46" x2="270" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="295" y1="46" x2="295" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="296" x2="295" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="271" x2="295" y2="271" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="246" x2="295" y2="246" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="221" x2="295" y2="221" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="196" x2="295" y2="196" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="146" x2="295" y2="146" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="121" x2="295" y2="121" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="96" x2="295" y2="96" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="71" x2="295" y2="71" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="45" y1="46" x2="295" y2="46" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="170" y1="46" x2="170" y2="296" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="45" y1="171" x2="295" y2="171" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="45" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="70" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-4</text>
+  <text x="95" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-3</text>
+  <text x="120" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-2</text>
+  <text x="145" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="170" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="195" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="220" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="245" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="270" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="295" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="41" y="300" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-5</text>
+  <text x="41" y="275" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-4</text>
+  <text x="41" y="250" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-3</text>
+  <text x="41" y="225" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-2</text>
+  <text x="41" y="200" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="41" y="175" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="41" y="150" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="41" y="125" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="41" y="100" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="41" y="75" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="41" y="50" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <polygon points="355,46 605,46 605,296 355,296" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="355" y1="46" x2="355" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="396.67" y1="46" x2="396.67" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="438.33" y1="46" x2="438.33" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="521.67" y1="46" x2="521.67" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="563.33" y1="46" x2="563.33" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="605" y1="46" x2="605" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="355" y1="296" x2="605" y2="296" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="355" y1="254.33" x2="605" y2="254.33" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="355" y1="212.67" x2="605" y2="212.67" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="355" y1="129.33" x2="605" y2="129.33" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="355" y1="87.67" x2="605" y2="87.67" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="355" y1="46" x2="605" y2="46" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="480" y1="46" x2="480" y2="296" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="355" y1="171" x2="605" y2="171" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="355" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-3</text>
+  <text x="396.67" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-2</text>
+  <text x="438.33" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="480" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="521.67" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="563.33" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="605" y="312" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="351" y="300" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-3</text>
+  <text x="351" y="258.33" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-2</text>
+  <text x="351" y="216.67" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="351" y="175" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="351" y="133.33" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="351" y="91.67" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="351" y="50" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <polygon points="262.94,98.43 260.14,95.31 256.9,92.56 253.24,90.19 249.17,88.22 244.71,86.64 239.9,85.48 234.74,84.74 229.26,84.41 223.5,84.51 217.47,85.03 211.22,85.97 204.76,87.32 198.14,89.08 191.38,91.24 184.51,93.78 177.57,96.71 170.6,99.99 163.62,103.62 156.68,107.58 149.79,111.85 143.01,116.41 136.36,121.23 129.87,126.29 123.58,131.58 117.52,137.05 111.71,142.69 106.18,148.47 100.97,154.36 96.09,160.33 91.57,166.35 87.43,172.39 83.7,178.43 80.38,184.43 77.51,190.37 75.08,196.21 73.12,201.92 71.62,207.49 70.61,212.88 70.08,218.07 70.04,223.02 70.49,227.73 71.42,232.15 72.83,236.28 74.71,240.09 77.06,243.57 79.86,246.69 83.1,249.44 86.76,251.81 90.83,253.78 95.29,255.36 100.1,256.52 105.26,257.26 110.74,257.59 116.5,257.49 122.53,256.97 128.78,256.03 135.24,254.68 141.86,252.92 148.62,250.76 155.49,248.22 162.43,245.29 169.4,242.01 176.38,238.38 183.32,234.42 190.21,230.15 196.99,225.59 203.64,220.77 210.13,215.71 216.42,210.42 222.48,204.95 228.29,199.31 233.82,193.53 239.03,187.64 243.91,181.67 248.43,175.65 252.57,169.61 256.3,163.57 259.62,157.57 262.49,151.63 264.92,145.79 266.88,140.08 268.38,134.51 269.39,129.12 269.92,123.93 269.96,118.98 269.51,114.27 268.58,109.85 267.17,105.72 265.29,101.91" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.4" stroke-linejoin="round" fill-opacity="0.8"/>
+  <polygon points="563.33,171 563.13,165.19 562.52,159.4 561.51,153.67 560.11,148.03 558.31,142.5 556.13,137.11 553.58,131.88 550.67,126.84 547.42,122.02 543.84,117.43 539.94,113.11 535.76,109.07 531.31,105.33 526.6,101.91 521.67,98.83 516.53,96.1 511.22,93.73 505.75,91.75 500.16,90.14 494.47,88.93 488.71,88.12 482.91,87.72 477.09,87.72 471.29,88.12 465.53,88.93 459.84,90.14 454.25,91.75 448.78,93.73 443.47,96.1 438.33,98.83 433.4,101.91 428.69,105.33 424.24,109.07 420.06,113.11 416.16,117.43 412.58,122.02 409.33,126.84 406.42,131.88 403.87,137.11 401.69,142.5 399.89,148.03 398.49,153.67 397.48,159.4 396.87,165.19 396.67,171 396.87,176.81 397.48,182.6 398.49,188.33 399.89,193.97 401.69,199.5 403.87,204.89 406.42,210.12 409.33,215.16 412.58,219.98 416.16,224.57 420.06,228.89 424.24,232.93 428.69,236.67 433.4,240.09 438.33,243.17 443.47,245.9 448.78,248.27 454.25,250.25 459.84,251.86 465.53,253.07 471.29,253.88 477.09,254.28 482.91,254.28 488.71,253.88 494.47,253.07 500.16,251.86 505.75,250.25 511.22,248.27 516.53,245.9 521.67,243.17 526.6,240.09 531.31,236.67 535.76,232.93 539.94,228.89 543.84,224.57 547.42,219.98 550.67,215.16 553.58,210.12 556.13,204.89 558.31,199.5 560.11,193.97 561.51,188.33 562.52,182.6 563.13,176.81" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.4" stroke-linejoin="round" fill-opacity="0.8"/>
+  <polygon points="216.47,134.72 215.07,133.16 213.45,131.78 211.62,130.6 209.58,129.61 207.36,128.82 204.95,128.24 202.37,127.87 199.63,127.71 196.75,127.76 193.74,128.01 190.61,128.48 187.38,129.16 184.07,130.04 180.69,131.12 177.26,132.39 173.79,133.85 170.3,135.5 166.81,137.31 163.34,139.29 159.9,141.43 156.51,143.7 153.18,146.11 149.94,148.65 146.79,151.29 143.76,154.03 140.85,156.85 138.09,159.74 135.48,162.68 133.04,165.66 130.78,168.67 128.72,171.7 126.85,174.71 125.19,177.72 123.75,180.68 122.54,183.6 121.56,186.46 120.81,189.25 120.31,191.94 120.04,194.53 120.02,197.01 120.24,199.36 120.71,201.58 121.41,203.64 122.36,205.55 123.53,207.28 124.93,208.84 126.55,210.22 128.38,211.4 130.42,212.39 132.64,213.18 135.05,213.76 137.63,214.13 140.37,214.29 143.25,214.24 146.26,213.99 149.39,213.52 152.62,212.84 155.93,211.96 159.31,210.88 162.74,209.61 166.21,208.15 169.7,206.5 173.19,204.69 176.66,202.71 180.1,200.57 183.49,198.3 186.82,195.89 190.06,193.35 193.21,190.71 196.24,187.97 199.15,185.15 201.91,182.26 204.52,179.32 206.96,176.34 209.22,173.33 211.28,170.3 213.15,167.29 214.81,164.28 216.25,161.32 217.46,158.4 218.44,155.54 219.19,152.75 219.69,150.06 219.96,147.47 219.98,144.99 219.76,142.64 219.29,140.42 218.59,138.36 217.64,136.45" fill="none" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.4" stroke-linejoin="round" fill-opacity="0.8"/>
+  <polygon points="521.67,171 521.57,168.09 521.26,165.2 520.76,162.34 520.05,159.52 519.15,156.75 518.06,154.05 516.79,151.44 515.34,148.92 513.71,146.51 511.92,144.22 509.97,142.06 507.88,140.04 505.65,138.17 503.3,136.46 500.83,134.92 498.27,133.55 495.61,132.37 492.88,131.37 490.08,130.57 487.24,129.97 484.36,129.56 481.45,129.36 478.55,129.36 475.64,129.56 472.76,129.97 469.92,130.57 467.12,131.37 464.39,132.37 461.73,133.55 459.17,134.92 456.7,136.46 454.35,138.17 452.12,140.04 450.03,142.06 448.08,144.22 446.29,146.51 444.66,148.92 443.21,151.44 441.94,154.05 440.85,156.75 439.95,159.52 439.24,162.34 438.74,165.2 438.43,168.09 438.33,171 438.43,173.91 438.74,176.8 439.24,179.66 439.95,182.48 440.85,185.25 441.94,187.95 443.21,190.56 444.66,193.08 446.29,195.49 448.08,197.78 450.03,199.94 452.12,201.96 454.35,203.83 456.7,205.54 459.17,207.08 461.73,208.45 464.39,209.63 467.12,210.63 469.92,211.43 472.76,212.03 475.64,212.44 478.55,212.64 481.45,212.64 484.36,212.44 487.24,212.03 490.08,211.43 492.88,210.63 495.61,209.63 498.27,208.45 500.83,207.08 503.3,205.54 505.65,203.83 507.88,201.96 509.97,199.94 511.92,197.78 513.71,195.49 515.34,193.08 516.79,190.56 518.06,187.95 519.15,185.25 520.05,182.48 520.76,179.66 521.26,176.8 521.57,173.91" fill="none" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.4" stroke-linejoin="round" fill-opacity="0.8"/>
+  <polygon points="240.71,171 240.54,166.07 240.02,161.16 239.17,156.3 237.97,151.51 236.45,146.82 234.6,142.24 232.43,137.8 229.97,133.53 227.21,129.44 224.17,125.55 220.87,121.88 217.31,118.45 213.53,115.28 209.54,112.38 205.36,109.76 201,107.45 196.49,105.44 191.85,103.75 187.11,102.39 182.28,101.36 177.39,100.68 172.47,100.33 167.53,100.33 162.61,100.68 157.72,101.36 152.89,102.39 148.15,103.75 143.51,105.44 139,107.45 134.64,109.76 130.46,112.38 126.47,115.28 122.69,118.45 119.13,121.88 115.83,125.55 112.79,129.44 110.03,133.53 107.57,137.8 105.4,142.24 103.55,146.82 102.03,151.51 100.83,156.3 99.98,161.16 99.46,166.07 99.29,171 99.46,175.93 99.98,180.84 100.83,185.7 102.03,190.49 103.55,195.18 105.4,199.76 107.57,204.2 110.03,208.47 112.79,212.56 115.83,216.45 119.13,220.12 122.69,223.55 126.47,226.72 130.46,229.62 134.64,232.24 139,234.55 143.51,236.56 148.15,238.25 152.89,239.61 157.72,240.64 162.61,241.32 167.53,241.67 172.47,241.67 177.39,241.32 182.28,240.64 187.11,239.61 191.85,238.25 196.49,236.56 201,234.55 205.36,232.24 209.54,229.62 213.53,226.72 217.31,223.55 220.87,220.12 224.17,216.45 227.21,212.56 229.97,208.47 232.43,204.2 234.6,199.76 236.45,195.18 237.97,190.49 239.17,185.7 240.02,180.84 240.54,175.93" fill="none" stroke="var(--m-grey-ink, #5e5e59)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <line x1="170" y1="171" x2="257.9" y2="102.37" stroke="var(--m-olive-ink, #515f26)" stroke-width="2.2"/>
+  <polygon points="262.94,98.43 258.7,106.01 254.57,100.71" fill="var(--m-olive-ink, #515f26)"/>
+  <line x1="170" y1="171" x2="137.03" y2="128.78" stroke="var(--m-olive-ink, #515f26)" stroke-width="2.2"/>
+  <polygon points="133.1,123.73 140.67,127.97 135.37,132.11" fill="var(--m-olive-ink, #515f26)"/>
+  <text x="268.94" y="92.43" font-size="11" font-weight="700" fill="var(--m-olive-ink, #515f26)">v1</text>
+  <rect class="m-knock" x="109.9" y="110.15" width="17.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="125.1" y="119.73" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-olive-ink, #515f26)">v2</text>
+  <rect class="m-knock" x="45.5" y="276.42" width="129.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="47.5" y="286" font-size="11" font-weight="700" fill="var(--m-grey-ink, #5e5e59)">dashed: Euclid 2.83</text>
+  <circle cx="220" cy="121" r="4.5" fill="var(--m-plum-ink, #8a3d72)"/>
+  <rect class="m-knock" x="226" y="103.42" width="63.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="228" y="113" font-size="11" font-weight="700" fill="var(--m-plum-ink, #8a3d72)">P = (2,2)</text>
+  <circle cx="529.6" cy="158.99" r="4.5" fill="var(--m-plum-ink, #8a3d72)"/>
+  <rect class="m-knock" x="535.6" y="141.41" width="50.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="537.6" y="150.99" font-size="11" font-weight="700" fill="var(--m-plum-ink, #8a3d72)">P: 1.22</text>
+  <circle cx="220" cy="221" r="4.5" fill="var(--m-plum-ink, #8a3d72)"/>
+  <rect class="m-knock" x="226" y="225.42" width="70" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="228" y="235" font-size="11" font-weight="700" fill="var(--m-plum-ink, #8a3d72)">Q = (2,-2)</text>
+  <circle cx="486.11" cy="268.53" r="4.5" fill="var(--m-plum-ink, #8a3d72)"/>
+  <rect class="m-knock" x="492.11" y="272.95" width="50.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="494.11" y="282.53" font-size="11" font-weight="700" fill="var(--m-plum-ink, #8a3d72)">Q: 2.35</text>
+  <rect class="m-knock" x="484.08" y="114.67" width="10.6" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="486.08" y="124.25" font-size="11" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">1</text>
+  <text x="30" y="338" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">P and Q are 2.83 from the centre; Mahalanobis distance is 1.22 for P, 2.35 for Q.</text>
+  <text x="30" y="355" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Q lies against the correlation, where the data seldom goes, so it is the more unusual point.</text>
+  <text x="30" y="372" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Violet ellipses: Mahalanobis distance 1 and 2. Dashed grey: equal Euclidean distance.</text>
+  <text x="30" y="389" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Whitening divides each eigen-direction by its standard deviation: ellipses become circles.</text>
+</svg>

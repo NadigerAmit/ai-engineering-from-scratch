@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 385" role="img" aria-labelledby="fig-mg-system-pictures-title fig-mg-system-pictures-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-mg-system-pictures-title">The system 2x + y = 5, x + 3y = 10 as crossing lines and as a combination of columns</title>
+  <desc id="fig-mg-system-pictures-desc">Left: the lines 2x + y = 5 and x + 3y = 10 cross at the point (1,3). Right: the same answer as columns. One copy of column 1 = (2,1) followed by three copies of column 2 = (1,3), which is (3,9), reaches b = (5,10).</desc>
+  <rect x="10" y="10" width="620" height="365" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="30" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">ROW PICTURE: WHERE LINES CROSS</text>
+  <text x="340" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">COLUMN PICTURE: MIX THE COLUMNS</text>
+  <polygon points="40,46 300,46 300,306 40,306" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="40" y1="46" x2="40" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="114.29" y1="46" x2="114.29" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="151.43" y1="46" x2="151.43" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="188.57" y1="46" x2="188.57" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="225.71" y1="46" x2="225.71" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="262.86" y1="46" x2="262.86" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="300" y1="46" x2="300" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="40" y1="306" x2="300" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="40" y1="231.71" x2="300" y2="231.71" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="40" y1="194.57" x2="300" y2="194.57" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="40" y1="157.43" x2="300" y2="157.43" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="40" y1="120.29" x2="300" y2="120.29" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="40" y1="83.14" x2="300" y2="83.14" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="40" y1="46" x2="300" y2="46" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="77.14" y1="46" x2="77.14" y2="306" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="40" y1="268.86" x2="300" y2="268.86" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="40" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="77.14" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="114.29" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="151.43" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="188.57" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="225.71" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="262.86" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="300" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">6</text>
+  <text x="36" y="310" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="36" y="272.86" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="36" y="235.71" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="36" y="198.57" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="36" y="161.43" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="36" y="124.29" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="36" y="87.14" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="36" y="50" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">6</text>
+  <line x1="58.57" y1="46" x2="188.57" y2="306" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="2"/>
+  <line x1="40" y1="132.67" x2="300" y2="219.33" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="2"/>
+  <rect class="m-knock" x="84.71" y="58.71" width="70" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="86.71" y="68.29" font-size="11" font-weight="700" fill="var(--m-blue-ink, #2f5d9a)">2x + y = 5</text>
+  <rect class="m-knock" x="194" y="157.13" width="76.6" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="196" y="166.71" font-size="11" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">x + 3y = 10</text>
+  <circle cx="114.29" cy="157.43" r="4.5" fill="var(--m-green-ink, #336b40)"/>
+  <rect class="m-knock" x="121.29" y="137.85" width="103" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="123.29" y="147.43" font-size="11" font-weight="700" fill="var(--m-green-ink, #336b40)">(x, y) = (1, 3)</text>
+  <polygon points="393.33,46 566.67,46 566.67,306 393.33,306" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="393.33" y1="46" x2="393.33" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="436.67" y1="46" x2="436.67" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="458.33" y1="46" x2="458.33" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="480" y1="46" x2="480" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="501.67" y1="46" x2="501.67" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="523.33" y1="46" x2="523.33" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="545" y1="46" x2="545" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="566.67" y1="46" x2="566.67" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="393.33" y1="306" x2="566.67" y2="306" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="393.33" y1="262.67" x2="566.67" y2="262.67" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="393.33" y1="241" x2="566.67" y2="241" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="393.33" y1="219.33" x2="566.67" y2="219.33" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="393.33" y1="197.67" x2="566.67" y2="197.67" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="393.33" y1="176" x2="566.67" y2="176" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="393.33" y1="154.33" x2="566.67" y2="154.33" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="393.33" y1="132.67" x2="566.67" y2="132.67" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="393.33" y1="111" x2="566.67" y2="111" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="393.33" y1="89.33" x2="566.67" y2="89.33" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="393.33" y1="67.67" x2="566.67" y2="67.67" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="393.33" y1="46" x2="566.67" y2="46" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="415" y1="46" x2="415" y2="306" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="393.33" y1="284.33" x2="566.67" y2="284.33" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="393.33" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="415" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="436.67" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="458.33" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="480" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="501.67" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="523.33" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="545" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">6</text>
+  <text x="566.67" y="322" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">7</text>
+  <text x="389.33" y="310" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="389.33" y="288.33" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="389.33" y="266.67" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="389.33" y="245" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="389.33" y="223.33" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="389.33" y="201.67" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="389.33" y="180" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="389.33" y="158.33" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">6</text>
+  <text x="389.33" y="136.67" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">7</text>
+  <text x="389.33" y="115" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">8</text>
+  <text x="389.33" y="93.33" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">9</text>
+  <text x="389.33" y="71.67" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">10</text>
+  <text x="389.33" y="50" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">11</text>
+  <line x1="415" y1="284.33" x2="434.9" y2="224.65" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <polygon points="436.67,219.33 437.24,226.9 431.66,225.04" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <line x1="415" y1="284.33" x2="451.89" y2="265.89" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="2.6"/>
+  <polygon points="458.33,262.67 451.97,270.07 448.59,263.31" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <line x1="458.33" y1="262.67" x2="521.06" y2="74.5" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="2.6"/>
+  <polygon points="523.33,67.67 524.07,77.4 516.9,75.01" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <line x1="415" y1="284.33" x2="520.11" y2="74.11" stroke="var(--m-green-ink, #336b40)" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <polygon points="523.33,67.67 522.69,77.41 515.93,74.03" fill="var(--m-green-ink, #336b40)"/>
+  <rect class="m-knock" x="464.33" y="267.09" width="109.6" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="466.33" y="276.67" font-size="11" font-weight="700" fill="var(--m-blue-ink, #2f5d9a)">1 x col1 = (2,1)</text>
+  <rect class="m-knock" x="496.83" y="155.59" width="109.6" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="498.83" y="165.17" font-size="11" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">3 x col2 = (3,9)</text>
+  <text x="531.33" y="71.67" font-size="11" font-weight="700" fill="var(--m-green-ink, #336b40)">b = (5,10)</text>
+  <rect class="m-knock" x="440.67" y="203.75" width="83.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="442.67" y="213.33" font-size="11" fill="var(--m-violet-ink, #5b4fa3)">col2 = (1,3)</text>
+  <text x="30" y="340" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">det A = 2*3 - 1*1 = 5, not zero, so exactly one solution: x = 1, y = 3.</text>
+  <text x="30" y="357" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Check: 2(1) + 3 = 5 and 1 + 3(3) = 10.</text>
+  <text x="30" y="374" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Dashed violet: col2 once, for reference. Dashed green: the target b.</text>
+</svg>

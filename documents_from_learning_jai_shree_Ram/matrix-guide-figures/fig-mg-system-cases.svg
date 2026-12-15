@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" role="img" aria-labelledby="fig-mg-system-cases-title fig-mg-system-cases-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-mg-system-cases-title">Two equations in two unknowns have one solution, none, or infinitely many</title>
+  <desc id="fig-mg-system-cases-desc">Left: x + y = 3 and x - y = 1 cross once at (2,1), det 2 is not zero. Middle: x + y = 1 and x + y = 3 are parallel and never meet, so there is no solution and det is 0. Right: x + y = 2 and 2x + 2y = 4 are the same line, so every point on it is a solution and det is 0.</desc>
+  <rect x="10" y="10" width="620" height="290" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="39" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">ONE SOLUTION</text>
+  <text x="239" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">NO SOLUTION</text>
+  <text x="439" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">INFINITELY MANY</text>
+  <polygon points="35,46 205,46 205,216 35,216" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="35" y1="46" x2="35" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="103" y1="46" x2="103" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="137" y1="46" x2="137" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="171" y1="46" x2="171" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="205" y1="46" x2="205" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="35" y1="216" x2="205" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="35" y1="148" x2="205" y2="148" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="35" y1="114" x2="205" y2="114" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="35" y1="80" x2="205" y2="80" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="35" y1="46" x2="205" y2="46" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="69" y1="46" x2="69" y2="216" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="35" y1="182" x2="205" y2="182" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="35" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="69" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="103" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="137" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="171" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="205" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="31" y="220" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="31" y="186" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="31" y="152" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="31" y="118" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="31" y="84" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="31" y="50" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <line x1="35" y1="46" x2="205" y2="216" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="2"/>
+  <line x1="69" y1="216" x2="205" y2="80" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="2"/>
+  <circle cx="137" cy="148" r="4.5" fill="var(--m-green-ink, #336b40)"/>
+  <rect class="m-knock" x="143" y="130.42" width="43.6" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="145" y="140" font-size="11" font-weight="700" fill="var(--m-green-ink, #336b40)">(2, 1)</text>
+  <polygon points="235,46 405,46 405,216 235,216" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="235" y1="46" x2="235" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="303" y1="46" x2="303" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="337" y1="46" x2="337" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="371" y1="46" x2="371" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="405" y1="46" x2="405" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="235" y1="216" x2="405" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="235" y1="148" x2="405" y2="148" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="235" y1="114" x2="405" y2="114" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="235" y1="80" x2="405" y2="80" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="235" y1="46" x2="405" y2="46" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="269" y1="46" x2="269" y2="216" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="235" y1="182" x2="405" y2="182" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="235" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="269" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="303" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="337" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="371" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="405" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="231" y="220" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="231" y="186" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="231" y="152" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="231" y="118" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="231" y="84" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="231" y="50" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <line x1="235" y1="114" x2="337" y2="216" stroke="var(--m-rose-ink, #b0344d)" stroke-width="2"/>
+  <line x1="235" y1="46" x2="405" y2="216" stroke="var(--m-rose-ink, #b0344d)" stroke-width="2" stroke-dasharray="5 4"/>
+  <polygon points="435,46 605,46 605,216 435,216" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="435" y1="46" x2="435" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="503" y1="46" x2="503" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="537" y1="46" x2="537" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="571" y1="46" x2="571" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="605" y1="46" x2="605" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="435" y1="216" x2="605" y2="216" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="435" y1="148" x2="605" y2="148" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="435" y1="114" x2="605" y2="114" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="435" y1="80" x2="605" y2="80" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="435" y1="46" x2="605" y2="46" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="469" y1="46" x2="469" y2="216" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="435" y1="182" x2="605" y2="182" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="435" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="469" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="503" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="537" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="571" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="605" y="232" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="431" y="220" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="431" y="186" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="431" y="152" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="431" y="118" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="431" y="84" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="431" y="50" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <line x1="435" y1="80" x2="571" y2="216" stroke="var(--m-amber-ink, #85590c)" stroke-width="5" stroke-opacity="0.35"/>
+  <line x1="435" y1="80" x2="571" y2="216" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.6"/>
+  <line x1="452" y1="97" x2="554" y2="199" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="39" y="254" font-size="11" font-weight="700" fill="var(--m-blue-ink, #2f5d9a)">x + y = 3</text>
+  <text x="39" y="271" font-size="11" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">x - y = 1</text>
+  <text x="39" y="288" font-size="11" font-weight="700" fill="var(--m-green-ink, #336b40)">det = 2</text>
+  <text x="239" y="254" font-size="11" font-weight="700" fill="var(--m-rose-ink, #b0344d)">x + y = 1</text>
+  <text x="239" y="271" font-size="11" font-weight="700" fill="var(--m-rose-ink, #b0344d)">x + y = 3</text>
+  <text x="239" y="288" font-size="11" font-weight="700" fill="var(--m-rose-ink, #b0344d)">det = 0</text>
+  <text x="439" y="254" font-size="11" font-weight="700" fill="var(--m-blue-ink, #2f5d9a)">x + y = 2</text>
+  <text x="439" y="271" font-size="11" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">2x + 2y = 4</text>
+  <text x="439" y="288" font-size="11" font-weight="700" fill="var(--m-rose-ink, #b0344d)">det = 0</text>
+</svg>
