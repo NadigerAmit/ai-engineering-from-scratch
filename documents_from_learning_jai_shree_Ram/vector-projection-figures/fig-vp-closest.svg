@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 385" role="img" aria-labelledby="fig-vp-closest-title fig-vp-closest-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-vp-closest-title">The projection is the point on the line closest to A, and the leftover is perpendicular</title>
+  <desc id="fig-vp-closest-desc">A coordinate plot with A = (3,4) and the line through B = (2,1). Dashed segments connect A to three points of the line. To (2,1) the distance is 3.16, to (4,2) the distance is 2.24, to (6,3) the distance is 3.16. The point (4,2) is the projection of A onto B and the segment to it is perpendicular to the line, so it is the shortest.</desc>
+  <rect x="10" y="10" width="620" height="365" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="30" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">WHICH POINT OF THE LINE IS NEAREST TO A?</text>
+  <polygon points="111.36,46 528.64,46 528.64,301 111.36,301" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="111.36" y1="46" x2="111.36" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="204.09" y1="46" x2="204.09" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="250.45" y1="46" x2="250.45" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="296.82" y1="46" x2="296.82" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="343.18" y1="46" x2="343.18" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="389.55" y1="46" x2="389.55" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="435.91" y1="46" x2="435.91" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="482.27" y1="46" x2="482.27" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="528.64" y1="46" x2="528.64" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="111.36" y1="231.45" x2="528.64" y2="231.45" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="111.36" y1="185.09" x2="528.64" y2="185.09" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="111.36" y1="138.73" x2="528.64" y2="138.73" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="111.36" y1="92.36" x2="528.64" y2="92.36" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="111.36" y1="46" x2="528.64" y2="46" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="157.73" y1="46" x2="157.73" y2="301" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="111.36" y1="277.82" x2="528.64" y2="277.82" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="111.36" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="157.73" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="204.09" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="250.45" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="296.82" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="343.18" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="389.55" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="435.91" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">6</text>
+  <text x="482.27" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">7</text>
+  <text x="528.64" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">8</text>
+  <text x="107.36" y="281.82" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="107.36" y="235.45" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="107.36" y="189.09" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="107.36" y="142.73" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="107.36" y="96.36" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="107.36" y="50" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <line x1="111.36" y1="301" x2="528.64" y2="92.36" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="4" stroke-opacity="0.25"/>
+  <line x1="296.82" y1="92.36" x2="250.45" y2="231.45" stroke="var(--m-grey-ink, #5e5e59)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="296.82" y1="92.36" x2="435.91" y2="138.73" stroke="var(--m-grey-ink, #5e5e59)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="296.82" y1="92.36" x2="343.18" y2="185.09" stroke="var(--m-rose-ink, #b0344d)" stroke-width="2.4"/>
+  <polyline points="334.24,189.56 329.77,180.62 338.71,176.15" fill="none" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="250.45" cy="231.45" r="4" fill="var(--m-grey-ink, #5e5e59)"/>
+  <circle cx="435.91" cy="138.73" r="4" fill="var(--m-grey-ink, #5e5e59)"/>
+  <circle cx="343.18" cy="185.09" r="5" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="296.82" cy="92.36" r="4.5" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <rect class="m-knock" x="304.82" y="78.78" width="63.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="306.82" y="88.36" font-size="11" font-weight="700" fill="var(--m-blue-ink, #2f5d9a)">A = (3,4)</text>
+  <rect class="m-knock" x="209.45" y="239.87" width="37" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="244.45" y="249.45" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-grey-ink, #5e5e59)">(2,1)</text>
+  <rect class="m-knock" x="443.91" y="133.15" width="37" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="445.91" y="142.73" font-size="11" font-weight="700" fill="var(--m-grey-ink, #5e5e59)">(6,3)</text>
+  <rect class="m-knock" x="351.18" y="193.51" width="122.8" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="353.18" y="203.09" font-size="11" font-weight="700" fill="var(--m-green-ink, #336b40)">(4,2) = projection</text>
+  <rect class="m-knock" x="177.84" y="148.33" width="89.8" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="265.64" y="157.91" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-grey-ink, #5e5e59)">distance 3.16</text>
+  <rect class="m-knock" x="374.36" y="101.97" width="89.8" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="376.36" y="111.55" font-size="11" font-weight="700" fill="var(--m-grey-ink, #5e5e59)">distance 3.16</text>
+  <rect class="m-knock" x="285.6" y="133.15" width="30.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="314" y="142.73" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-rose-ink, #b0344d)">2.24</text>
+  <text x="30" y="332" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">The shortest segment from A to the line is the perpendicular one.</text>
+  <text x="30" y="349" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">It ends at the projection, which is why least squares uses projection.</text>
+  <text x="30" y="366" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Faint violet band: the line through B = (2,1). Rose: shortest distance, sqrt(5) = 2.24.</text>
+</svg>

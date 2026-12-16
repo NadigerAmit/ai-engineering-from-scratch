@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="fig-vp-plane-3d-title fig-vp-plane-3d-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-vp-plane-3d-title">In 3D, projecting A = (2,3,4) onto the floor plane keeps (2,3,0) and drops the height</title>
+  <desc id="fig-vp-plane-3d-desc">An oblique 3D drawing with x, y and z axes. The floor is the xy-plane, drawn as a shaded parallelogram. A = (2,3,4) rises above the floor. A dashed rose line drops straight down from the tip of A to the floor point (2,3,0). The green arrow from the origin to (2,3,0) is the projection of A onto the plane, and the rose leftover (0,0,4) is perpendicular to the plane.</desc>
+  <rect x="10" y="10" width="620" height="420" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="30" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">PROJECT ONTO A PLANE INSTEAD OF A LINE</text>
+  <polygon points="125,295 47,373 255,341.8 333,263.8" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 4" fill-opacity="0.8"/>
+  <line x1="125" y1="295" x2="54.8" y2="365.2" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="40.8" y="369.2" font-size="11" fill="var(--m-ink-mute, #6f6f6a)">x</text>
+  <line x1="125" y1="295" x2="385" y2="256" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="391" y="260" font-size="11" fill="var(--m-ink-mute, #6f6f6a)">y</text>
+  <line x1="125" y1="295" x2="125" y2="50.6" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="131" y="54.6" font-size="11" fill="var(--m-ink-mute, #6f6f6a)">z</text>
+  <line x1="229" y1="115.6" x2="229" y2="323.6" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <line x1="125" y1="295" x2="225.39" y2="121.83" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="2.6"/>
+  <polygon points="229,115.6 227.76,125.28 221.22,121.49" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <line x1="125" y1="295" x2="222.06" y2="321.69" stroke="var(--m-green-ink, #336b40)" stroke-width="3"/>
+  <polygon points="229,323.6 219.32,324.86 221.32,317.57" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="229" cy="323.6" r="4" fill="var(--m-green-ink, #336b40)"/>
+  <rect class="m-knock" x="237" y="110.02" width="76.6" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="239" y="119.6" font-size="11" font-weight="700" fill="var(--m-blue-ink, #2f5d9a)">A = (2,3,4)</text>
+  <rect class="m-knock" x="237" y="332.02" width="96.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="239" y="341.6" font-size="11" font-weight="700" fill="var(--m-green-ink, #336b40)">proj = (2,3,0)</text>
+  <rect class="m-knock" x="235" y="214.02" width="109.6" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="237" y="223.6" font-size="11" font-weight="700" fill="var(--m-rose-ink, #b0344d)">leftover (0,0,4)</text>
+  <text x="245" y="70" font-size="11" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">violet floor: the xy-plane</text>
+  <text x="30" y="388" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">Projecting onto the xy-plane just zeroes the height: (2,3,4) -&gt; (2,3,0).</text>
+  <text x="30" y="404" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">The leftover points straight up, perpendicular to the whole floor.</text>
+  <text x="30" y="420" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">x points toward the viewer (oblique view).</text>
+</svg>

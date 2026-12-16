@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" role="img" aria-labelledby="fig-vp-angle-title fig-vp-angle-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-vp-angle-title">The scalar projection of A onto B equals the length of A times the cosine of the angle</title>
+  <desc id="fig-vp-angle-desc">A right triangle. Hypotenuse A = (3,4) of length 5. The adjacent side along B = (1,0) has length 3, which equals 5 times cos of the angle. The opposite side has length 4. The angle theta at the origin is 53.13 degrees and cos theta is 0.6.</desc>
+  <rect x="10" y="10" width="620" height="330" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="30" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">RIGHT TRIANGLE: LENGTH OF A, COS(THETA), AND THE PROJECTION</text>
+  <polygon points="162.86,46 477.14,46 477.14,266 162.86,266" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="162.86" y1="46" x2="162.86" y2="266" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="241.43" y1="46" x2="241.43" y2="266" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="280.71" y1="46" x2="280.71" y2="266" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="320" y1="46" x2="320" y2="266" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="359.29" y1="46" x2="359.29" y2="266" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="398.57" y1="46" x2="398.57" y2="266" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="437.86" y1="46" x2="437.86" y2="266" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="477.14" y1="46" x2="477.14" y2="266" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="162.86" y1="195.29" x2="477.14" y2="195.29" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="162.86" y1="156" x2="477.14" y2="156" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="162.86" y1="116.71" x2="477.14" y2="116.71" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="162.86" y1="77.43" x2="477.14" y2="77.43" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="202.14" y1="46" x2="202.14" y2="266" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="162.86" y1="234.57" x2="477.14" y2="234.57" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="162.86" y="282" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="202.14" y="282" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="241.43" y="282" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="280.71" y="282" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="320" y="282" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="359.29" y="282" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="398.57" y="282" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="437.86" y="282" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">6</text>
+  <text x="477.14" y="282" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">7</text>
+  <text x="158.86" y="238.57" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="158.86" y="199.29" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="158.86" y="160" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="158.86" y="120.71" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="158.86" y="81.43" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <polygon points="202.14,234.57 320,234.57 320,77.43" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="1.6" stroke-linejoin="round" fill-opacity="0.6"/>
+  <line x1="202.14" y1="234.57" x2="315.68" y2="83.19" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="2.6"/>
+  <polygon points="320,77.43 317.62,86.9 311.58,82.36" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <line x1="202.14" y1="234.57" x2="234.23" y2="234.57" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="3"/>
+  <polygon points="241.43,234.57 232.43,238.35 232.43,230.79" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <polyline points="246.14,234.57 246.05,231.66 245.76,228.76 245.28,225.89 244.61,223.05 243.75,220.26 242.71,217.54 241.5,214.89 240.11,212.33 238.55,209.87 236.84,207.51 234.97,205.28 232.96,203.17" fill="none" stroke="var(--m-indigo-ink, #4b4f9e)" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="232.96" y1="203.17" x2="232.79" y2="203.02" stroke="var(--m-indigo-ink, #4b4f9e)" stroke-width="1.4"/>
+  <polygon points="228.54,199.37 235.77,201.7 231.94,206.16" fill="var(--m-indigo-ink, #4b4f9e)"/>
+  <polyline points="310,234.57 310,224.57 320,224.57" fill="none" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect class="m-knock" x="206.87" y="142.42" width="50.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="255.07" y="152" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-blue-ink, #2f5d9a)">|A| = 5</text>
+  <text x="280.71" y="251.57" font-size="11" font-weight="700" text-anchor="middle" fill="var(--m-green-ink, #336b40)">adjacent = |A| cos(theta) = 3</text>
+  <rect class="m-knock" x="328" y="150.42" width="83.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="330" y="160" font-size="11" font-weight="700" fill="var(--m-rose-ink, #b0344d)">opposite = 4</text>
+  <rect class="m-knock" x="256.14" y="202.99" width="116.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="258.14" y="212.57" font-size="11" font-weight="700" fill="var(--m-indigo-ink, #4b4f9e)">theta = 53.13 deg</text>
+  <text x="221.79" y="226.57" font-size="11" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">B</text>
+  <text x="30" y="296" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">cos(theta) = 3 / 5 = 0.6, so the scalar projection = |A| cos(theta) = 5 x 0.6 = 3.</text>
+  <text x="30" y="313" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Only the direction of B matters here, not its length: B can be (1,0), (2,0) or (50,0).</text>
+  <text x="30" y="330" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Cosine (0.6) is the shape of the triangle; the projection (3) is one side.</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 385" role="img" aria-labelledby="fig-vp-pca-title fig-vp-pca-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-vp-pca-title">Projecting data onto one direction turns each 2D point into a single number</title>
+  <desc id="fig-vp-pca-desc">A scatter of 14 points stretched along a direction u at 30 degrees. Each point is projected onto the line through u with a dashed segment. The projected positions, measured as the dot product with the unit vector u, are the new one-dimensional coordinates. About 97 percent of the squared distance from the centre is kept.</desc>
+  <rect x="10" y="10" width="620" height="365" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="30" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">DIMENSIONALITY REDUCTION BY PROJECTION</text>
+  <polygon points="65,46 575,46 575,301 65,301" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="65" y1="46" x2="65" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="107.5" y1="46" x2="107.5" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="150" y1="46" x2="150" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="192.5" y1="46" x2="192.5" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="235" y1="46" x2="235" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="277.5" y1="46" x2="277.5" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="362.5" y1="46" x2="362.5" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="405" y1="46" x2="405" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="447.5" y1="46" x2="447.5" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="490" y1="46" x2="490" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="532.5" y1="46" x2="532.5" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="575" y1="46" x2="575" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="65" y1="271.25" x2="575" y2="271.25" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="65" y1="228.75" x2="575" y2="228.75" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="65" y1="143.75" x2="575" y2="143.75" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="65" y1="101.25" x2="575" y2="101.25" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="65" y1="58.75" x2="575" y2="58.75" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="320" y1="46" x2="320" y2="301" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="65" y1="186.25" x2="575" y2="186.25" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="65" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-6</text>
+  <text x="150" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-4</text>
+  <text x="235" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-2</text>
+  <text x="320" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="405" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="490" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="575" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">6</text>
+  <text x="61" y="275.25" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-2</text>
+  <text x="61" y="190.25" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="61" y="105.25" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <line x1="113.89" y1="305.25" x2="526.11" y2="67.25" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.6"/>
+  <line x1="168.24" y1="291.43" x2="160.64" y2="278.26" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="160.64" cy="278.26" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="200.91" y1="288.37" x2="186.46" y2="263.35" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="186.46" cy="263.35" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="205.15" y1="225.34" x2="216.94" y2="245.75" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="216.94" cy="245.75" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="221.72" y1="225.89" x2="229.13" y2="238.72" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="229.13" cy="238.72" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="262.98" y1="241.65" x2="253.25" y2="224.79" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="253.25" cy="224.79" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="297.42" y1="217.3" x2="289.62" y2="203.79" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="289.62" cy="203.79" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="310.45" y1="203.14" x2="305.52" y2="194.61" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="305.52" cy="194.61" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="327.41" y1="170.84" x2="332.23" y2="179.19" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="332.23" cy="179.19" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="354.41" y1="168.04" x2="353.69" y2="166.8" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="353.69" cy="166.8" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="385.98" y1="156.07" x2="382.56" y2="150.13" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="382.56" cy="150.13" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="388.45" y1="128.45" x2="396.37" y2="142.16" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="396.37" cy="142.16" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="447.82" y1="148.89" x2="432.04" y2="121.56" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="432.04" cy="121.56" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="459.93" y1="134.88" x2="447.19" y2="112.82" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="447.19" cy="112.82" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="491.28" y1="122.69" x2="475.99" y2="96.19" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.8"/>
+  <circle cx="475.99" cy="96.19" r="3" fill="var(--m-green-ink, #336b40)"/>
+  <circle cx="168.24" cy="291.43" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <circle cx="200.91" cy="288.37" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <circle cx="205.15" cy="225.34" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <circle cx="221.72" cy="225.89" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <circle cx="262.98" cy="241.65" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <circle cx="297.42" cy="217.3" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <circle cx="310.45" cy="203.14" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <circle cx="327.41" cy="170.84" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <circle cx="354.41" cy="168.04" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <circle cx="385.98" cy="156.07" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <circle cx="388.45" cy="128.45" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <circle cx="447.82" cy="148.89" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <circle cx="459.93" cy="134.88" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <circle cx="491.28" cy="122.69" r="3.6" fill="var(--m-plum-ink, #8a3d72)"/>
+  <line x1="320" y1="186.25" x2="350.57" y2="168.6" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="3"/>
+  <polygon points="356.81,165 350.9,172.77 347.12,166.23" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <rect class="m-knock" x="394.81" y="187.42" width="103" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="396.81" y="197" font-size="11" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">u (unit vector)</text>
+  <rect class="m-knock" x="508.35" y="58.54" width="96.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="510.35" y="68.12" font-size="11" font-weight="700" fill="var(--m-green-ink, #336b40)">projected data</text>
+  <text x="30" y="332" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">New coordinate = scalar projection x . u. About 97% of the spread survives.</text>
+  <text x="30" y="349" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Plum: original 2D points. Green: their projections. Dashed rose: what is thrown away.</text>
+  <text x="30" y="366" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">PCA chooses u so that as little as possible is thrown away.</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 355" role="img" aria-labelledby="fig-vp-embedding-title fig-vp-embedding-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-vp-embedding-title">Two embedding examples: projection onto a reference axis, and projection onto a parallel vector</title>
+  <desc id="fig-vp-embedding-desc">Two plots with the embedding A = (0.8,0.6). Left: projection onto B = (1,0) gives (0.8,0), the part of A along the chosen axis. Right: B = (0.4,0.3) points in the same direction as A, so the projection of A onto B is A itself, (0.8,0.6), and the cosine similarity is 1.</desc>
+  <rect x="10" y="10" width="620" height="335" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="30" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">REFERENCE AXIS B = (1,0)</text>
+  <text x="340" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">PARALLEL VECTOR B = (0.4,0.3)</text>
+  <polygon points="35.63,46 304.38,46 304.38,261 35.63,261" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="116.25" y1="46" x2="116.25" y2="261" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="161.04" y1="46" x2="161.04" y2="261" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="205.83" y1="46" x2="205.83" y2="261" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="250.63" y1="46" x2="250.63" y2="261" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="295.42" y1="46" x2="295.42" y2="261" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="35.63" y1="180.38" x2="304.38" y2="180.38" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="35.63" y1="135.58" x2="304.38" y2="135.58" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="35.63" y1="90.79" x2="304.38" y2="90.79" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="35.63" y1="46" x2="304.38" y2="46" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="71.46" y1="46" x2="71.46" y2="261" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="35.63" y1="225.17" x2="304.38" y2="225.17" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="71.46" y="277" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0.00</text>
+  <text x="116.25" y="277" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0.25</text>
+  <text x="161.04" y="277" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0.50</text>
+  <text x="205.83" y="277" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0.75</text>
+  <text x="250.63" y="277" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1.00</text>
+  <text x="295.42" y="277" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1.25</text>
+  <text x="31.63" y="229.17" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0.00</text>
+  <text x="31.63" y="184.38" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0.25</text>
+  <text x="31.63" y="139.58" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0.50</text>
+  <text x="31.63" y="94.79" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0.75</text>
+  <text x="31.63" y="50" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1.00</text>
+  <polygon points="345.63,46 614.38,46 614.38,261 345.63,261" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="426.25" y1="46" x2="426.25" y2="261" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="471.04" y1="46" x2="471.04" y2="261" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="515.83" y1="46" x2="515.83" y2="261" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="560.63" y1="46" x2="560.63" y2="261" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="605.42" y1="46" x2="605.42" y2="261" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="345.63" y1="180.38" x2="614.38" y2="180.38" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="345.63" y1="135.58" x2="614.38" y2="135.58" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="345.63" y1="90.79" x2="614.38" y2="90.79" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="345.63" y1="46" x2="614.38" y2="46" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="381.46" y1="46" x2="381.46" y2="261" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="345.63" y1="225.17" x2="614.38" y2="225.17" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="381.46" y="277" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0.00</text>
+  <text x="426.25" y="277" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0.25</text>
+  <text x="471.04" y="277" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0.50</text>
+  <text x="515.83" y="277" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0.75</text>
+  <text x="560.63" y="277" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1.00</text>
+  <text x="605.42" y="277" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1.25</text>
+  <text x="341.63" y="229.17" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0.00</text>
+  <text x="341.63" y="184.38" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0.25</text>
+  <text x="341.63" y="139.58" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0.50</text>
+  <text x="341.63" y="94.79" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0.75</text>
+  <text x="341.63" y="50" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1.00</text>
+  <line x1="71.46" y1="225.17" x2="209.03" y2="121.99" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="2.6"/>
+  <polygon points="214.79,117.67 209.86,126.09 205.32,120.04" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <line x1="214.79" y1="117.67" x2="214.79" y2="225.17" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="71.46" y1="230.54" x2="207.59" y2="230.54" stroke="var(--m-green-ink, #336b40)" stroke-width="3"/>
+  <polygon points="214.79,230.54 205.79,234.32 205.79,226.76" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="71.46" y1="225.17" x2="244.23" y2="225.17" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <polygon points="250.63,225.17 242.63,228.53 242.63,221.81" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <rect class="m-knock" x="118.99" y="104.09" width="89.8" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="206.79" y="113.67" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-blue-ink, #2f5d9a)">A = (0.8,0.6)</text>
+  <rect class="m-knock" x="218.79" y="201.59" width="96.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="220.79" y="211.17" font-size="11" font-weight="700" fill="var(--m-green-ink, #336b40)">proj = (0.8,0)</text>
+  <line x1="381.46" y1="225.17" x2="519.03" y2="121.99" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="2.6"/>
+  <polygon points="524.79,117.67 519.86,126.09 515.32,120.04" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <line x1="381.46" y1="225.17" x2="447.37" y2="175.74" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="3.4"/>
+  <polygon points="453.13,171.42 448.19,179.84 443.66,173.79" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <circle cx="524.79" cy="117.67" r="6" fill="none" stroke="var(--m-green-ink, #336b40)" stroke-width="1.2"/>
+  <rect class="m-knock" x="380.79" y="104.09" width="136" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="514.79" y="113.67" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-blue-ink, #2f5d9a)">A = proj = (0.8,0.6)</text>
+  <rect class="m-knock" x="461.13" y="177.84" width="89.8" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="463.13" y="187.42" font-size="11" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">B = (0.4,0.3)</text>
+  <text x="30" y="296" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">Left: A.B = 0.8, B.B = 1: proj = 0.8 B</text>
+  <text x="340" y="296" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">Right: A.B = 0.5, B.B = 0.25: proj = 2B</text>
+  <text x="30" y="318" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">The ring on the right marks the projection landing exactly on the tip of A.</text>
+  <text x="30" y="335" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">These are made-up 2D "embeddings"; real embeddings have hundreds of dimensions.</text>
+</svg>

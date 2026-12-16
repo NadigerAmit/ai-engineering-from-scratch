@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 385" role="img" aria-labelledby="fig-vp-decomposition-title fig-vp-decomposition-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-vp-decomposition-title">A splits into a part along B and a part perpendicular to B, and the two parts add back to A</title>
+  <desc id="fig-vp-decomposition-desc">A coordinate plot with A = (3,4) and B = (2,1). The parallel part is (4,2) along B, drawn in green. The perpendicular part is (-1,2), drawn in rose from the origin and again from the tip of the green arrow. Together they form a rectangle whose diagonal is A. The right angle at the origin shows the two parts are perpendicular.</desc>
+  <rect x="10" y="10" width="620" height="365" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="30" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">A = PARALLEL PART + PERPENDICULAR PART</text>
+  <polygon points="111.36,46 528.64,46 528.64,301 111.36,301" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="111.36" y1="46" x2="111.36" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="157.73" y1="46" x2="157.73" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="250.45" y1="46" x2="250.45" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="296.82" y1="46" x2="296.82" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="343.18" y1="46" x2="343.18" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="389.55" y1="46" x2="389.55" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="435.91" y1="46" x2="435.91" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="482.27" y1="46" x2="482.27" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="528.64" y1="46" x2="528.64" y2="301" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="111.36" y1="231.45" x2="528.64" y2="231.45" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="111.36" y1="185.09" x2="528.64" y2="185.09" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="111.36" y1="138.73" x2="528.64" y2="138.73" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="111.36" y1="92.36" x2="528.64" y2="92.36" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="111.36" y1="46" x2="528.64" y2="46" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="204.09" y1="46" x2="204.09" y2="301" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="111.36" y1="277.82" x2="528.64" y2="277.82" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="111.36" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-2</text>
+  <text x="157.73" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="204.09" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="250.45" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="296.82" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="343.18" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="389.55" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="435.91" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="482.27" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">6</text>
+  <text x="528.64" y="317" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">7</text>
+  <text x="107.36" y="281.82" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="107.36" y="235.45" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="107.36" y="189.09" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="107.36" y="142.73" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="107.36" y="96.36" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="107.36" y="50" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <line x1="111.36" y1="324.18" x2="528.64" y2="115.55" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="4" stroke-opacity="0.2"/>
+  <line x1="204.09" y1="277.82" x2="160.95" y2="191.53" stroke="var(--m-rose-ink, #b0344d)" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <polygon points="157.73,185.09 165.13,191.45 158.37,194.83" fill="var(--m-rose-ink, #b0344d)"/>
+  <line x1="157.73" y1="185.09" x2="343.18" y2="92.36" stroke="var(--m-green-ink, #336b40)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="389.55" y1="185.09" x2="346.04" y2="98.09" stroke="var(--m-rose-ink, #b0344d)" stroke-width="2.4"/>
+  <polygon points="343.18,92.36 349.76,98.02 343.75,101.02" fill="var(--m-rose-ink, #b0344d)"/>
+  <line x1="204.09" y1="277.82" x2="383.11" y2="188.31" stroke="var(--m-green-ink, #336b40)" stroke-width="3"/>
+  <polygon points="389.55,185.09 383.19,192.5 379.81,185.73" fill="var(--m-green-ink, #336b40)"/>
+  <line x1="204.09" y1="277.82" x2="338.86" y2="98.12" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="2.6"/>
+  <polygon points="343.18,92.36 340.81,101.83 334.76,97.3" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <line x1="204.09" y1="277.82" x2="290.38" y2="234.67" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="3"/>
+  <polygon points="296.82,231.45 290.46,238.86 287.08,232.1" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <polyline points="213.92,272.9 209.01,263.07 199.17,267.98" fill="none" stroke="var(--m-indigo-ink, #4b4f9e)" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect class="m-knock" x="351.18" y="78.78" width="63.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="353.18" y="88.36" font-size="11" font-weight="700" fill="var(--m-blue-ink, #2f5d9a)">A = (3,4)</text>
+  <rect class="m-knock" x="298.82" y="239.87" width="63.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="300.82" y="249.45" font-size="11" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">B = (2,1)</text>
+  <rect class="m-knock" x="397.55" y="191.51" width="96.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="399.55" y="201.09" font-size="11" font-weight="700" fill="var(--m-green-ink, #336b40)">parallel (4,2)</text>
+  <rect class="m-knock" x="149.73" y="169.51" width="76.6" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="151.73" y="179.09" font-size="11" font-weight="700" fill="var(--m-rose-ink, #b0344d)">perp (-1,2)</text>
+  <text x="30" y="332" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">(4,2) + (-1,2) = (3,4). The parts are perpendicular: (4)(-1) + (2)(2) = 0.</text>
+  <text x="30" y="349" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">The two parts and A form a right triangle, so 25 = 20 + 5 (Pythagoras).</text>
+  <text x="30" y="366" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Dashed copies complete the rectangle; "perp" means perpendicular part.</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 365" role="img" aria-labelledby="fig-vp-shadow-title fig-vp-shadow-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="fig-vp-shadow-title">Projecting A = (3,4) onto B = (1,0) drops a perpendicular and keeps the part along B</title>
+  <desc id="fig-vp-shadow-desc">A coordinate plot. Vector A = (3,4) in blue, direction B = (1,0) in violet along the x-axis. A dashed rose line drops straight down from the tip of A to the point (3,0) on the x-axis. The green arrow from the origin to (3,0) is the projection of A onto B. The rose vector (0,4) is what is left over, and it meets the x-axis at a right angle.</desc>
+  <rect x="10" y="10" width="620" height="345" rx="8" fill="var(--m-panel, #f3f1e8)" stroke="var(--m-panel-edge, #e4e1d4)"/>
+  <text x="30" y="34" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">THE SHADOW OF A ON THE LINE THROUGH B</text>
+  <polygon points="163.33,46 476.67,46 476.67,281 163.33,281" fill="none" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1" stroke-linejoin="round"/>
+  <line x1="163.33" y1="46" x2="163.33" y2="281" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="241.67" y1="46" x2="241.67" y2="281" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="280.83" y1="46" x2="280.83" y2="281" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="320" y1="46" x2="320" y2="281" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="359.17" y1="46" x2="359.17" y2="281" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="398.33" y1="46" x2="398.33" y2="281" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="437.5" y1="46" x2="437.5" y2="281" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="476.67" y1="46" x2="476.67" y2="281" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="163.33" y1="281" x2="476.67" y2="281" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="163.33" y1="202.67" x2="476.67" y2="202.67" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="163.33" y1="163.5" x2="476.67" y2="163.5" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="163.33" y1="124.33" x2="476.67" y2="124.33" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="163.33" y1="85.17" x2="476.67" y2="85.17" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="163.33" y1="46" x2="476.67" y2="46" stroke="var(--m-panel-edge, #e4e1d4)" stroke-width="1"/>
+  <line x1="202.5" y1="46" x2="202.5" y2="281" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <line x1="163.33" y1="241.83" x2="476.67" y2="241.83" stroke="var(--m-ink-mute, #6f6f6a)" stroke-width="1.2"/>
+  <text x="163.33" y="297" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="202.5" y="297" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="241.67" y="297" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="280.83" y="297" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="320" y="297" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="359.17" y="297" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="398.33" y="297" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <text x="437.5" y="297" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">6</text>
+  <text x="476.67" y="297" font-size="11" text-anchor="middle" fill="var(--m-ink-mute, #6f6f6a)">7</text>
+  <text x="159.33" y="285" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">-1</text>
+  <text x="159.33" y="245.83" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">0</text>
+  <text x="159.33" y="206.67" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">1</text>
+  <text x="159.33" y="167.5" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">2</text>
+  <text x="159.33" y="128.33" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">3</text>
+  <text x="159.33" y="89.17" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">4</text>
+  <text x="159.33" y="50" font-size="11" text-anchor="end" fill="var(--m-ink-mute, #6f6f6a)">5</text>
+  <line x1="163.33" y1="241.83" x2="476.67" y2="241.83" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="4" stroke-opacity="0.25"/>
+  <line x1="202.5" y1="241.83" x2="315.68" y2="90.93" stroke="var(--m-blue-ink, #2f5d9a)" stroke-width="2.6"/>
+  <polygon points="320,85.17 317.62,94.63 311.58,90.1" fill="var(--m-blue-ink, #2f5d9a)"/>
+  <line x1="320" y1="85.17" x2="320" y2="237.92" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <line x1="202.5" y1="241.83" x2="234.47" y2="241.83" stroke="var(--m-violet-ink, #5b4fa3)" stroke-width="3"/>
+  <polygon points="241.67,241.83 232.67,245.61 232.67,238.05" fill="var(--m-violet-ink, #5b4fa3)"/>
+  <line x1="204.46" y1="244.97" x2="312.8" y2="244.97" stroke="var(--m-green-ink, #336b40)" stroke-width="3"/>
+  <polygon points="320,244.97 311,248.75 311,241.19" fill="var(--m-green-ink, #336b40)"/>
+  <polyline points="310,241.83 310,231.83 320,231.83" fill="none" stroke="var(--m-rose-ink, #b0344d)" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect class="m-knock" x="250.6" y="71.59" width="63.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="312" y="81.17" font-size="11" font-weight="700" text-anchor="end" fill="var(--m-blue-ink, #2f5d9a)">A = (3,4)</text>
+  <rect class="m-knock" x="241.67" y="222.25" width="63.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="243.67" y="231.83" font-size="11" font-weight="700" fill="var(--m-violet-ink, #5b4fa3)">B = (1,0)</text>
+  <rect class="m-knock" x="328" y="157.92" width="96.4" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="330" y="167.5" font-size="11" font-weight="700" fill="var(--m-rose-ink, #b0344d)">leftover (0,4)</text>
+  <rect class="m-knock" x="328" y="251.39" width="83.2" height="13" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="330" y="260.97" font-size="11" font-weight="700" fill="var(--m-green-ink, #336b40)">proj = (3,0)</text>
+  <text x="30" y="312" font-size="11" font-weight="700" fill="var(--m-ink, #1a1a1a)">Projection keeps only the part of A that points along B: 3 units east, 0 north.</text>
+  <text x="30" y="329" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Dashed rose: the "light" falls straight down, at a right angle to B (the shadow idea).</text>
+  <text x="30" y="346" font-size="11" fill="var(--m-ink-soft, #4a4a4a)">Faint violet band: the line through B. The projection always lies on this line.</text>
+</svg>
