@@ -34,7 +34,7 @@
 |---|---|---|
 | $A,\ B$ | "A", "B" | Vectors (lists of numbers). $A$ is the vector being projected; $B$ is the direction |
 | $A\cdot B$ | "A dot B" | Multiply matching entries and add |
-| $\|A\|$ | "length of A" | $\sqrt{a_1^2+a_2^2+\dots}$ |
+| $\Vert A\Vert$ | "length of A" | $\sqrt{a_1^2+a_2^2+\dots}$ |
 | $\mathrm{proj}_B(A)$ | "projection of A onto B" | The vector part of A along B |
 | $\mathrm{comp}_B(A)$ | "component of A along B" | The signed length of that part (a single number) |
 | $\theta$ | "theta" | The angle between $A$ and $B$ |
@@ -106,7 +106,7 @@ Your total movement is represented by:
 $$
 A =
 \begin{bmatrix}
-3\\
+3\cr
 4
 \end{bmatrix}
 $$
@@ -120,7 +120,7 @@ The east direction can be represented by:
 $$
 B =
 \begin{bmatrix}
-1\\
+1\cr
 0
 \end{bmatrix}
 $$
@@ -133,7 +133,7 @@ $$
 \boxed{
 \mathrm{proj}_B(A)=
 \begin{bmatrix}
-3\\
+3\cr
 0
 \end{bmatrix}
 }
@@ -186,7 +186,7 @@ Suppose we have two vectors:
 $$
 A =
 \begin{bmatrix}
-a_1\\
+a_1\cr
 a_2
 \end{bmatrix}
 $$
@@ -194,7 +194,7 @@ $$
 $$
 B =
 \begin{bmatrix}
-b_1\\
+b_1\cr
 b_2
 \end{bmatrix}
 $$
@@ -239,7 +239,7 @@ $$
 Expand:
 
 $$
-A\cdot B-c\,(B\cdot B)=0
+A\cdot B-c\ (B\cdot B)=0
 $$
 
 Solve for $c$:
@@ -259,7 +259,7 @@ Consider:
 $$
 A =
 \begin{bmatrix}
-3\\
+3\cr
 4
 \end{bmatrix}
 $$
@@ -267,7 +267,7 @@ $$
 $$
 B =
 \begin{bmatrix}
-1\\
+1\cr
 0
 \end{bmatrix}
 $$
@@ -323,7 +323,7 @@ $$
 \mathrm{proj}_B(A)=
 \frac{3}{1}
 \begin{bmatrix}
-1\\
+1\cr
 0
 \end{bmatrix}
 $$
@@ -334,7 +334,7 @@ $$
 \boxed{
 \mathrm{proj}_B(A)=
 \begin{bmatrix}
-3\\
+3\cr
 0
 \end{bmatrix}
 }
@@ -385,14 +385,14 @@ Formula:
 $$
 \boxed{
 \mathrm{comp}_B(A)=
-\frac{A\cdot B}{\|B\|}
+\frac{A\cdot B}{\Vert B\Vert}
 }
 $$
 
 Where:
 
 $$
-\|B\|=\sqrt{b_1^2+b_2^2}
+\Vert B\Vert=\sqrt{b_1^2+b_2^2}
 $$
 
 For our example:
@@ -408,7 +408,7 @@ $$
 Magnitude of B:
 
 $$
-\|B\|=\sqrt{1^2+0^2}=1
+\Vert B\Vert=\sqrt{1^2+0^2}=1
 $$
 
 Therefore:
@@ -460,15 +460,15 @@ The vector projection is the scalar projection placed on a **unit vector** (a ve
 
 $$
 \boxed{
-\mathrm{proj}_B(A)=\mathrm{comp}_B(A)\;\hat B,
+\mathrm{proj}_B(A)=\mathrm{comp}_B(A)\ \hat B,
 \qquad
-\hat B=\frac{B}{\|B\|}
+\hat B=\frac{B}{\Vert B\Vert}
 }
 $$
 
 Check with $A=[3,4]$ and $B=[2,1]$:
 
-- $\|B\|=\sqrt5\approx2.236$ and $A\cdot B=10$, so $\mathrm{comp}_B(A)=10/\sqrt5\approx4.472$.
+- $\Vert B\Vert=\sqrt5\approx2.236$ and $A\cdot B=10$, so $\mathrm{comp}_B(A)=10/\sqrt5\approx4.472$.
 - $\hat B=[2,1]/\sqrt5\approx[0.894,0.447]$.
 - $\mathrm{proj}_B(A)\approx4.472\times[0.894,0.447]=[4,2]$.
 
@@ -487,7 +487,7 @@ Consider:
 $$
 A =
 \begin{bmatrix}
-3\\
+3\cr
 4
 \end{bmatrix}
 $$
@@ -495,7 +495,7 @@ $$
 $$
 B =
 \begin{bmatrix}
-1\\
+1\cr
 1
 \end{bmatrix}
 $$
@@ -530,7 +530,7 @@ $$
 \mathrm{proj}_B(A)=
 \frac{7}{2}
 \begin{bmatrix}
-1\\
+1\cr
 1
 \end{bmatrix}
 $$
@@ -541,7 +541,7 @@ $$
 \boxed{
 \mathrm{proj}_B(A)=
 \begin{bmatrix}
-3.5\\
+3.5\cr
 3.5
 \end{bmatrix}
 }
@@ -598,7 +598,7 @@ Consider:
 $$
 A =
 \begin{bmatrix}
-3\\
+3\cr
 0
 \end{bmatrix}
 $$
@@ -606,7 +606,7 @@ $$
 $$
 B =
 \begin{bmatrix}
-0\\
+0\cr
 4
 \end{bmatrix}
 $$
@@ -659,7 +659,7 @@ Consider:
 $$
 A =
 \begin{bmatrix}
--3\\
+-3\cr
 0
 \end{bmatrix}
 $$
@@ -667,7 +667,7 @@ $$
 $$
 B =
 \begin{bmatrix}
-1\\
+1\cr
 0
 \end{bmatrix}
 $$
@@ -688,7 +688,7 @@ $$
 \mathrm{proj}_B(A)=
 -3
 \begin{bmatrix}
-1\\
+1\cr
 0
 \end{bmatrix}
 $$
@@ -739,35 +739,35 @@ The dot product is:
 
 $$
 \boxed{
-A\cdot B=\|A\|\|B\|\cos(\theta)
+A\cdot B=\Vert A\Vert\Vert B\Vert\cos(\theta)
 }
 $$
 
 Where:
 
-- $\|A\|$ is the magnitude of A.
-- $\|B\|$ is the magnitude of B.
+- $\Vert A\Vert$ is the magnitude of A.
+- $\Vert B\Vert$ is the magnitude of B.
 - $\theta$ is the angle between the vectors.
 
 The scalar projection formula is:
 
 $$
 \mathrm{comp}_B(A)=
-\frac{A\cdot B}{\|B\|}
+\frac{A\cdot B}{\Vert B\Vert}
 $$
 
 Substitute the dot product formula:
 
 $$
 \mathrm{comp}_B(A)=
-\frac{\|A\|\|B\|\cos(\theta)}{\|B\|}
+\frac{\Vert A\Vert\Vert B\Vert\cos(\theta)}{\Vert B\Vert}
 $$
 
-Cancel $\|B\|$:
+Cancel $\Vert B\Vert$:
 
 $$
 \boxed{
-\mathrm{comp}_B(A)=\|A\|\cos(\theta)
+\mathrm{comp}_B(A)=\Vert A\Vert\cos(\theta)
 }
 $$
 
@@ -784,7 +784,7 @@ Only the direction of B matters.
 
 ### 11.1 The right-triangle picture
 
-This is ordinary school trigonometry. Drop the perpendicular from the tip of A onto the line through B. You get a right triangle whose longest side is A, and the side lying along B has length $\|A\|\cos\theta$ ("adjacent over hypotenuse").
+This is ordinary school trigonometry. Drop the perpendicular from the tip of A onto the line through B. You get a right triangle whose longest side is A, and the side lying along B has length $\Vert A\Vert\cos\theta$ ("adjacent over hypotenuse").
 
 ![The right triangle formed by A, its projection, and the leftover](vector-projection-figures/fig-vp-angle.svg)
 
@@ -803,7 +803,7 @@ Formula:
 $$
 \boxed{
 \cos(\theta)=
-\frac{A\cdot B}{\|A\|\|B\|}
+\frac{A\cdot B}{\Vert A\Vert\Vert B\Vert}
 }
 $$
 
@@ -824,13 +824,13 @@ $$
 Magnitude of A:
 
 $$
-\|A\|=\sqrt{3^2+4^2}=5
+\Vert A\Vert=\sqrt{3^2+4^2}=5
 $$
 
 Magnitude of B:
 
 $$
-\|B\|=1
+\Vert B\Vert=1
 $$
 
 Dot product:
@@ -873,9 +873,9 @@ $$
 ### 12.1 How they relate in one line
 
 $$
-\mathrm{comp}_B(A)=\|A\|\cos(\theta)
+\mathrm{comp}_B(A)=\Vert A\Vert\cos(\theta)
 \qquad\Longrightarrow\qquad
-\cos(\theta)=\frac{\mathrm{comp}_B(A)}{\|A\|}
+\cos(\theta)=\frac{\mathrm{comp}_B(A)}{\Vert A\Vert}
 $$
 
 Cosine similarity is the scalar projection **divided by the length of A**. If you first scale both vectors to length 1, the cosine, the dot product, and the scalar projection are all the same number. This is why vector databases normalise embeddings and then use fast dot products.
@@ -972,7 +972,7 @@ Check that the pieces are perpendicular: $[4,2]\cdot[-1,2]=-4+4=0$.
 Because the two parts are perpendicular, their squared lengths add up to the squared length of A:
 
 $$
-\|A\|^2=\|A_{\parallel}\|^2+\|A_{\perp}\|^2
+\Vert A\Vert^2=\Vert A_{\parallel}\Vert^2+\Vert A_{\perp}\Vert^2
 \qquad\Rightarrow\qquad
 25=20+5
 $$
@@ -1015,7 +1015,7 @@ The projection wins. The segment from A to it is the perpendicular leftover.
 
 - **Least squares:** fitting a line or a model to data means finding the closest point the model can reach, which is a projection.
 - **Compression and PCA:** projecting onto a few directions keeps the closest possible approximation.
-- **Error:** the length of the leftover, $\|A_{\perp}\|$, is exactly the error of the approximation.
+- **Error:** the length of the leftover, $\Vert A_{\perp}\Vert$, is exactly the error of the approximation.
 
 ---
 
@@ -1023,28 +1023,28 @@ The projection wins. The segment from A to it is the perpendicular leftover.
 
 > **In plain words:** Projecting onto B is a linear operation, so it can be written as a matrix $P$. Multiply any vector by $P$ and you get its shadow on B. In code you build $P$ once and reuse it for many vectors.
 
-Because $\mathrm{proj}_B(A)=\dfrac{B\,(B\cdot A)}{B\cdot B}$ and $B\cdot A=B^TA$, we can write:
+Because $\mathrm{proj}_B(A)=\dfrac{B\ (B\cdot A)}{B\cdot B}$ and $B\cdot A=B^TA$, we can write:
 
 $$
 \boxed{
 P=\frac{BB^T}{B^TB},
 \qquad
-\mathrm{proj}_B(A)=P\,A
+\mathrm{proj}_B(A)=P\ A
 }
 $$
 
 For $B=[2,1]$ (as a column), $BB^T$ is the outer product and $B^TB=5$:
 
 $$
-BB^T=\begin{bmatrix}2\\1\end{bmatrix}\begin{bmatrix}2&1\end{bmatrix}=\begin{bmatrix}4&2\\2&1\end{bmatrix},
+BB^T=\begin{bmatrix}2\cr 1\end{bmatrix}\begin{bmatrix}2&1\end{bmatrix}=\begin{bmatrix}4&2\cr 2&1\end{bmatrix},
 \qquad
-P=\frac15\begin{bmatrix}4&2\\2&1\end{bmatrix}=\begin{bmatrix}0.8&0.4\\0.4&0.2\end{bmatrix}
+P=\frac15\begin{bmatrix}4&2\cr 2&1\end{bmatrix}=\begin{bmatrix}0.8&0.4\cr 0.4&0.2\end{bmatrix}
 $$
 
 Apply it to $A=[3,4]$:
 
 $$
-PA=\begin{bmatrix}0.8&0.4\\0.4&0.2\end{bmatrix}\begin{bmatrix}3\\4\end{bmatrix}=\begin{bmatrix}4\\2\end{bmatrix}
+PA=\begin{bmatrix}0.8&0.4\cr 0.4&0.2\end{bmatrix}\begin{bmatrix}3\cr 4\end{bmatrix}=\begin{bmatrix}4\cr 2\end{bmatrix}
 $$
 
 This matches Section 13. The matrix $I-P$ projects onto the perpendicular part: $(I-P)A=[-1,2]$.
@@ -1082,7 +1082,7 @@ B\cdot B=1+4+4=9,
 \mathrm{proj}_B(A)=\frac{16}{9}[1,2,2]\approx[1.78,\ 3.56,\ 3.56]
 $$
 
-The leftover is $A_{\perp}\approx[0.22,\ -0.56,\ 0.44]$, and $A_{\perp}\cdot B=0.22-1.11+0.89=0$, so it is perpendicular. The Pythagorean check holds too: $\|A\|^2=29$ and $5.33^2+0.745^2\approx28.44+0.56=29$.
+The leftover is $A_{\perp}\approx[0.22,\ -0.56,\ 0.44]$, and $A_{\perp}\cdot B=0.22-1.11+0.89=0$, so it is perpendicular. The Pythagorean check holds too: $\Vert A\Vert^2=29$ and $5.33^2+0.745^2\approx28.44+0.56=29$.
 
 ### 16.2 Onto a plane
 
@@ -1096,7 +1096,7 @@ For a general plane spanned by the columns of a matrix $M$, the projection matri
 
 $$
 \boxed{
-P=M\,(M^TM)^{-1}M^T
+P=M\ (M^TM)^{-1}M^T
 }
 $$
 
@@ -1413,7 +1413,7 @@ It constructs new directions from combinations of the original features and proj
 
 #### Picture: one direction
 
-With one unit vector $u$, each data point $x$ becomes a single number $x\cdot u$ (its scalar projection). The point is then summarised by that number, or drawn back on the line as $(x\cdot u)\,u$.
+With one unit vector $u$, each data point $x$ becomes a single number $x\cdot u$ (its scalar projection). The point is then summarised by that number, or drawn back on the line as $(x\cdot u)\ u$.
 
 ![Projecting 2D data onto one direction](vector-projection-figures/fig-vp-pca.svg)
 
@@ -1477,7 +1477,7 @@ The residual $y-\hat y$ is perpendicular to every feature column. See Sections 2
 
 ### 19.4 Attention in transformers
 
-Attention scores are dot products between a query $q$ and keys $k$. Because $q\cdot k=\mathrm{comp}_k(q)\,\|k\|$, each score is the scalar projection of the query onto the key, multiplied by the key's length. A large score means the query points strongly along that key.
+Attention scores are dot products between a query $q$ and keys $k$. Because $q\cdot k=\mathrm{comp}_k(q)\ \Vert k\Vert$, each score is the scalar projection of the query onto the key, multiplied by the key's length. A large score means the query points strongly along that key.
 
 ---
 
@@ -1557,11 +1557,11 @@ $$
 ### Step 2: Calculate Magnitudes
 
 $$
-\|A\|=\sqrt{0.8^2+0.6^2}=1
+\Vert A\Vert=\sqrt{0.8^2+0.6^2}=1
 $$
 
 $$
-\|B\|=\sqrt{0.4^2+0.3^2}=0.5
+\Vert B\Vert=\sqrt{0.4^2+0.3^2}=0.5
 $$
 
 ### Step 3: Calculate Cosine Similarity
@@ -1657,12 +1657,12 @@ Also, a vector projection may have coordinate values larger than individual coor
 However, for ordinary Euclidean orthogonal projection:
 
 $$
-\|\mathrm{proj}_B(A)\|\leq\|A\|
+\Vert\mathrm{proj}_B(A)\Vert\leq\Vert A\Vert
 $$
 
 The projected vector's magnitude cannot exceed the original vector's magnitude.
 
-For example, projecting $[3,4]$ onto $[1,1]$ gives $[3.5,3.5]$: the coordinate 3.5 is larger than the original 3, yet the length $4.95$ is smaller than $\|A\|=5$.
+For example, projecting $[3,4]$ onto $[1,1]$ gives $[3.5,3.5]$: the coordinate 3.5 is larger than the original 3, yet the length $4.95$ is smaller than $\Vert A\Vert=5$.
 
 ### Misconception 5: Projection Requires B to Be a Unit Vector
 
@@ -1785,12 +1785,12 @@ print(proj([2, 5], [0, 30]))            # [0. 5.]
 | Quantity | Formula | Example ($A=[3,4]$, $B=[2,1]$) |
 |---|---|---|
 | Dot product | $A\cdot B=a_1b_1+a_2b_2$ | 10 |
-| Length | $\|B\|=\sqrt{B\cdot B}$ | $\sqrt5\approx2.236$ |
-| Scalar projection | $\dfrac{A\cdot B}{\|B\|}$ | 4.472 |
+| Length | $\Vert B\Vert=\sqrt{B\cdot B}$ | $\sqrt5\approx2.236$ |
+| Scalar projection | $\dfrac{A\cdot B}{\Vert B\Vert}$ | 4.472 |
 | Vector projection | $\dfrac{A\cdot B}{B\cdot B}B$ | $[4,2]$ |
 | Perpendicular part | $A-\mathrm{proj}_B(A)$ | $[-1,2]$ |
-| Cosine similarity | $\dfrac{A\cdot B}{\|A\|\|B\|}$ | 0.894 |
-| Projection matrix | $\dfrac{BB^T}{B^TB}$ | $\begin{bmatrix}0.8&0.4\\0.4&0.2\end{bmatrix}$ |
+| Cosine similarity | $\dfrac{A\cdot B}{\Vert A\Vert\Vert B\Vert}$ | 0.894 |
+| Projection matrix | $\dfrac{BB^T}{B^TB}$ | $\begin{bmatrix}0.8&0.4\cr 0.4&0.2\end{bmatrix}$ |
 
 ---
 
@@ -1806,7 +1806,7 @@ Remember the following relationships:
 
 $$
 \boxed{
-A\cdot B=\|A\|\|B\|\cos(\theta)
+A\cdot B=\Vert A\Vert\Vert B\Vert\cos(\theta)
 }
 $$
 
@@ -1815,7 +1815,7 @@ $$
 $$
 \boxed{
 \mathrm{comp}_B(A)=
-\frac{A\cdot B}{\|B\|}
+\frac{A\cdot B}{\Vert B\Vert}
 }
 $$
 
@@ -1833,7 +1833,7 @@ $$
 $$
 \boxed{
 \cos(\theta)=
-\frac{A\cdot B}{\|A\|\|B\|}
+\frac{A\cdot B}{\Vert A\Vert\Vert B\Vert}
 }
 $$
 
