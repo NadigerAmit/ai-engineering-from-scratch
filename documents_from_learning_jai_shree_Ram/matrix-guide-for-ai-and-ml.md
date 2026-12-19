@@ -1246,7 +1246,7 @@ $$
 
 $\det(A)=2\cdot3-1\cdot1=5\ne0$, so there is exactly one solution: $x=1,\ y=3$. Check: $2(1)+3=5$ ✓ and $1+3(3)=10$ ✓.
 
-**Geometric picture:** each equation is a line; the solution is where the lines cross. Column picture: find the combination of the columns $\begin{bmatrix}2\\1\end{bmatrix}$ and $\begin{bmatrix}1\\3\end{bmatrix}$ that produces $\begin{bmatrix}5\\10\end{bmatrix}$.
+**Geometric picture:** each equation is a line; the solution is where the lines cross. Column picture: find the combination of the columns $`\begin{bmatrix}2\\1\end{bmatrix}`$ and $`\begin{bmatrix}1\\3\end{bmatrix}`$ that produces $`\begin{bmatrix}5\\10\end{bmatrix}`$.
 
 ![The system as two crossing lines and as a weighted sum of two column vectors](matrix-guide-figures/fig-mg-system-pictures.svg)
 
@@ -1274,7 +1274,7 @@ The product of the pivots gives the determinant: $2\times2.5=5$ ✓. This is exa
 | Contradictory (parallel lines) | $=0$ | None | Parallel, never meet |
 | Redundant (same line) | $=0$ | Infinitely many | Lines overlap |
 
-Example of no solution: $x+y=1,\ 2x+2y=5$ — the matrix $\begin{bmatrix}1&1\\2&2\end{bmatrix}$ is singular and $b$ is not in its column space.
+Example of no solution: $x+y=1,\ 2x+2y=5$ — the matrix $`\begin{bmatrix}1&1\\2&2\end{bmatrix}`$ is singular and $b$ is not in its column space.
 
 ![Two lines crossing once, two parallel lines, and two lines that coincide](matrix-guide-figures/fig-mg-system-cases.svg)
 
@@ -1440,7 +1440,7 @@ $A^{-1}$ satisfies $AA^{-1}=A^{-1}A=I$ and exists only for square matrices with 
 
 You rarely do this by hand in practice, but doing it once builds intuition. Reduce $[A\mid I]$ to $[I\mid A^{-1}]$.
 
-For the matrix from Section 8, $A=\begin{bmatrix}1&2&3\\0&1&4\\5&6&0\end{bmatrix}$ with $\det(A)=1$:
+For the matrix from Section 8, $`A=\begin{bmatrix}1&2&3\\0&1&4\\5&6&0\end{bmatrix}`$ with $\det(A)=1$:
 
 $$
 A^{-1}=\begin{bmatrix}-24&18&5\\20&-15&-4\\-5&4&1\end{bmatrix}
@@ -1601,7 +1601,7 @@ A **norm** measures size. Different norms answer different questions.
 
 ### 37.1 Vector norms
 
-For $x=\begin{bmatrix}3\\-4\end{bmatrix}$:
+For $`x=\begin{bmatrix}3\\-4\end{bmatrix}`$:
 
 | Norm | Formula | Value | ML use |
 |---|---|---|---|
@@ -1743,7 +1743,7 @@ print(np.allclose(Q @ R, A))             # True
 
 ### 38.4 Why orthogonal matrices are loved in deep learning
 
-- They preserve vector length: $\|Qx\|=\|x\|$, so activations and gradients neither explode nor vanish when passing through them.
+- They preserve vector length: $`\|Qx\|=\|x\|`$, so activations and gradients neither explode nor vanish when passing through them.
 - Their inverse is free ($Q^T$).
 - Their condition number is exactly 1 (perfectly conditioned).
 
@@ -1770,10 +1770,10 @@ This is the motivation behind orthogonal initialisation and orthogonal/unitary R
 
 Try each by hand, then check in NumPy. Answers are in Section 56.
 
-1. Compute $\begin{bmatrix}1&2\\0&1\end{bmatrix}\begin{bmatrix}3\\4\end{bmatrix}$.
+1. Compute $`\begin{bmatrix}1&2\\0&1\end{bmatrix}\begin{bmatrix}3\\4\end{bmatrix}`$.
 2. If `A` is `5 × 3` and `B` is `3 × 7`, what is the shape of `AB`? Of `(AB)ᵀ`? Can you compute `BA`?
-3. Compute $\det\begin{bmatrix}3&1\\6&2\end{bmatrix}$. What does the result say about the columns?
-4. Find the rank of $\begin{bmatrix}1&2&3\\2&4&6\\3&6&9\end{bmatrix}$.
+3. Compute $`\det\begin{bmatrix}3&1\\6&2\end{bmatrix}`$. What does the result say about the columns?
+4. Find the rank of $`\begin{bmatrix}1&2&3\\2&4&6\\3&6&9\end{bmatrix}`$.
 5. If $\det(A)=4$ and `A` is `3 × 3`, what is $\det(2A)$? What is $\det(A^{-1})$?
 6. Why can two stacked linear layers with no activation be replaced by one layer?
 
@@ -1812,8 +1812,8 @@ $$
 
 Eigenvectors:
 
-- $\lambda=3$: $(A-3I)v=\begin{bmatrix}-1&1\\1&-1\end{bmatrix}v=0\Rightarrow v_1=\begin{bmatrix}1\\1\end{bmatrix}$.
-- $\lambda=1$: $(A-I)v=\begin{bmatrix}1&1\\1&1\end{bmatrix}v=0\Rightarrow v_2=\begin{bmatrix}1\\-1\end{bmatrix}$.
+- $\lambda=3$: $`(A-3I)v=\begin{bmatrix}-1&1\\1&-1\end{bmatrix}v=0\Rightarrow v_1=\begin{bmatrix}1\\1\end{bmatrix}`$.
+- $\lambda=1$: $`(A-I)v=\begin{bmatrix}1&1\\1&1\end{bmatrix}v=0\Rightarrow v_2=\begin{bmatrix}1\\-1\end{bmatrix}`$.
 
 **Geometric meaning:** this matrix stretches by 3 along the diagonal $(1,1)$ and by 1 along $(1,-1)$. It turns the unit circle into an ellipse whose axes point along the eigenvectors.
 
@@ -1843,7 +1843,7 @@ Check: $\det=3\cdot1=3$ ✓ ($2\cdot2-1\cdot1=3$) and $\operatorname{tr}=3+1=4$ 
 
 **This is the deepest meaning of the determinant**: it is the product of how much the matrix stretches along each of its eigen-directions. A zero eigenvalue means a collapsed direction, hence $\det=0$.
 
-Covariance check from Section 11: $\Sigma=\begin{bmatrix}4&2\\2&3\end{bmatrix}$ has eigenvalues $\frac{7\pm\sqrt{17}}{2}\approx5.56,\ 1.44$, and $5.56\times1.44\approx8=\det(\Sigma)$ ✓.
+Covariance check from Section 11: $`\Sigma=\begin{bmatrix}4&2\\2&3\end{bmatrix}`$ has eigenvalues $\frac{7\pm\sqrt{17}}{2}\approx5.56,\ 1.44$, and $5.56\times1.44\approx8=\det(\Sigma)$ ✓.
 
 ### 41.4 Diagonalisation and matrix powers
 
@@ -1939,7 +1939,7 @@ $x^TAx$ is a **quadratic form**: a bowl shape for PD, a flat-bottomed trough for
 - If $\Sigma$ is PSD but has a zero eigenvalue, then $\det(\Sigma)=0$: some feature is exactly a linear combination of the others, and the Gaussian density formula in Section 12 breaks (division by zero). This is why practitioners add a small **jitter** $\epsilon I$ (`Sigma + 1e-6 * np.eye(n)`).
 - A PD **Hessian** at a critical point means a local minimum; a PD Hessian everywhere means a convex function, so gradient descent finds the global minimum.
 - Kernel (Gram) matrices in SVMs and Gaussian processes must be PSD.
-- **Gram matrices are always PSD:** $A^TA$ is PSD for any $A$ (since $x^TA^TAx=\|Ax\|^2\ge0$).
+- **Gram matrices are always PSD:** $A^TA$ is PSD for any $A$ (since $`x^TA^TAx=\|Ax\|^2\ge0`$).
 
 ### 42.3 Testing and using PD matrices
 
@@ -2023,7 +2023,7 @@ $$
 
 A unit circle becomes an ellipse whose semi-axes have lengths $\sigma_1,\sigma_2$. So:
 
-- $\sigma_1=\|A\|_2$ is the maximum stretch.
+- $`\sigma_1=\|A\|_2`$ is the maximum stretch.
 - The determinant (Part I) is $\lvert\det(A)\rvert=\prod\sigma_i$: the area scaling of the ellipse.
 - The **rank** is the number of non-zero singular values.
 - The **condition number** is $\kappa=\sigma_{\max}/\sigma_{\min}$ (Section 21).
@@ -2034,7 +2034,7 @@ $$
 A=\begin{bmatrix}3&0\\4&5\end{bmatrix}
 $$
 
-$A^TA=\begin{bmatrix}25&20\\20&25\end{bmatrix}$ has eigenvalues $45$ and $5$, so $\sigma_1=\sqrt{45}=3\sqrt5\approx6.708$ and $\sigma_2=\sqrt5\approx2.236$.
+$`A^TA=\begin{bmatrix}25&20\\20&25\end{bmatrix}`$ has eigenvalues $45$ and $5$, so $\sigma_1=\sqrt{45}=3\sqrt5\approx6.708$ and $\sigma_2=\sqrt5\approx2.236$.
 
 Check against the determinant: $\det(A)=3\cdot5-0\cdot4=15$ and $\sigma_1\sigma_2=3\sqrt5\cdot\sqrt5=15$ ✓.
 
@@ -2253,7 +2253,7 @@ $$
 
 ### 46.3 Gradient descent for linear regression
 
-Loss: $L(w)=\frac1n\|Xw-y\|^2$. Gradient: $\nabla L=\frac2nX^T(Xw-y)$. Update: $w\leftarrow w-\eta\nabla L$.
+Loss: $`L(w)=\frac1n\|Xw-y\|^2`$. Gradient: $\nabla L=\frac2nX^T(Xw-y)$. Update: $w\leftarrow w-\eta\nabla L$.
 
 ```python
 import numpy as np
@@ -2583,7 +2583,7 @@ beta_ridge = np.linalg.solve(XtX + lam * np.eye(2), X.T @ y)
 print("ridge coefficients:", np.round(beta_ridge, 3))   # ~[1.5 1.5]: shares the weight sensibly
 ```
 
-Weight decay in neural networks is the same idea: adding $\frac\lambda2\|W\|_F^2$ to the loss.
+Weight decay in neural networks is the same idea: adding $`\frac\lambda2\|W\|_F^2`$ to the loss.
 
 ---
 
@@ -2695,7 +2695,7 @@ The PyTorch `torch.linalg` functions accept **batches** of matrices (extra leadi
 
 ## 56. Worked Answers to the Exercises in Section 40
 
-1. $\begin{bmatrix}1\cdot3+2\cdot4\\0\cdot3+1\cdot4\end{bmatrix}=\begin{bmatrix}11\\4\end{bmatrix}$ (a shear applied to $(3,4)$).
+1. $`\begin{bmatrix}1\cdot3+2\cdot4\\0\cdot3+1\cdot4\end{bmatrix}=\begin{bmatrix}11\\4\end{bmatrix}`$ (a shear applied to $(3,4)$).
 2. `AB` is `5 × 7`; `(AB)ᵀ` is `7 × 5`. `BA` is **not** defined: `(3×7)(5×3)` has mismatched inner dimensions `7` and `5`.
 3. $3\cdot2-1\cdot6=0$. The columns $(3,6)$ and $(1,2)$ are proportional, so the matrix is singular, collapsing the plane onto a line.
 4. Rank 1: every row is a multiple of $(1,2,3)$.
@@ -2704,12 +2704,12 @@ The PyTorch `torch.linalg` functions accept **batches** of matrices (extra leadi
 
 ### Challenge exercises
 
-7. **Eigen.** Find eigenvalues of $\begin{bmatrix}5&0\\0&2\end{bmatrix}$ and $\begin{bmatrix}0&1\\1&0\end{bmatrix}$. *Answer:* $5,2$ (diagonal matrices: the diagonal entries) and $+1,-1$ (eigenvectors $(1,1)$ and $(1,-1)$; the matrix swaps coordinates, a reflection with $\det=-1$ ✓).
+7. **Eigen.** Find eigenvalues of $`\begin{bmatrix}5&0\\0&2\end{bmatrix}`$ and $`\begin{bmatrix}0&1\\1&0\end{bmatrix}`$. *Answer:* $5,2$ (diagonal matrices: the diagonal entries) and $+1,-1$ (eigenvectors $(1,1)$ and $(1,-1)$; the matrix swaps coordinates, a reflection with $\det=-1$ ✓).
 8. **SVD & determinant.** If $A$ has singular values $4$ and $0.5$, what is $|\det A|$ and $\kappa$? *Answer:* $|\det A|=2$, $\kappa=8$.
 9. **Trace/determinant.** A `2 × 2` matrix has $\operatorname{tr}=5$ and $\det=6$. Find its eigenvalues. *Answer:* $\lambda^2-5\lambda+6=0\Rightarrow2$ and $3$.
-10. **LoRA.** A layer is `1024 × 1024`. How many trainable parameters does LoRA with $r=16$ use, and what percentage of the full layer? *Answer:* $2\cdot1024\cdot16=32{,}768$; $32{,}768/1{,}048{,}576=3.125\%$.
+10. **LoRA.** A layer is `1024 × 1024`. How many trainable parameters does LoRA with $r=16$ use, and what percentage of the full layer? *Answer:* $2\cdot1024\cdot16=32{,}768$; $`32{,}768/1{,}048{,}576=3.125\%`$.
 11. **Gradient.** For $y=Wx$ with $W\in\mathbb{R}^{3\times4}$, what is the shape of $\partial L/\partial W$ and $\partial L/\partial x$? *Answer:* `3 × 4` and `4`.
-12. **PD test.** Is $\begin{bmatrix}1&2\\2&1\end{bmatrix}$ positive definite? *Answer:* No. Eigenvalues are $3$ and $-1$ ($\det=-3<0$), so it is indefinite.
+12. **PD test.** Is $`\begin{bmatrix}1&2\\2&1\end{bmatrix}`$ positive definite? *Answer:* No. Eigenvalues are $3$ and $-1$ ($\det=-3<0$), so it is indefinite.
 
 Run a quick self-check:
 

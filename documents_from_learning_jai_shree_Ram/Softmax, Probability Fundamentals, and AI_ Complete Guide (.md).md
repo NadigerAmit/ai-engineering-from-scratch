@@ -68,7 +68,7 @@ For one die roll:
 
 $$\Omega=\{1,2,3,4,5,6\}$$
 
-Let $A=\{2,4,6\}$ mean “even number.” Then:
+Let $`A=\{2,4,6\}`$ mean “even number.” Then:
 
 $$P(A)=\frac36=0.5$$
 
@@ -466,7 +466,7 @@ Higher probability assigned to the true class means lower loss.
 
 - Entropy $H(P)$ measures uncertainty in a distribution $P$.
 - Cross-entropy $H(P,Q)=-\sum_i P_i\log Q_i$ measures how well predictions $Q$ encode targets $P$.
-- $H(P,Q)=H(P)+D_{KL}(P\|Q)$ when defined, so minimizing cross-entropy also minimizes KL divergence for a fixed target distribution.
+- $`H(P,Q)=H(P)+D_{KL}(P\|Q)`$ when defined, so minimizing cross-entropy also minimizes KL divergence for a fixed target distribution.
 
 ## 18. Correct PyTorch training pattern
 
@@ -889,7 +889,7 @@ print("Weight gradient shape:", model.weight.grad.shape)
 <details>
 <summary>Answers to selected exercises</summary>
 
-1. $P(\text{even})=\frac36=\frac12$, $P(\text{greater than 4})=\frac26=\frac13$, and $P(\text{even or greater than 4})=\frac46=\frac23$, because $\{2,4,6\}\cup\{5,6\}=\{2,4,5,6\}$. Check: $\frac12+\frac13-\frac16=\frac23$.
+1. $P(\text{even})=\frac36=\frac12$, $P(\text{greater than 4})=\frac26=\frac13$, and $P(\text{even or greater than 4})=\frac46=\frac23$, because $`\{2,4,6\}\cup\{5,6\}=\{2,4,5,6\}`$. Check: $\frac12+\frac13-\frac16=\frac23$.
 2. $P(\text{live}\mid\text{sports})=\frac{10}{40}=0.25$.
 3. Softmax of `[1, 2, 3]` is approximately `[0.0900, 0.2447, 0.6652]`.
 4. Stable Softmax of `[1000, 2000, 3000]` gives `[0, 0, 1]` (to floating-point precision); the naive version returns `[nan, nan, nan]`.

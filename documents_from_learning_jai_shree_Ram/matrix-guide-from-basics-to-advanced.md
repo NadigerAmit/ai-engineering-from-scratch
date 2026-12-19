@@ -386,7 +386,7 @@ Only the choice of $p$ changes: $p=1$ gives $L_1$, $p=2$ gives $L_2$, $p=3$ give
 
 ### 5.1 Vector norms
 
-#### Worked example: $x=\begin{bmatrix}3\\ -4\end{bmatrix}$
+#### Worked example: $`x=\begin{bmatrix}3\\ -4\end{bmatrix}`$
 
 Think of $x$ as a walk: 3 steps east, then 4 steps south (the minus sign only means the direction). The signs do not matter for size, so first take absolute values: $\lvert3\rvert=3$ and $\lvert-4\rvert=4$.
 
@@ -467,7 +467,7 @@ flowchart LR
 - **Entry-wise norms** treat the matrix as a long list of numbers (flatten it) and use the vector recipe from 5.1.
 - **Operator (induced) norms** ask a different question: *how much can this matrix stretch a vector?* They are defined as $\Vert A\Vert=\max_{x\ne0}\Vert Ax\Vert/\Vert x\Vert$.
 
-#### Worked example: $A=\begin{bmatrix}1&2\\ 3&4\end{bmatrix}$
+#### Worked example: $`A=\begin{bmatrix}1&2\\ 3&4\end{bmatrix}`$
 
 **Entry-wise versions (flatten to $[1,2,3,4]$ and apply the vector recipe):**
 
@@ -491,7 +491,7 @@ The entry-wise $L_2$ norm has its own name, the **Frobenius norm**.
 - **Nuclear norm = sum of singular values:** $5.465+0.366\approx5.831$.
 - **Operator 3-norm:** exists, but has no simple formula (it is expensive to compute), so libraries rarely offer it. Use the entry-wise $L_3$ above if you need a "3-norm" of a matrix.
 
-**Check with the vector from 5.1:** multiply $A$ by a vector and compare sizes. For $x=(3,-4)$, $Ax=(1\cdot3+2\cdot(-4),\;3\cdot3+4\cdot(-4))=(-5,-7)$. Its length is $\sqrt{25+49}\approx8.60$ and $\Vert x\Vert_2=5$, so $A$ stretched $x$ by $8.60/5\approx1.72$. That is below the maximum stretch $\Vert A\Vert_2\approx5.465$, as it must be: a matrix can never stretch a vector by more than its operator norm.
+**Check with the vector from 5.1:** multiply $A$ by a vector and compare sizes. For $x=(3,-4)$, $`Ax=(1\cdot3+2\cdot(-4),\;3\cdot3+4\cdot(-4))=(-5,-7)`$. Its length is $\sqrt{25+49}\approx8.60$ and $\Vert x\Vert_2=5$, so $A$ stretched $x$ by $8.60/5\approx1.72$. That is below the maximum stretch $\Vert A\Vert_2\approx5.465$, as it must be: a matrix can never stretch a vector by more than its operator norm.
 
 | Norm | Definition | Value for $A$ | Notes |
 |---|---|---:|---|
@@ -930,8 +930,8 @@ Try these before moving on. Answers are directly below, followed by a code check
 2. What is the length of $(6,8)$?
 3. Compute the dot product of $(1,2,3)$ and $(4,-5,6)$.
 4. `X` has shape `(100, 5)` and `W` has shape `(5, 3)`. What is the shape of `X @ W`? Can you compute `W @ X`?
-5. Compute $\begin{bmatrix}1&2\\ 3&4\end{bmatrix}\begin{bmatrix}0&1\\ 1&0\end{bmatrix}$. What did the second matrix do?
-6. Apply the matrix $\begin{bmatrix}0&-1\\ 1&0\end{bmatrix}$ to the vector $(2,0)$. Describe the result.
+5. Compute $`\begin{bmatrix}1&2\\ 3&4\end{bmatrix}\begin{bmatrix}0&1\\ 1&0\end{bmatrix}`$. What did the second matrix do?
+6. Apply the matrix $`\begin{bmatrix}0&-1\\ 1&0\end{bmatrix}`$ to the vector $(2,0)$. Describe the result.
 7. Are $(1,2)$ and $(-2,1)$ perpendicular?
 
 ### Answers
@@ -940,7 +940,7 @@ Try these before moving on. Answers are directly below, followed by a code check
 2. $\sqrt{6^2+8^2}=\sqrt{100}=10$.
 3. $1\cdot4+2\cdot(-5)+3\cdot6=4-10+18=12$.
 4. `X @ W` has shape `(100, 3)`. `W @ X` is not defined because the inner sizes `3` and `100` differ.
-5. $\begin{bmatrix}2&1\\ 4&3\end{bmatrix}$. The second matrix swapped the **columns** of the first (multiplied on the left it would swap the rows).
+5. $`\begin{bmatrix}2&1\\ 4&3\end{bmatrix}`$. The second matrix swapped the **columns** of the first (multiplied on the left it would swap the rows).
 6. $(0,2)$: the vector was rotated 90 degrees counter-clockwise (the matrix is a rotation).
 7. Yes: $1\cdot(-2)+2\cdot1=0$.
 
@@ -1334,7 +1334,7 @@ $$
 
 $\det(A)=2\cdot3-1\cdot1=5\ne0$, so there is exactly one solution: $x=1,\ y=3$. Check: $2(1)+3=5$ ✓ and $1+3(3)=10$ ✓.
 
-**Geometric picture:** each equation is a line; the solution is where the lines cross. Column picture: find the combination of the columns $\begin{bmatrix}2\\ 1\end{bmatrix}$ and $\begin{bmatrix}1\\ 3\end{bmatrix}$ that produces $\begin{bmatrix}5\\ 10\end{bmatrix}$.
+**Geometric picture:** each equation is a line; the solution is where the lines cross. Column picture: find the combination of the columns $`\begin{bmatrix}2\\ 1\end{bmatrix}`$ and $`\begin{bmatrix}1\\ 3\end{bmatrix}`$ that produces $`\begin{bmatrix}5\\ 10\end{bmatrix}`$.
 
 ![The system as two crossing lines and as a weighted sum of two column vectors](matrix-guide-figures/fig-mg-system-pictures.svg)
 
@@ -1362,7 +1362,7 @@ The product of the pivots gives the determinant: $2\times2.5=5$ ✓. This is exa
 | Contradictory (parallel lines) | $=0$ | None | Parallel, never meet |
 | Redundant (same line) | $=0$ | Infinitely many | Lines overlap |
 
-Example of no solution: $x+y=1,\ 2x+2y=5$ — the matrix $\begin{bmatrix}1&1\\ 2&2\end{bmatrix}$ is singular and $b$ is not in its column space.
+Example of no solution: $x+y=1,\ 2x+2y=5$ — the matrix $`\begin{bmatrix}1&1\\ 2&2\end{bmatrix}`$ is singular and $b$ is not in its column space.
 
 ![Two lines crossing once, two parallel lines, and two lines that coincide](matrix-guide-figures/fig-mg-system-cases.svg)
 
@@ -1569,7 +1569,7 @@ $A^{-1}$ satisfies $AA^{-1}=A^{-1}A=I$ and exists only for square matrices with 
 
 You rarely do this by hand in practice, but doing it once builds intuition. Reduce $[A\mid I]$ to $[I\mid A^{-1}]$.
 
-For the matrix from Section 17, $A=\begin{bmatrix}1&2&3\\ 0&1&4\\ 5&6&0\end{bmatrix}$ with $\det(A)=1$:
+For the matrix from Section 17, $`A=\begin{bmatrix}1&2&3\\ 0&1&4\\ 5&6&0\end{bmatrix}`$ with $\det(A)=1$:
 
 $$
 A^{-1}=\begin{bmatrix}-24&18&5\\ 20&-15&-4\\ -5&4&1\end{bmatrix}
@@ -1809,16 +1809,16 @@ This is the motivation behind orthogonal initialisation and orthogonal/unitary R
 
 Try each by hand, then check in NumPy. Answers are directly below the questions.
 
-1. Compute $\begin{bmatrix}1&2\\ 0&1\end{bmatrix}\begin{bmatrix}3\\ 4\end{bmatrix}$.
+1. Compute $`\begin{bmatrix}1&2\\ 0&1\end{bmatrix}\begin{bmatrix}3\\ 4\end{bmatrix}`$.
 2. If `A` is `5 × 3` and `B` is `3 × 7`, what is the shape of `AB`? Of `(AB)ᵀ`? Can you compute `BA`?
-3. Compute $\det\begin{bmatrix}3&1\\ 6&2\end{bmatrix}$. What does the result say about the columns?
-4. Find the rank of $\begin{bmatrix}1&2&3\\ 2&4&6\\ 3&6&9\end{bmatrix}$.
+3. Compute $`\det\begin{bmatrix}3&1\\ 6&2\end{bmatrix}`$. What does the result say about the columns?
+4. Find the rank of $`\begin{bmatrix}1&2&3\\ 2&4&6\\ 3&6&9\end{bmatrix}`$.
 5. If $\det(A)=4$ and `A` is `3 × 3`, what is $\det(2A)$? What is $\det(A^{-1})$?
 6. Why can two stacked linear layers with no activation be replaced by one layer?
 
 ### Answers to the exercises
 
-1. $\begin{bmatrix}1\cdot3+2\cdot4\\ 0\cdot3+1\cdot4\end{bmatrix}=\begin{bmatrix}11\\ 4\end{bmatrix}$ (a shear applied to $(3,4)$).
+1. $`\begin{bmatrix}1\cdot3+2\cdot4\\ 0\cdot3+1\cdot4\end{bmatrix}=\begin{bmatrix}11\\ 4\end{bmatrix}`$ (a shear applied to $(3,4)$).
 2. `AB` is `5 × 7`; `(AB)ᵀ` is `7 × 5`. `BA` is **not** defined: `(3×7)(5×3)` has mismatched inner dimensions `7` and `5`.
 3. $3\cdot2-1\cdot6=0$. The columns $(3,6)$ and $(1,2)$ are proportional, so the matrix is singular, collapsing the plane onto a line.
 4. Rank 1: every row is a multiple of $(1,2,3)$.
@@ -1949,7 +1949,7 @@ Check: $\det=3\cdot1=3$ ✓ ($2\cdot2-1\cdot1=3$) and $\mathrm{tr}=3+1=4$ ✓ ($
 
 **This is the deepest meaning of the determinant**: it is the product of how much the matrix stretches along each of its eigen-directions. A zero eigenvalue means a collapsed direction, hence $\det=0$.
 
-Covariance check from Section 31: $\Sigma=\begin{bmatrix}4&2\\ 2&3\end{bmatrix}$ has eigenvalues $\frac{7\pm\sqrt{17}}{2}\approx5.56,\ 1.44$, and $5.56\times1.44\approx8=\det(\Sigma)$ ✓.
+Covariance check from Section 31: $`\Sigma=\begin{bmatrix}4&2\\ 2&3\end{bmatrix}`$ has eigenvalues $\frac{7\pm\sqrt{17}}{2}\approx5.56,\ 1.44$, and $5.56\times1.44\approx8=\det(\Sigma)$ ✓.
 
 ### 32.4 Diagonalisation and matrix powers
 
@@ -2140,7 +2140,7 @@ $$
 A=\begin{bmatrix}3&0\\ 4&5\end{bmatrix}
 $$
 
-$A^TA=\begin{bmatrix}25&20\\ 20&25\end{bmatrix}$ has eigenvalues $45$ and $5$, so $\sigma_1=\sqrt{45}=3\sqrt5\approx6.708$ and $\sigma_2=\sqrt5\approx2.236$.
+$`A^TA=\begin{bmatrix}25&20\\ 20&25\end{bmatrix}`$ has eigenvalues $45$ and $5$, so $\sigma_1=\sqrt{45}=3\sqrt5\approx6.708$ and $\sigma_2=\sqrt5\approx2.236$.
 
 Check against the determinant: $\det(A)=3\cdot5-0\cdot4=15$ and $\sigma_1\sigma_2=3\sqrt5\cdot\sqrt5=15$ ✓.
 
@@ -2463,12 +2463,12 @@ Newton's method uses $x\leftarrow x-H^{-1}\nabla f$: it needs $\det(H)\ne0$ and 
 
 > **In plain words:** these exercises mix ideas from Parts 2 and 3. Try them on paper first, then check the answers.
 
-7. **Eigen.** Find eigenvalues of $\begin{bmatrix}5&0\\ 0&2\end{bmatrix}$ and $\begin{bmatrix}0&1\\ 1&0\end{bmatrix}$. *Answer:* $5,2$ (diagonal matrices: the diagonal entries) and $+1,-1$ (eigenvectors $(1,1)$ and $(1,-1)$; the matrix swaps coordinates, a reflection with $\det=-1$ ✓).
+7. **Eigen.** Find eigenvalues of $`\begin{bmatrix}5&0\\ 0&2\end{bmatrix}`$ and $`\begin{bmatrix}0&1\\ 1&0\end{bmatrix}`$. *Answer:* $5,2$ (diagonal matrices: the diagonal entries) and $+1,-1$ (eigenvectors $(1,1)$ and $(1,-1)$; the matrix swaps coordinates, a reflection with $\det=-1$ ✓).
 8. **SVD & determinant.** If $A$ has singular values $4$ and $0.5$, what is $|\det A|$ and $\kappa$? *Answer:* $|\det A|=2$, $\kappa=8$.
 9. **Trace/determinant.** A `2 × 2` matrix has $\mathrm{tr}=5$ and $\det=6$. Find its eigenvalues. *Answer:* $\lambda^2-5\lambda+6=0\Rightarrow2$ and $3$.
 10. **LoRA.** A layer is `1024 × 1024`. How many trainable parameters does LoRA with $r=16$ use, and what percentage of the full layer? *Answer:* $2\cdot1024\cdot16=32{,}768$; $32{,}768/1{,}048{,}576=3.125$ percent.
 11. **Gradient.** For $y=Wx$ with $W\in\mathbb{R}^{3\times4}$, what is the shape of $\partial L/\partial W$ and $\partial L/\partial x$? *Answer:* `3 × 4` and `4`.
-12. **PD test.** Is $\begin{bmatrix}1&2\\ 2&1\end{bmatrix}$ positive definite? *Answer:* No. Eigenvalues are $3$ and $-1$ ($\det=-3<0$), so it is indefinite.
+12. **PD test.** Is $`\begin{bmatrix}1&2\\ 2&1\end{bmatrix}`$ positive definite? *Answer:* No. Eigenvalues are $3$ and $-1$ ($\det=-3<0$), so it is indefinite.
 
 Run a quick self-check:
 
