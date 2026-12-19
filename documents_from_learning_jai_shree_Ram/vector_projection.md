@@ -106,7 +106,7 @@ Your total movement is represented by:
 $$
 A =
 \begin{bmatrix}
-3\cr
+3\\
 4
 \end{bmatrix}
 $$
@@ -120,7 +120,7 @@ The east direction can be represented by:
 $$
 B =
 \begin{bmatrix}
-1\cr
+1\\
 0
 \end{bmatrix}
 $$
@@ -133,7 +133,7 @@ $$
 \boxed{
 \mathrm{proj}_B(A)=
 \begin{bmatrix}
-3\cr
+3\\
 0
 \end{bmatrix}
 }
@@ -186,7 +186,7 @@ Suppose we have two vectors:
 $$
 A =
 \begin{bmatrix}
-a_1\cr
+a_1\\
 a_2
 \end{bmatrix}
 $$
@@ -194,7 +194,7 @@ $$
 $$
 B =
 \begin{bmatrix}
-b_1\cr
+b_1\\
 b_2
 \end{bmatrix}
 $$
@@ -259,7 +259,7 @@ Consider:
 $$
 A =
 \begin{bmatrix}
-3\cr
+3\\
 4
 \end{bmatrix}
 $$
@@ -267,7 +267,7 @@ $$
 $$
 B =
 \begin{bmatrix}
-1\cr
+1\\
 0
 \end{bmatrix}
 $$
@@ -323,7 +323,7 @@ $$
 \mathrm{proj}_B(A)=
 \frac{3}{1}
 \begin{bmatrix}
-1\cr
+1\\
 0
 \end{bmatrix}
 $$
@@ -334,7 +334,7 @@ $$
 \boxed{
 \mathrm{proj}_B(A)=
 \begin{bmatrix}
-3\cr
+3\\
 0
 \end{bmatrix}
 }
@@ -487,7 +487,7 @@ Consider:
 $$
 A =
 \begin{bmatrix}
-3\cr
+3\\
 4
 \end{bmatrix}
 $$
@@ -495,7 +495,7 @@ $$
 $$
 B =
 \begin{bmatrix}
-1\cr
+1\\
 1
 \end{bmatrix}
 $$
@@ -530,7 +530,7 @@ $$
 \mathrm{proj}_B(A)=
 \frac{7}{2}
 \begin{bmatrix}
-1\cr
+1\\
 1
 \end{bmatrix}
 $$
@@ -541,7 +541,7 @@ $$
 \boxed{
 \mathrm{proj}_B(A)=
 \begin{bmatrix}
-3.5\cr
+3.5\\
 3.5
 \end{bmatrix}
 }
@@ -598,7 +598,7 @@ Consider:
 $$
 A =
 \begin{bmatrix}
-3\cr
+3\\
 0
 \end{bmatrix}
 $$
@@ -606,7 +606,7 @@ $$
 $$
 B =
 \begin{bmatrix}
-0\cr
+0\\
 4
 \end{bmatrix}
 $$
@@ -659,7 +659,7 @@ Consider:
 $$
 A =
 \begin{bmatrix}
--3\cr
+-3\\
 0
 \end{bmatrix}
 $$
@@ -667,7 +667,7 @@ $$
 $$
 B =
 \begin{bmatrix}
-1\cr
+1\\
 0
 \end{bmatrix}
 $$
@@ -688,7 +688,7 @@ $$
 \mathrm{proj}_B(A)=
 -3
 \begin{bmatrix}
-1\cr
+1\\
 0
 \end{bmatrix}
 $$
@@ -1036,15 +1036,15 @@ $$
 For $B=[2,1]$ (as a column), $BB^T$ is the outer product and $B^TB=5$:
 
 $$
-BB^T=\begin{bmatrix}2\cr 1\end{bmatrix}\begin{bmatrix}2&1\end{bmatrix}=\begin{bmatrix}4&2\cr 2&1\end{bmatrix},
+BB^T=\begin{bmatrix}2\\ 1\end{bmatrix}\begin{bmatrix}2&1\end{bmatrix}=\begin{bmatrix}4&2\\ 2&1\end{bmatrix},
 \qquad
-P=\frac15\begin{bmatrix}4&2\cr 2&1\end{bmatrix}=\begin{bmatrix}0.8&0.4\cr 0.4&0.2\end{bmatrix}
+P=\frac15\begin{bmatrix}4&2\\ 2&1\end{bmatrix}=\begin{bmatrix}0.8&0.4\\ 0.4&0.2\end{bmatrix}
 $$
 
 Apply it to $A=[3,4]$:
 
 $$
-PA=\begin{bmatrix}0.8&0.4\cr 0.4&0.2\end{bmatrix}\begin{bmatrix}3\cr 4\end{bmatrix}=\begin{bmatrix}4\cr 2\end{bmatrix}
+PA=\begin{bmatrix}0.8&0.4\\ 0.4&0.2\end{bmatrix}\begin{bmatrix}3\\ 4\end{bmatrix}=\begin{bmatrix}4\\ 2\end{bmatrix}
 $$
 
 This matches Section 13. The matrix $I-P$ projects onto the perpendicular part: $(I-P)A=[-1,2]$.
@@ -1790,7 +1790,7 @@ print(proj([2, 5], [0, 30]))            # [0. 5.]
 | Vector projection | $\dfrac{A\cdot B}{B\cdot B}B$ | $[4,2]$ |
 | Perpendicular part | $A-\mathrm{proj}_B(A)$ | $[-1,2]$ |
 | Cosine similarity | $\dfrac{A\cdot B}{\Vert A\Vert\Vert B\Vert}$ | 0.894 |
-| Projection matrix | $\dfrac{BB^T}{B^TB}$ | $\begin{bmatrix}0.8&0.4\cr 0.4&0.2\end{bmatrix}$ |
+| Projection matrix | $\dfrac{BB^T}{B^TB}$ | $`\begin{bmatrix}0.8&0.4\\ 0.4&0.2\end{bmatrix}`$ |
 
 ---
 

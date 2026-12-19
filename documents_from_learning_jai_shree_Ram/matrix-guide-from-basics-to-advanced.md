@@ -586,16 +586,16 @@ Recognising structure is a superpower: special matrices are cheaper to store, fa
 | Matrix type | Definition | Example | Where it appears in AI |
 |---|---|---|---|
 | **Zero** | all entries 0 | `np.zeros((2,2))` | Initialisation, masks |
-| **Identity** $I$ | 1 on the diagonal, 0 elsewhere; $AI=IA=A$ | $\begin{bmatrix}1&0\\ 0&1\end{bmatrix}$ | Residual connections ($x + f(x)$ behaves like $(I+F)x$) |
-| **Diagonal** | non-zero only on the diagonal | $\begin{bmatrix}2&0\\ 0&3\end{bmatrix}$ | Scaling features, variance matrices, singular values $\Sigma$ |
-| **Symmetric** | $A=A^T$ | $\begin{bmatrix}4&2\\ 2&3\end{bmatrix}$ | Covariance, Hessian, kernel (Gram) matrices |
-| **Triangular** | zeros above (lower) or below (upper) the diagonal | $\begin{bmatrix}1&0\\ 2&3\end{bmatrix}$ | LU, Cholesky, causal attention masks |
+| **Identity** $I$ | 1 on the diagonal, 0 elsewhere; $AI=IA=A$ | $`\begin{bmatrix}1&0\\ 0&1\end{bmatrix}`$ | Residual connections ($x + f(x)$ behaves like $(I+F)x$) |
+| **Diagonal** | non-zero only on the diagonal | $`\begin{bmatrix}2&0\\ 0&3\end{bmatrix}`$ | Scaling features, variance matrices, singular values $\Sigma$ |
+| **Symmetric** | $A=A^T$ | $`\begin{bmatrix}4&2\\ 2&3\end{bmatrix}`$ | Covariance, Hessian, kernel (Gram) matrices |
+| **Triangular** | zeros above (lower) or below (upper) the diagonal | $`\begin{bmatrix}1&0\\ 2&3\end{bmatrix}`$ | LU, Cholesky, causal attention masks |
 | **Orthogonal** | $Q^TQ=I$, columns are perpendicular unit vectors | rotation matrices | PCA/SVD, stable weight initialisation, QR |
-| **Permutation** | reorders rows or columns | $\begin{bmatrix}0&1\\ 1&0\end{bmatrix}$ | Sorting, shuffling, pivoting in LU |
+| **Permutation** | reorders rows or columns | $`\begin{bmatrix}0&1\\ 1&0\end{bmatrix}`$ | Sorting, shuffling, pivoting in LU |
 | **Positive (semi-)definite** | $x^TAx\ge0$ for all $x$ | covariance matrices | Covariance, convex optimisation, kernels |
 | **Sparse** | mostly zeros | adjacency matrix of a graph | Graph neural networks, TF-IDF, recommender systems |
 | **Low-rank** | few independent rows/columns | $uv^T$ | LoRA, matrix factorisation, compression |
-| **Stochastic** | rows are probability distributions (sum to 1) | $\begin{bmatrix}0.9&0.1\\ 0.5&0.5\end{bmatrix}$ | Markov chains, attention weights after softmax |
+| **Stochastic** | rows are probability distributions (sum to 1) | $`\begin{bmatrix}0.9&0.1\\ 0.5&0.5\end{bmatrix}`$ | Markov chains, attention weights after softmax |
 
 ### Quick facts (worth memorising)
 
@@ -838,11 +838,11 @@ Column 1 is where $\hat e_1=(1,0)$ goes; column 2 is where $\hat e_2=(0,1)$ goes
 
 | Transformation | Matrix | $\det$ | Effect |
 |---|---|---|---|
-| Scaling by $s_x,s_y$ | $\begin{bmatrix}s_x&0\\ 0&s_y\end{bmatrix}$ | $s_xs_y$ | Stretch/shrink axes |
-| Rotation by $\theta$ | $\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}$ | $+1$ | Rotate, preserve area and lengths |
-| Reflection (over x-axis) | $\begin{bmatrix}1&0\\ 0&-1\end{bmatrix}$ | $-1$ | Flip orientation |
-| Horizontal shear by $k$ | $\begin{bmatrix}1&k\\ 0&1\end{bmatrix}$ | $+1$ | Slant, preserve area |
-| Projection onto x-axis | $\begin{bmatrix}1&0\\ 0&0\end{bmatrix}$ | $0$ | Collapse 2D to a line (singular) |
+| Scaling by $s_x,s_y$ | $`\begin{bmatrix}s_x&0\\ 0&s_y\end{bmatrix}`$ | $s_xs_y$ | Stretch/shrink axes |
+| Rotation by $\theta$ | $`\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}`$ | $+1$ | Rotate, preserve area and lengths |
+| Reflection (over x-axis) | $`\begin{bmatrix}1&0\\ 0&-1\end{bmatrix}`$ | $-1$ | Flip orientation |
+| Horizontal shear by $k$ | $`\begin{bmatrix}1&k\\ 0&1\end{bmatrix}`$ | $+1$ | Slant, preserve area |
+| Projection onto x-axis | $`\begin{bmatrix}1&0\\ 0&0\end{bmatrix}`$ | $0$ | Collapse 2D to a line (singular) |
 
 ![Six standard transformations of the unit square with their determinants](matrix-guide-figures/fig-mg-standard-maps.svg)
 
