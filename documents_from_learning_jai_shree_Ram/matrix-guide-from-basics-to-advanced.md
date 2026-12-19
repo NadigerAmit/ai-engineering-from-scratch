@@ -169,7 +169,7 @@ A scalar is a single number, such as `25`.
 A vector is an ordered collection of numbers:
 
 $$
-v=\begin{bmatrix}3\cr 4\end{bmatrix}
+v=\begin{bmatrix}3\\ 4\end{bmatrix}
 $$
 
 Its Euclidean magnitude is:
@@ -187,7 +187,7 @@ In an AI system, a programme might be represented by a feature vector such as `[
 A matrix is a rectangular arrangement of numbers:
 
 $$
-A=\begin{bmatrix}2&3\cr 1&4\end{bmatrix}
+A=\begin{bmatrix}2&3\\ 1&4\end{bmatrix}
 $$
 
 This is a `2 × 2` square matrix. Only square matrices have determinants. A `2 × 3` matrix does not.
@@ -234,8 +234,8 @@ Most ML libraries store a dataset as a matrix `X` with shape `(n_samples, n_feat
 
 $$
 X=\begin{bmatrix}
-\text{height}_1&\text{weight}_1&\text{age}_1\cr
-\text{height}_2&\text{weight}_2&\text{age}_2\cr
+\text{height}_1&\text{weight}_1&\text{age}_1\\
+\text{height}_2&\text{weight}_2&\text{age}_2\\
 \vdots&\vdots&\vdots
 \end{bmatrix}
 $$
@@ -266,7 +266,7 @@ A **tensor** is simply the generalisation of vectors and matrices to more axes. 
 Add vectors by adding matching entries:
 
 $$
-\begin{bmatrix}3\cr 1\end{bmatrix}+\begin{bmatrix}1\cr 2\end{bmatrix}=\begin{bmatrix}4\cr 3\end{bmatrix}
+\begin{bmatrix}3\\ 1\end{bmatrix}+\begin{bmatrix}1\\ 2\end{bmatrix}=\begin{bmatrix}4\\ 3\end{bmatrix}
 $$
 
 Picture it as walking: take the first arrow, then start the second where the first ended (**tip to tail**). The result is the arrow from the start to the end. The order does not matter.
@@ -276,9 +276,9 @@ Picture it as walking: take the first arrow, then start the second where the fir
 Multiplying a vector by a number (a **scalar**) multiplies every entry:
 
 $$
-2\begin{bmatrix}3\cr 1\end{bmatrix}=\begin{bmatrix}6\cr 2\end{bmatrix},\qquad
-0.5\begin{bmatrix}3\cr 4\end{bmatrix}=\begin{bmatrix}1.5\cr 2\end{bmatrix},\qquad
--1\begin{bmatrix}3\cr 4\end{bmatrix}=\begin{bmatrix}-3\cr -4\end{bmatrix}
+2\begin{bmatrix}3\\ 1\end{bmatrix}=\begin{bmatrix}6\\ 2\end{bmatrix},\qquad
+0.5\begin{bmatrix}3\\ 4\end{bmatrix}=\begin{bmatrix}1.5\\ 2\end{bmatrix},\qquad
+-1\begin{bmatrix}3\\ 4\end{bmatrix}=\begin{bmatrix}-3\\ -4\end{bmatrix}
 $$
 
 A number above 1 stretches the arrow, between 0 and 1 shrinks it, and a negative number flips it. Combining the two ideas gives a **linear combination**, for example $3u+2v$. Almost everything in linear algebra is built from linear combinations.
@@ -371,34 +371,160 @@ Search engines, recommendation systems, and retrieval-augmented generation all r
 
 A **norm** measures size. Different norms answer different questions.
 
+**In simple terms:** a norm turns a whole vector (or matrix) into **one non-negative number** that says "how big is it?". There is more than one reasonable way to measure "big", so there are several norms. The family is written $L_p$ and all of its members follow one recipe:
+
+1. Ignore signs: take the absolute value of every entry.
+2. Raise each one to the power $p$.
+3. Add them up.
+4. Take the $p$-th root.
+
+$$
+\Vert x\Vert_p=\Bigl(\sum_i \lvert x_i\rvert^{p}\Bigr)^{1/p}
+$$
+
+Only the choice of $p$ changes: $p=1$ gives $L_1$, $p=2$ gives $L_2$, $p=3$ gives $L_3$, and letting $p\to\infty$ gives $L_\infty$.
+
 ### 5.1 Vector norms
 
-For $x=\begin{bmatrix}3\cr -4\end{bmatrix}$:
+#### Worked example: $x=\begin{bmatrix}3\\ -4\end{bmatrix}$
+
+Think of $x$ as a walk: 3 steps east, then 4 steps south (the minus sign only means the direction). The signs do not matter for size, so first take absolute values: $\lvert3\rvert=3$ and $\lvert-4\rvert=4$.
+
+**$L_1$ norm (Manhattan, "city-block" length):** add the absolute values.
+
+$$
+\Vert x\Vert_1=\lvert3\rvert+\lvert-4\rvert=3+4=7
+$$
+
+*Meaning:* how many blocks you walk in a city where you can only go along streets, not diagonally.
+
+**$L_2$ norm (Euclidean, "straight-line" length):** square, add, square root. This is Pythagoras.
+
+$$
+\Vert x\Vert_2=\sqrt{3^2+(-4)^2}=\sqrt{9+16}=\sqrt{25}=5
+$$
+
+*Meaning:* the distance "as the crow flies" from the start to the end of the walk.
+
+**$L_3$ norm:** cube the absolute values, add, take the cube root. Because we cube the *absolute* values, the minus sign is gone before we add.
+
+$$
+\Vert x\Vert_3=\bigl(\lvert3\rvert^3+\lvert-4\rvert^3\bigr)^{1/3}=(27+64)^{1/3}=91^{1/3}\approx4.498
+$$
+
+*Meaning:* like $L_2$ but it pays even more attention to the largest entry, because cubing makes big numbers count for much more than small ones. It is rarely used in practice; it is shown here to make the pattern of the $L_p$ family clear.
+
+**$L_\infty$ norm (max norm):** the largest absolute value.
+
+$$
+\Vert x\Vert_\infty=\max(\lvert3\rvert,\lvert-4\rvert)=4
+$$
+
+*Meaning:* the single biggest entry, and nothing else counts.
+
+**Pattern:** as $p$ grows, the norm shrinks towards the largest entry, $4$:
+
+| $p$ | Norm | Value for $x=(3,-4)$ |
+|---|---|---:|
+| 1 | $L_1$ | $7$ |
+| 2 | $L_2$ | $5$ |
+| 3 | $L_3$ | $\approx4.498$ |
+| $\infty$ | $L_\infty$ | $4$ |
+
+For a given vector, $\Vert x\Vert_1\ge\Vert x\Vert_2\ge\Vert x\Vert_3\ge\Vert x\Vert_\infty$. Small $p$ counts every entry; large $p$ only listens to the biggest one.
+
+#### Summary table
 
 | Norm | Formula | Value | ML use |
 |---|---|---|---|
 | $L_1$ | $\sum\lvert x_i\rvert$ | $7$ | Lasso regularisation (promotes sparsity), Manhattan distance |
 | $L_2$ | $\sqrt{\sum x_i^2}$ | $5$ | Ridge regularisation (weight decay), Euclidean distance |
+| $L_3$ | $\bigl(\sum\lvert x_i\rvert^3\bigr)^{1/3}$ | $\approx4.498$ | Rare; shows how $L_p$ moves between $L_2$ and $L_\infty$ |
 | $L_\infty$ | $\max\lvert x_i\rvert$ | $4$ | Adversarial-robustness constraints |
+
+#### What each norm is used for, in simple terms
+
+- **$L_1$ (sum of sizes).** Used when you want many entries to be exactly zero. Adding an $L_1$ penalty to a model's weights (Lasso) makes unimportant weights shrink all the way to 0, so the model keeps only a few useful features. It is also the "city-block" distance between two points.
+- **$L_2$ (straight-line length).** The everyday notion of length and distance. An $L_2$ penalty on weights (Ridge, weight decay) keeps all weights small without forcing them to zero. It is also the default distance for comparing embeddings and the length used to turn a vector into a unit vector.
+- **$L_3$.** Seldom used directly. It sits between $L_2$ and $L_\infty$ and is mostly a teaching example of the general $L_p$ idea.
+- **$L_\infty$ (largest entry).** Used when the worst single entry matters, for example "no pixel may change by more than 4 levels" in adversarial-robustness limits, or when checking the largest error.
+
+Why the choice matters: with $L_2$ one large error of 4 is squared to 16 and dominates the total, so $L_2$ punishes big mistakes much more than small ones. $L_1$ treats a 4 as simply four times a 1.
+
+```mermaid
+flowchart LR
+    X["x = (3, -4)"] --> A["take absolute values<br/>(3, 4)"]
+    A --> L1["L1: add<br/>3 + 4 = 7"]
+    A --> L2["L2: square, add, root<br/>sqrt(9 + 16) = 5"]
+    A --> L3["L3: cube, add, cube root<br/>(27 + 64)^(1/3) = 4.498"]
+    A --> LI["L-infinity: max<br/>4"]
+```
 
 ### 5.2 Matrix norms
 
-| Norm | Definition | Notes |
-|---|---|---|
-| **Frobenius** $\Vert A\Vert_F$ | $\sqrt{\sum_{ij}a_{ij}^2}$ | The "L2 of a flattened matrix"; used in weight decay and low-rank approximation error |
-| **Spectral (2-norm)** $\Vert A\Vert_2$ | largest singular value $\sigma_1$ | Maximum stretch factor of the matrix; used in spectral normalisation (GANs) and Lipschitz bounds |
-| **Nuclear** $\Vert A\Vert_*$ | sum of singular values | Convex proxy for rank (matrix completion) |
+**In simple terms:** a matrix norm is also one number for "how big is this matrix?", but there are two different ideas of "big":
+
+- **Entry-wise norms** treat the matrix as a long list of numbers (flatten it) and use the vector recipe from 5.1.
+- **Operator (induced) norms** ask a different question: *how much can this matrix stretch a vector?* They are defined as $\Vert A\Vert=\max_{x\ne0}\Vert Ax\Vert/\Vert x\Vert$.
+
+#### Worked example: $A=\begin{bmatrix}1&2\\ 3&4\end{bmatrix}$
+
+**Entry-wise versions (flatten to $[1,2,3,4]$ and apply the vector recipe):**
+
+$$
+\text{entry-wise }L_1=1+2+3+4=10,\qquad
+\Vert A\Vert_F=\sqrt{1+4+9+16}=\sqrt{30}\approx5.477
+$$
+
+$$
+\text{entry-wise }L_3=(1+8+27+64)^{1/3}=100^{1/3}\approx4.642,\qquad
+\text{entry-wise }L_\infty=4
+$$
+
+The entry-wise $L_2$ norm has its own name, the **Frobenius norm**.
+
+**Operator versions (how much can $A$ stretch a vector?):**
+
+- **Operator 1-norm = largest column sum of absolute values.** Columns $(1,3)$ and $(2,4)$ sum to $4$ and $6$, so $\Vert A\Vert_1=6$.
+- **Operator $\infty$-norm = largest row sum of absolute values.** Rows $(1,2)$ and $(3,4)$ sum to $3$ and $7$, so $\Vert A\Vert_\infty=7$.
+- **Operator 2-norm (spectral norm) = largest singular value.** $\sigma_1\approx5.465$. It is the true maximum stretch of any unit vector, found with the SVD (Section 34). It is slightly smaller than the Frobenius norm $5.477$, because Frobenius adds up *all* the singular values squared: $\sigma_1^2+\sigma_2^2=5.465^2+0.366^2=30$.
+- **Nuclear norm = sum of singular values:** $5.465+0.366\approx5.831$.
+- **Operator 3-norm:** exists, but has no simple formula (it is expensive to compute), so libraries rarely offer it. Use the entry-wise $L_3$ above if you need a "3-norm" of a matrix.
+
+**Check with the vector from 5.1:** multiply $A$ by a vector and compare sizes. For $x=(3,-4)$, $Ax=(1\cdot3+2\cdot(-4),\;3\cdot3+4\cdot(-4))=(-5,-7)$. Its length is $\sqrt{25+49}\approx8.60$ and $\Vert x\Vert_2=5$, so $A$ stretched $x$ by $8.60/5\approx1.72$. That is below the maximum stretch $\Vert A\Vert_2\approx5.465$, as it must be: a matrix can never stretch a vector by more than its operator norm.
+
+| Norm | Definition | Value for $A$ | Notes |
+|---|---|---:|---|
+| **Frobenius** $\Vert A\Vert_F$ | $\sqrt{\sum_{ij}a_{ij}^2}$ | $\sqrt{30}\approx5.477$ | The "L2 of a flattened matrix"; used in weight decay and low-rank approximation error |
+| **Spectral (2-norm)** $\Vert A\Vert_2$ | largest singular value $\sigma_1$ | $\approx5.465$ | Maximum stretch factor of the matrix; used in spectral normalisation (GANs) and Lipschitz bounds |
+| **Nuclear** $\Vert A\Vert_*$ | sum of singular values | $\approx5.831$ | Convex proxy for rank (matrix completion) |
+| **Operator 1-norm** $\Vert A\Vert_1$ | largest absolute column sum | $6$ | Worst-case stretch when sizes are measured with $L_1$ |
+| **Operator $\infty$-norm** $\Vert A\Vert_\infty$ | largest absolute row sum | $7$ | Worst-case stretch when sizes are measured with $L_\infty$ |
+
+**What they are used for, in simple terms:**
+
+- **Frobenius:** "total size" of all weights. Penalising it (weight decay) keeps a layer's weights small, and the Frobenius error $\Vert A-A_k\Vert_F$ measures how good a compressed (low-rank) copy of $A$ is.
+- **Spectral:** "how much can this layer blow up its input?" Keeping it near 1 stabilises training of GANs and deep networks, and it bounds how sensitive the output is to small input changes (Lipschitz bound).
+- **Nuclear:** encourages a matrix to be low rank, which is useful for filling in missing entries (recommendation systems).
+- **Operator 1 and $\infty$:** cheap upper bounds for the spectral norm, because they only need column or row sums.
 
 ```python
 import numpy as np
 
 x = np.array([3., -4.])
 print(np.linalg.norm(x, 1), np.linalg.norm(x, 2), np.linalg.norm(x, np.inf))  # 7 5 4
+print(np.linalg.norm(x, 3))       # 4.4979... = 91 ** (1/3)
 
 A = np.array([[1., 2.], [3., 4.]])
 print(np.linalg.norm(A, 'fro'))   # sqrt(30) = 5.477...
 print(np.linalg.norm(A, 2))       # 5.465... largest singular value
+print(np.linalg.norm(A, 1))       # 6.0  largest column sum
+print(np.linalg.norm(A, np.inf))  # 7.0  largest row sum
+print(np.linalg.norm(A, 'nuc'))   # 5.831... sum of singular values
+print(np.linalg.norm(A.ravel(), 3))  # 4.6415... entry-wise L3 of the flattened matrix
 ```
+
+Note: for a matrix, `np.linalg.norm(A, 1)` and `np.linalg.norm(A, np.inf)` give the **operator** norms (column and row sums), not the entry-wise ones. To get the entry-wise version, flatten first with `A.ravel()`.
 
 ### 5.3 Cosine similarity and the dot product, revisited
 
@@ -460,16 +586,16 @@ Recognising structure is a superpower: special matrices are cheaper to store, fa
 | Matrix type | Definition | Example | Where it appears in AI |
 |---|---|---|---|
 | **Zero** | all entries 0 | `np.zeros((2,2))` | Initialisation, masks |
-| **Identity** $I$ | 1 on the diagonal, 0 elsewhere; $AI=IA=A$ | $\begin{bmatrix}1&0\cr 0&1\end{bmatrix}$ | Residual connections ($x + f(x)$ behaves like $(I+F)x$) |
-| **Diagonal** | non-zero only on the diagonal | $\begin{bmatrix}2&0\cr 0&3\end{bmatrix}$ | Scaling features, variance matrices, singular values $\Sigma$ |
-| **Symmetric** | $A=A^T$ | $\begin{bmatrix}4&2\cr 2&3\end{bmatrix}$ | Covariance, Hessian, kernel (Gram) matrices |
-| **Triangular** | zeros above (lower) or below (upper) the diagonal | $\begin{bmatrix}1&0\cr 2&3\end{bmatrix}$ | LU, Cholesky, causal attention masks |
+| **Identity** $I$ | 1 on the diagonal, 0 elsewhere; $AI=IA=A$ | $\begin{bmatrix}1&0\\ 0&1\end{bmatrix}$ | Residual connections ($x + f(x)$ behaves like $(I+F)x$) |
+| **Diagonal** | non-zero only on the diagonal | $\begin{bmatrix}2&0\\ 0&3\end{bmatrix}$ | Scaling features, variance matrices, singular values $\Sigma$ |
+| **Symmetric** | $A=A^T$ | $\begin{bmatrix}4&2\\ 2&3\end{bmatrix}$ | Covariance, Hessian, kernel (Gram) matrices |
+| **Triangular** | zeros above (lower) or below (upper) the diagonal | $\begin{bmatrix}1&0\\ 2&3\end{bmatrix}$ | LU, Cholesky, causal attention masks |
 | **Orthogonal** | $Q^TQ=I$, columns are perpendicular unit vectors | rotation matrices | PCA/SVD, stable weight initialisation, QR |
-| **Permutation** | reorders rows or columns | $\begin{bmatrix}0&1\cr 1&0\end{bmatrix}$ | Sorting, shuffling, pivoting in LU |
+| **Permutation** | reorders rows or columns | $\begin{bmatrix}0&1\\ 1&0\end{bmatrix}$ | Sorting, shuffling, pivoting in LU |
 | **Positive (semi-)definite** | $x^TAx\ge0$ for all $x$ | covariance matrices | Covariance, convex optimisation, kernels |
 | **Sparse** | mostly zeros | adjacency matrix of a graph | Graph neural networks, TF-IDF, recommender systems |
 | **Low-rank** | few independent rows/columns | $uv^T$ | LoRA, matrix factorisation, compression |
-| **Stochastic** | rows are probability distributions (sum to 1) | $\begin{bmatrix}0.9&0.1\cr 0.5&0.5\end{bmatrix}$ | Markov chains, attention weights after softmax |
+| **Stochastic** | rows are probability distributions (sum to 1) | $\begin{bmatrix}0.9&0.1\\ 0.5&0.5\end{bmatrix}$ | Markov chains, attention weights after softmax |
 
 ### Quick facts (worth memorising)
 
@@ -502,9 +628,9 @@ print("det(Q) =", np.round(np.linalg.det(Q), 10))  # 1.0
 Matrices of the same shape add element by element:
 
 $$
-\begin{bmatrix}1&2\cr 3&4\end{bmatrix}+\begin{bmatrix}10&20\cr 30&40\end{bmatrix}=\begin{bmatrix}11&22\cr 33&44\end{bmatrix},
+\begin{bmatrix}1&2\\ 3&4\end{bmatrix}+\begin{bmatrix}10&20\\ 30&40\end{bmatrix}=\begin{bmatrix}11&22\\ 33&44\end{bmatrix},
 \qquad
-3\begin{bmatrix}1&2\cr 3&4\end{bmatrix}=\begin{bmatrix}3&6\cr 9&12\end{bmatrix}
+3\begin{bmatrix}1&2\\ 3&4\end{bmatrix}=\begin{bmatrix}3&6\\ 9&12\end{bmatrix}
 $$
 
 **AI use:** gradient updates $W\leftarrow W-\eta\nabla W$ are exactly a scalar multiplication followed by a matrix subtraction.
@@ -514,7 +640,7 @@ $$
 Flip across the diagonal: $(A^T)_{ij}=A_{ji}$.
 
 $$
-\begin{bmatrix}1&2&3\cr 4&5&6\end{bmatrix}^T=\begin{bmatrix}1&4\cr 2&5\cr 3&6\end{bmatrix}
+\begin{bmatrix}1&2&3\\ 4&5&6\end{bmatrix}^T=\begin{bmatrix}1&4\\ 2&5\\ 3&6\end{bmatrix}
 $$
 
 Key rules: $(A^T)^T=A$, $(A+B)^T=A^T+B^T$, and — important — **order reverses**:
@@ -528,9 +654,9 @@ $$
 `A * B` multiplies matching entries (shapes must match or broadcast). `A @ B` is the true matrix product. They are completely different operations.
 
 $$
-\begin{bmatrix}1&2\cr 3&4\end{bmatrix}\odot\begin{bmatrix}5&6\cr 7&8\end{bmatrix}=\begin{bmatrix}5&12\cr 21&32\end{bmatrix}
+\begin{bmatrix}1&2\\ 3&4\end{bmatrix}\odot\begin{bmatrix}5&6\\ 7&8\end{bmatrix}=\begin{bmatrix}5&12\\ 21&32\end{bmatrix}
 \quad\text{but}\quad
-\begin{bmatrix}1&2\cr 3&4\end{bmatrix}\begin{bmatrix}5&6\cr 7&8\end{bmatrix}=\begin{bmatrix}19&22\cr 43&50\end{bmatrix}
+\begin{bmatrix}1&2\\ 3&4\end{bmatrix}\begin{bmatrix}5&6\\ 7&8\end{bmatrix}=\begin{bmatrix}19&22\\ 43&50\end{bmatrix}
 $$
 
 **AI use of Hadamard:** applying masks, dropout (`x * mask`), gating in LSTMs/GRUs, and attention masks.
@@ -548,7 +674,7 @@ $$
 **View 2 — column combination (the geometric meaning).** Each column of $AB$ is a *weighted mix of the columns of A*, with weights taken from the matching column of $B$:
 
 $$
-A\begin{bmatrix}x_1\cr x_2\end{bmatrix}=x_1\ (\text{col}_1\text{ of }A)+x_2\ (\text{col}_2\text{ of }A)
+A\begin{bmatrix}x_1\\ x_2\end{bmatrix}=x_1\ (\text{col}_1\text{ of }A)+x_2\ (\text{col}_2\text{ of }A)
 $$
 
 This is the most useful view: **$Ax$ is a linear combination of the columns of $A$.** It explains rank, column space, and why a layer `Wx` can only output vectors inside the span of `W`'s columns.
@@ -564,8 +690,8 @@ Each term is a rank-1 matrix. This view is the key to SVD, low-rank approximatio
 ### 7.5 Worked example
 
 $$
-A=\begin{bmatrix}1&2&3\cr 4&5&6\end{bmatrix}\ (2\times3),\qquad
-B=\begin{bmatrix}7&8\cr 9&10\cr 11&12\end{bmatrix}\ (3\times2)
+A=\begin{bmatrix}1&2&3\\ 4&5&6\end{bmatrix}\ (2\times3),\qquad
+B=\begin{bmatrix}7&8\\ 9&10\\ 11&12\end{bmatrix}\ (3\times2)
 $$
 
 $$
@@ -577,7 +703,7 @@ C_{21}=4\cdot7+5\cdot9+6\cdot11=139,\qquad C_{22}=4\cdot8+5\cdot10+6\cdot12=154
 $$
 
 $$
-AB=\begin{bmatrix}58&64\cr 139&154\end{bmatrix}\ (2\times2)
+AB=\begin{bmatrix}58&64\\ 139&154\end{bmatrix}\ (2\times2)
 $$
 
 ```python
@@ -601,12 +727,12 @@ print(np.array_equal(C, A @ B))   # True
 ### 7.6 Matrix multiplication is NOT commutative
 
 $$
-A=\begin{bmatrix}1&2\cr 3&4\end{bmatrix},\quad P=\begin{bmatrix}0&1\cr 1&0\end{bmatrix}
+A=\begin{bmatrix}1&2\\ 3&4\end{bmatrix},\quad P=\begin{bmatrix}0&1\\ 1&0\end{bmatrix}
 $$
 
 $$
-AP=\begin{bmatrix}2&1\cr 4&3\end{bmatrix}\ (\text{columns swapped}),\qquad
-PA=\begin{bmatrix}3&4\cr 1&2\end{bmatrix}\ (\text{rows swapped})
+AP=\begin{bmatrix}2&1\\ 4&3\end{bmatrix}\ (\text{columns swapped}),\qquad
+PA=\begin{bmatrix}3&4\\ 1&2\end{bmatrix}\ (\text{rows swapped})
 $$
 
 So $AB\ne BA$ in general. What *does* hold:
@@ -705,18 +831,18 @@ print(scores.shape)
 Later, determinants (Section 12) will measure how a matrix changes area. Here we look at the standard transformations by name. The columns of a matrix tell you **where the basis vectors land**:
 
 $$
-A=\begin{bmatrix}\uparrow&\uparrow\cr A\hat e_1&A\hat e_2\cr \downarrow&\downarrow\end{bmatrix}
+A=\begin{bmatrix}\uparrow&\uparrow\\ A\hat e_1&A\hat e_2\\ \downarrow&\downarrow\end{bmatrix}
 $$
 
 Column 1 is where $\hat e_1=(1,0)$ goes; column 2 is where $\hat e_2=(0,1)$ goes. Everything else follows by linearity.
 
 | Transformation | Matrix | $\det$ | Effect |
 |---|---|---|---|
-| Scaling by $s_x,s_y$ | $\begin{bmatrix}s_x&0\cr 0&s_y\end{bmatrix}$ | $s_xs_y$ | Stretch/shrink axes |
-| Rotation by $\theta$ | $\begin{bmatrix}\cos\theta&-\sin\theta\cr \sin\theta&\cos\theta\end{bmatrix}$ | $+1$ | Rotate, preserve area and lengths |
-| Reflection (over x-axis) | $\begin{bmatrix}1&0\cr 0&-1\end{bmatrix}$ | $-1$ | Flip orientation |
-| Horizontal shear by $k$ | $\begin{bmatrix}1&k\cr 0&1\end{bmatrix}$ | $+1$ | Slant, preserve area |
-| Projection onto x-axis | $\begin{bmatrix}1&0\cr 0&0\end{bmatrix}$ | $0$ | Collapse 2D to a line (singular) |
+| Scaling by $s_x,s_y$ | $\begin{bmatrix}s_x&0\\ 0&s_y\end{bmatrix}$ | $s_xs_y$ | Stretch/shrink axes |
+| Rotation by $\theta$ | $\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}$ | $+1$ | Rotate, preserve area and lengths |
+| Reflection (over x-axis) | $\begin{bmatrix}1&0\\ 0&-1\end{bmatrix}$ | $-1$ | Flip orientation |
+| Horizontal shear by $k$ | $\begin{bmatrix}1&k\\ 0&1\end{bmatrix}$ | $+1$ | Slant, preserve area |
+| Projection onto x-axis | $\begin{bmatrix}1&0\\ 0&0\end{bmatrix}$ | $0$ | Collapse 2D to a line (singular) |
 
 ![Six standard transformations of the unit square with their determinants](matrix-guide-figures/fig-mg-standard-maps.svg)
 
@@ -729,8 +855,8 @@ Apply `B` first, then `A`: the combined transformation is $AB$ (read right to le
 Example: rotate 90° counter-clockwise, then scale x by 2:
 
 $$
-R=\begin{bmatrix}0&-1\cr 1&0\end{bmatrix},\quad S=\begin{bmatrix}2&0\cr 0&1\end{bmatrix},\quad
-SR=\begin{bmatrix}0&-2\cr 1&0\end{bmatrix},\quad \det(SR)=2
+R=\begin{bmatrix}0&-1\\ 1&0\end{bmatrix},\quad S=\begin{bmatrix}2&0\\ 0&1\end{bmatrix},\quad
+SR=\begin{bmatrix}0&-2\\ 1&0\end{bmatrix},\quad \det(SR)=2
 $$
 
 Check with the rule $\det(SR)=\det(S)\det(R)=2\cdot1=2$.
@@ -775,7 +901,7 @@ print(np.allclose(W2 @ (W1 @ x), (W2 @ W1) @ x))   # True
 A layer $y=Wx+b$ is *affine*, not purely linear (a linear map always sends 0 to 0). Appending a constant 1 to the input absorbs the bias into the matrix:
 
 $$
-\begin{bmatrix}y\cr 1\end{bmatrix}=\begin{bmatrix}W&b\cr 0&1\end{bmatrix}\begin{bmatrix}x\cr 1\end{bmatrix}
+\begin{bmatrix}y\\ 1\end{bmatrix}=\begin{bmatrix}W&b\\ 0&1\end{bmatrix}\begin{bmatrix}x\\ 1\end{bmatrix}
 $$
 
 Computer vision and graphics use this to express rotation, scaling **and translation** as one matrix multiplication. The same trick is why linear regression often adds a column of ones to $X$.
@@ -804,8 +930,8 @@ Try these before moving on. Answers are directly below, followed by a code check
 2. What is the length of $(6,8)$?
 3. Compute the dot product of $(1,2,3)$ and $(4,-5,6)$.
 4. `X` has shape `(100, 5)` and `W` has shape `(5, 3)`. What is the shape of `X @ W`? Can you compute `W @ X`?
-5. Compute $\begin{bmatrix}1&2\cr 3&4\end{bmatrix}\begin{bmatrix}0&1\cr 1&0\end{bmatrix}$. What did the second matrix do?
-6. Apply the matrix $\begin{bmatrix}0&-1\cr 1&0\end{bmatrix}$ to the vector $(2,0)$. Describe the result.
+5. Compute $\begin{bmatrix}1&2\\ 3&4\end{bmatrix}\begin{bmatrix}0&1\\ 1&0\end{bmatrix}$. What did the second matrix do?
+6. Apply the matrix $\begin{bmatrix}0&-1\\ 1&0\end{bmatrix}$ to the vector $(2,0)$. Describe the result.
 7. Are $(1,2)$ and $(-2,1)$ perpendicular?
 
 ### Answers
@@ -814,7 +940,7 @@ Try these before moving on. Answers are directly below, followed by a code check
 2. $\sqrt{6^2+8^2}=\sqrt{100}=10$.
 3. $1\cdot4+2\cdot(-5)+3\cdot6=4-10+18=12$.
 4. `X @ W` has shape `(100, 3)`. `W @ X` is not defined because the inner sizes `3` and `100` differ.
-5. $\begin{bmatrix}2&1\cr 4&3\end{bmatrix}$. The second matrix swapped the **columns** of the first (multiplied on the left it would swap the rows).
+5. $\begin{bmatrix}2&1\\ 4&3\end{bmatrix}$. The second matrix swapped the **columns** of the first (multiplied on the left it would swap the rows).
 6. $(0,2)$: the vector was rotated 90 degrees counter-clockwise (the matrix is a rotation).
 7. Yes: $1\cdot(-2)+2\cdot1=0$.
 
@@ -876,7 +1002,7 @@ A determinant tells us:
 For:
 
 $$
-A=\begin{bmatrix}a&b\cr c&d\end{bmatrix}
+A=\begin{bmatrix}a&b\\ c&d\end{bmatrix}
 $$
 
 The formula is:
@@ -888,7 +1014,7 @@ $$
 ### Example 1: Positive determinant
 
 $$
-A=\begin{bmatrix}2&3\cr 1&4\end{bmatrix}
+A=\begin{bmatrix}2&3\\ 1&4\end{bmatrix}
 $$
 
 $$
@@ -898,7 +1024,7 @@ $$
 ### Example 2: Negative determinant
 
 $$
-B=\begin{bmatrix}1&3\cr 4&2\end{bmatrix}
+B=\begin{bmatrix}1&3\\ 4&2\end{bmatrix}
 $$
 
 $$
@@ -914,7 +1040,7 @@ Consider a unit square with corners `(0,0)`, `(1,0)`, `(0,1)`, and `(1,1)`. Its 
 Apply:
 
 $$
-A=\begin{bmatrix}2&0\cr 0&3\end{bmatrix}
+A=\begin{bmatrix}2&0\\ 0&3\end{bmatrix}
 $$
 
 This doubles the X coordinate and triples the Y coordinate. The square becomes a `2 × 3` rectangle, with area 6.
@@ -938,7 +1064,7 @@ The determinant is *signed*: its sign tracks orientation, while its absolute val
 Consider:
 
 $$
-A=\begin{bmatrix}2&4\cr 1&2\end{bmatrix}
+A=\begin{bmatrix}2&4\\ 1&2\end{bmatrix}
 $$
 
 $$
@@ -960,14 +1086,14 @@ For a system $Ax=b$, a singular coefficient matrix cannot give a unique solution
 Take two vectors:
 
 $$
-v_1=\begin{bmatrix}2\cr 1\end{bmatrix},\qquad
-v_2=\begin{bmatrix}3\cr 4\end{bmatrix}
+v_1=\begin{bmatrix}2\\ 1\end{bmatrix},\qquad
+v_2=\begin{bmatrix}3\\ 4\end{bmatrix}
 $$
 
 Place them in a matrix as **columns**:
 
 $$
-A=\begin{bmatrix}2&3\cr 1&4\end{bmatrix}
+A=\begin{bmatrix}2&3\\ 1&4\end{bmatrix}
 $$
 
 Then:
@@ -981,14 +1107,14 @@ The parallelogram spanned by the vectors has area $|5|=5$.
 Now take:
 
 $$
-v_1=\begin{bmatrix}2\cr 1\end{bmatrix},\qquad
-v_2=\begin{bmatrix}4\cr 2\end{bmatrix}=2v_1
+v_1=\begin{bmatrix}2\\ 1\end{bmatrix},\qquad
+v_2=\begin{bmatrix}4\\ 2\end{bmatrix}=2v_1
 $$
 
 The vectors lie on the same line, so the spanned parallelogram has zero area:
 
 $$
-\det\begin{bmatrix}2&4\cr 1&2\end{bmatrix}=0
+\det\begin{bmatrix}2&4\\ 1&2\end{bmatrix}=0
 $$
 
 **Rule:** For `n` vectors in `n` dimensions, a nonzero determinant means the vectors are linearly independent. A zero determinant means they are dependent.
@@ -1002,7 +1128,7 @@ $$
 For:
 
 $$
-A=\begin{bmatrix}a&b&c\cr d&e&f\cr g&h&i\end{bmatrix}
+A=\begin{bmatrix}a&b&c\\ d&e&f\\ g&h&i\end{bmatrix}
 $$
 
 Expand along the first row:
@@ -1014,14 +1140,14 @@ $$
 Example:
 
 $$
-A=\begin{bmatrix}1&2&3\cr 0&1&4\cr 5&6&0\end{bmatrix}
+A=\begin{bmatrix}1&2&3\\ 0&1&4\\ 5&6&0\end{bmatrix}
 $$
 
 $$
 \begin{aligned}
-\det(A)&=1(1\times0-4\times6)\cr
-&\quad-2(0\times0-4\times5)\cr
-&\quad+3(0\times6-1\times5)\cr
+\det(A)&=1(1\times0-4\times6)\\
+&\quad-2(0\times0-4\times5)\\
+&\quad+3(0\times6-1\times5)\\
 &=-24+40-15=\boxed{1}
 \end{aligned}
 $$
@@ -1119,8 +1245,8 @@ print("Condition number:", np.linalg.cond(A))
 Take:
 
 $$
-a=\begin{bmatrix}2\cr 3\end{bmatrix},\qquad
-b=\begin{bmatrix}4\cr 5\end{bmatrix}
+a=\begin{bmatrix}2\\ 3\end{bmatrix},\qquad
+b=\begin{bmatrix}4\\ 5\end{bmatrix}
 $$
 
 The **dot product** is:
@@ -1138,7 +1264,7 @@ $$
 Put the vectors into a matrix as columns:
 
 $$
-M=\begin{bmatrix}2&4\cr 3&5\end{bmatrix}
+M=\begin{bmatrix}2&4\\ 3&5\end{bmatrix}
 $$
 
 The **determinant** is:
@@ -1175,7 +1301,7 @@ $$
 Construct a matrix:
 
 $$
-M=\begin{bmatrix}0.8&0.4\cr 0.6&0.3\end{bmatrix}
+M=\begin{bmatrix}0.8&0.4\\ 0.6&0.3\end{bmatrix}
 $$
 
 Its determinant is:
@@ -1201,14 +1327,14 @@ $$
 ### 23.1 A concrete example
 
 $$
-\begin{aligned}2x+y&=5\cr x+3y&=10\end{aligned}
+\begin{aligned}2x+y&=5\\ x+3y&=10\end{aligned}
 \quad\Longleftrightarrow\quad
-\begin{bmatrix}2&1\cr 1&3\end{bmatrix}\begin{bmatrix}x\cr y\end{bmatrix}=\begin{bmatrix}5\cr 10\end{bmatrix}
+\begin{bmatrix}2&1\\ 1&3\end{bmatrix}\begin{bmatrix}x\\ y\end{bmatrix}=\begin{bmatrix}5\\ 10\end{bmatrix}
 $$
 
 $\det(A)=2\cdot3-1\cdot1=5\ne0$, so there is exactly one solution: $x=1,\ y=3$. Check: $2(1)+3=5$ ✓ and $1+3(3)=10$ ✓.
 
-**Geometric picture:** each equation is a line; the solution is where the lines cross. Column picture: find the combination of the columns $\begin{bmatrix}2\cr 1\end{bmatrix}$ and $\begin{bmatrix}1\cr 3\end{bmatrix}$ that produces $\begin{bmatrix}5\cr 10\end{bmatrix}$.
+**Geometric picture:** each equation is a line; the solution is where the lines cross. Column picture: find the combination of the columns $\begin{bmatrix}2\\ 1\end{bmatrix}$ and $\begin{bmatrix}1\\ 3\end{bmatrix}$ that produces $\begin{bmatrix}5\\ 10\end{bmatrix}$.
 
 ![The system as two crossing lines and as a weighted sum of two column vectors](matrix-guide-figures/fig-mg-system-pictures.svg)
 
@@ -1219,9 +1345,9 @@ $\det(A)=2\cdot3-1\cdot1=5\ne0$, so there is exactly one solution: $x=1,\ y=3$. 
 Use row operations to convert $A$ to upper-triangular form, then back-substitute.
 
 $$
-\left[\begin{array}{cc|c}2&1&5\cr 1&3&10\end{array}\right]
+\left[\begin{array}{cc|c}2&1&5\\ 1&3&10\end{array}\right]
 \xrightarrow{R_2\leftarrow R_2-\tfrac12R_1}
-\left[\begin{array}{cc|c}2&1&5\cr 0&2.5&7.5\end{array}\right]
+\left[\begin{array}{cc|c}2&1&5\\ 0&2.5&7.5\end{array}\right]
 $$
 
 Back-substitute: $2.5y=7.5\Rightarrow y=3$, then $2x+3=5\Rightarrow x=1$.
@@ -1236,7 +1362,7 @@ The product of the pivots gives the determinant: $2\times2.5=5$ ✓. This is exa
 | Contradictory (parallel lines) | $=0$ | None | Parallel, never meet |
 | Redundant (same line) | $=0$ | Infinitely many | Lines overlap |
 
-Example of no solution: $x+y=1,\ 2x+2y=5$ — the matrix $\begin{bmatrix}1&1\cr 2&2\end{bmatrix}$ is singular and $b$ is not in its column space.
+Example of no solution: $x+y=1,\ 2x+2y=5$ — the matrix $\begin{bmatrix}1&1\\ 2&2\end{bmatrix}$ is singular and $b$ is not in its column space.
 
 ![Two lines crossing once, two parallel lines, and two lines that coincide](matrix-guide-figures/fig-mg-system-cases.svg)
 
@@ -1272,16 +1398,16 @@ $$
 **Worked example — fit a line $y=\beta_0+\beta_1t$ through $(1,1),(2,2),(3,2)$:**
 
 $$
-X=\begin{bmatrix}1&1\cr 1&2\cr 1&3\end{bmatrix},\quad y=\begin{bmatrix}1\cr 2\cr 2\end{bmatrix}
+X=\begin{bmatrix}1&1\\ 1&2\\ 1&3\end{bmatrix},\quad y=\begin{bmatrix}1\\ 2\\ 2\end{bmatrix}
 $$
 
 $$
-X^TX=\begin{bmatrix}3&6\cr 6&14\end{bmatrix},\quad X^Ty=\begin{bmatrix}5\cr 11\end{bmatrix},\quad \det(X^TX)=42-36=6
+X^TX=\begin{bmatrix}3&6\\ 6&14\end{bmatrix},\quad X^Ty=\begin{bmatrix}5\\ 11\end{bmatrix},\quad \det(X^TX)=42-36=6
 $$
 
 $$
-\beta=\frac16\begin{bmatrix}14&-6\cr -6&3\end{bmatrix}\begin{bmatrix}5\cr 11\end{bmatrix}
-=\frac16\begin{bmatrix}4\cr 3\end{bmatrix}=\begin{bmatrix}0.667\cr 0.5\end{bmatrix}
+\beta=\frac16\begin{bmatrix}14&-6\\ -6&3\end{bmatrix}\begin{bmatrix}5\\ 11\end{bmatrix}
+=\frac16\begin{bmatrix}4\\ 3\end{bmatrix}=\begin{bmatrix}0.667\\ 0.5\end{bmatrix}
 $$
 
 So the best line is $y\approx0.667+0.5t$.
@@ -1319,7 +1445,7 @@ print(beta_lstsq)    # [0.66666667 0.5       ]
 The **rank** of a matrix is the number of linearly independent columns, which always equals the number of linearly independent rows. It is the dimension of what the matrix can reach.
 
 $$
-A=\begin{bmatrix}1&2&3\cr 2&4&6\cr 1&0&1\end{bmatrix}
+A=\begin{bmatrix}1&2&3\\ 2&4&6\\ 1&0&1\end{bmatrix}
 $$
 
 Row 2 is $2\times$ row 1, so only two rows are independent: $\text{rank}(A)=2$. Also $\det(A)=0$ (check: $1(4-0)-2(2-6)+3(0-4)=4+8-12=0$ ✓).
@@ -1402,7 +1528,7 @@ For a `2 × 2` matrix:
 
 $$
 A^{-1}=\frac{1}{ad-bc}
-\begin{bmatrix}d&-b\cr -c&a\end{bmatrix}
+\begin{bmatrix}d&-b\\ -c&a\end{bmatrix}
 $$
 
 The denominator is the determinant, so an inverse exists only when:
@@ -1443,10 +1569,10 @@ $A^{-1}$ satisfies $AA^{-1}=A^{-1}A=I$ and exists only for square matrices with 
 
 You rarely do this by hand in practice, but doing it once builds intuition. Reduce $[A\mid I]$ to $[I\mid A^{-1}]$.
 
-For the matrix from Section 17, $A=\begin{bmatrix}1&2&3\cr 0&1&4\cr 5&6&0\end{bmatrix}$ with $\det(A)=1$:
+For the matrix from Section 17, $A=\begin{bmatrix}1&2&3\\ 0&1&4\\ 5&6&0\end{bmatrix}$ with $\det(A)=1$:
 
 $$
-A^{-1}=\begin{bmatrix}-24&18&5\cr 20&-15&-4\cr -5&4&1\end{bmatrix}
+A^{-1}=\begin{bmatrix}-24&18&5\\ 20&-15&-4\\ -5&4&1\end{bmatrix}
 $$
 
 Because $\det(A)=1$, the inverse has integer entries (the adjugate divided by 1).
@@ -1514,13 +1640,13 @@ Section 12 explained what a determinant means. These rules let you calculate and
 ### 27.1 Worked verification
 
 $$
-A=\begin{bmatrix}2&3\cr 1&4\end{bmatrix},\quad B=\begin{bmatrix}1&3\cr 4&2\end{bmatrix}
+A=\begin{bmatrix}2&3\\ 1&4\end{bmatrix},\quad B=\begin{bmatrix}1&3\\ 4&2\end{bmatrix}
 $$
 
 From Section 13: $\det(A)=5$, $\det(B)=-10$.
 
 $$
-AB=\begin{bmatrix}2\cdot1+3\cdot4&2\cdot3+3\cdot2\cr 1\cdot1+4\cdot4&1\cdot3+4\cdot2\end{bmatrix}=\begin{bmatrix}14&12\cr 17&11\end{bmatrix}
+AB=\begin{bmatrix}2\cdot1+3\cdot4&2\cdot3+3\cdot2\\ 1\cdot1+4\cdot4&1\cdot3+4\cdot2\end{bmatrix}=\begin{bmatrix}14&12\\ 17&11\end{bmatrix}
 $$
 
 $$
@@ -1546,11 +1672,11 @@ print(np.isclose(d(A + B), d(A) + d(B)))        # False: det is not additive
 Convert to triangular form tracking row swaps, then multiply the diagonal.
 
 $$
-\begin{bmatrix}1&2&3\cr 0&1&4\cr 5&6&0\end{bmatrix}
+\begin{bmatrix}1&2&3\\ 0&1&4\\ 5&6&0\end{bmatrix}
 \xrightarrow{R_3\leftarrow R_3-5R_1}
-\begin{bmatrix}1&2&3\cr 0&1&4\cr 0&-4&-15\end{bmatrix}
+\begin{bmatrix}1&2&3\\ 0&1&4\\ 0&-4&-15\end{bmatrix}
 \xrightarrow{R_3\leftarrow R_3+4R_2}
-\begin{bmatrix}1&2&3\cr 0&1&4\cr 0&0&1\end{bmatrix}
+\begin{bmatrix}1&2&3\\ 0&1&4\\ 0&0&1\end{bmatrix}
 $$
 
 No swaps, so $\det=1\times1\times1=1$ ✓ (matches Section 17). This method costs $O(n^3)$, whereas cofactor expansion costs $O(n!)$ and is unusable beyond tiny matrices.
@@ -1560,7 +1686,7 @@ No swaps, so $\det=1\times1\times1=1$ ✓ (matches Section 17). This method cost
 Expanding along any row or column works. Choose the row or column with the most zeros:
 
 $$
-\det\begin{bmatrix}3&0&0\cr 2&5&0\cr 7&1&4\end{bmatrix}=3\cdot(5\cdot4-0\cdot1)=60
+\det\begin{bmatrix}3&0&0\\ 2&5&0\\ 7&1&4\end{bmatrix}=3\cdot(5\cdot4-0\cdot1)=60
 $$
 
 (consistent with the triangular rule: $3\cdot5\cdot4=60$).
@@ -1570,7 +1696,7 @@ $$
 For block-triangular matrices:
 
 $$
-\det\begin{bmatrix}A&B\cr 0&D\end{bmatrix}=\det(A)\det(D)
+\det\begin{bmatrix}A&B\\ 0&D\end{bmatrix}=\det(A)\det(D)
 $$
 
 This is used to simplify Gaussian and covariance-block computations.
@@ -1683,16 +1809,16 @@ This is the motivation behind orthogonal initialisation and orthogonal/unitary R
 
 Try each by hand, then check in NumPy. Answers are directly below the questions.
 
-1. Compute $\begin{bmatrix}1&2\cr 0&1\end{bmatrix}\begin{bmatrix}3\cr 4\end{bmatrix}$.
+1. Compute $\begin{bmatrix}1&2\\ 0&1\end{bmatrix}\begin{bmatrix}3\\ 4\end{bmatrix}$.
 2. If `A` is `5 × 3` and `B` is `3 × 7`, what is the shape of `AB`? Of `(AB)ᵀ`? Can you compute `BA`?
-3. Compute $\det\begin{bmatrix}3&1\cr 6&2\end{bmatrix}$. What does the result say about the columns?
-4. Find the rank of $\begin{bmatrix}1&2&3\cr 2&4&6\cr 3&6&9\end{bmatrix}$.
+3. Compute $\det\begin{bmatrix}3&1\\ 6&2\end{bmatrix}$. What does the result say about the columns?
+4. Find the rank of $\begin{bmatrix}1&2&3\\ 2&4&6\\ 3&6&9\end{bmatrix}$.
 5. If $\det(A)=4$ and `A` is `3 × 3`, what is $\det(2A)$? What is $\det(A^{-1})$?
 6. Why can two stacked linear layers with no activation be replaced by one layer?
 
 ### Answers to the exercises
 
-1. $\begin{bmatrix}1\cdot3+2\cdot4\cr 0\cdot3+1\cdot4\end{bmatrix}=\begin{bmatrix}11\cr 4\end{bmatrix}$ (a shear applied to $(3,4)$).
+1. $\begin{bmatrix}1\cdot3+2\cdot4\\ 0\cdot3+1\cdot4\end{bmatrix}=\begin{bmatrix}11\\ 4\end{bmatrix}$ (a shear applied to $(3,4)$).
 2. `AB` is `5 × 7`; `(AB)ᵀ` is `7 × 5`. `BA` is **not** defined: `(3×7)(5×3)` has mismatched inner dimensions `7` and `5`.
 3. $3\cdot2-1\cdot6=0$. The columns $(3,6)$ and $(1,2)$ are proportional, so the matrix is singular, collapsing the plane onto a line.
 4. Rank 1: every row is a multiple of $(1,2,3)$.
@@ -1721,7 +1847,7 @@ Covariance measures how two variables vary together. For two variables:
 
 $$
 \Sigma=\begin{bmatrix}
-\sigma_x^2&\mathrm{Cov}(x,y)\cr
+\sigma_x^2&\mathrm{Cov}(x,y)\\
 \mathrm{Cov}(x,y)&\sigma_y^2
 \end{bmatrix}
 $$
@@ -1729,7 +1855,7 @@ $$
 Example:
 
 $$
-\Sigma=\begin{bmatrix}4&2\cr 2&3\end{bmatrix}
+\Sigma=\begin{bmatrix}4&2\\ 2&3\end{bmatrix}
 $$
 
 $$
@@ -1769,8 +1895,8 @@ $$
 **Example:**
 
 $$
-A=\begin{bmatrix}2&1\cr 1&2\end{bmatrix},\qquad
-\det\begin{bmatrix}2-\lambda&1\cr 1&2-\lambda\end{bmatrix}=(2-\lambda)^2-1=\lambda^2-4\lambda+3=0
+A=\begin{bmatrix}2&1\\ 1&2\end{bmatrix},\qquad
+\det\begin{bmatrix}2-\lambda&1\\ 1&2-\lambda\end{bmatrix}=(2-\lambda)^2-1=\lambda^2-4\lambda+3=0
 $$
 
 $$
@@ -1782,17 +1908,17 @@ Eigenvectors:
 - For $\lambda=3$:
 
 $$
-(A-3I)v=\begin{bmatrix}-1&1\cr 1&-1\end{bmatrix}v=0
+(A-3I)v=\begin{bmatrix}-1&1\\ 1&-1\end{bmatrix}v=0
 \ \Rightarrow\
-v_1=\begin{bmatrix}1\cr 1\end{bmatrix}
+v_1=\begin{bmatrix}1\\ 1\end{bmatrix}
 $$
 
 - For $\lambda=1$:
 
 $$
-(A-I)v=\begin{bmatrix}1&1\cr 1&1\end{bmatrix}v=0
+(A-I)v=\begin{bmatrix}1&1\\ 1&1\end{bmatrix}v=0
 \ \Rightarrow\
-v_2=\begin{bmatrix}1\cr -1\end{bmatrix}
+v_2=\begin{bmatrix}1\\ -1\end{bmatrix}
 $$
 
 **Geometric meaning:** this matrix stretches by 3 along the diagonal $(1,1)$ and by 1 along $(1,-1)$. It turns the unit circle into an ellipse whose axes point along the eigenvectors.
@@ -1823,7 +1949,7 @@ Check: $\det=3\cdot1=3$ ✓ ($2\cdot2-1\cdot1=3$) and $\mathrm{tr}=3+1=4$ ✓ ($
 
 **This is the deepest meaning of the determinant**: it is the product of how much the matrix stretches along each of its eigen-directions. A zero eigenvalue means a collapsed direction, hence $\det=0$.
 
-Covariance check from Section 31: $\Sigma=\begin{bmatrix}4&2\cr 2&3\end{bmatrix}$ has eigenvalues $\frac{7\pm\sqrt{17}}{2}\approx5.56,\ 1.44$, and $5.56\times1.44\approx8=\det(\Sigma)$ ✓.
+Covariance check from Section 31: $\Sigma=\begin{bmatrix}4&2\\ 2&3\end{bmatrix}$ has eigenvalues $\frac{7\pm\sqrt{17}}{2}\approx5.56,\ 1.44$, and $5.56\times1.44\approx8=\det(\Sigma)$ ✓.
 
 ### 32.4 Diagonalisation and matrix powers
 
@@ -2011,10 +2137,10 @@ A unit circle becomes an ellipse whose semi-axes have lengths $\sigma_1,\sigma_2
 ### 34.3 Worked example
 
 $$
-A=\begin{bmatrix}3&0\cr 4&5\end{bmatrix}
+A=\begin{bmatrix}3&0\\ 4&5\end{bmatrix}
 $$
 
-$A^TA=\begin{bmatrix}25&20\cr 20&25\end{bmatrix}$ has eigenvalues $45$ and $5$, so $\sigma_1=\sqrt{45}=3\sqrt5\approx6.708$ and $\sigma_2=\sqrt5\approx2.236$.
+$A^TA=\begin{bmatrix}25&20\\ 20&25\end{bmatrix}$ has eigenvalues $45$ and $5$, so $\sigma_1=\sqrt{45}=3\sqrt5\approx6.708$ and $\sigma_2=\sqrt5\approx2.236$.
 
 Check against the determinant: $\det(A)=3\cdot5-0\cdot4=15$ and $\sigma_1\sigma_2=3\sqrt5\cdot\sqrt5=15$ ✓.
 
@@ -2337,12 +2463,12 @@ Newton's method uses $x\leftarrow x-H^{-1}\nabla f$: it needs $\det(H)\ne0$ and 
 
 > **In plain words:** these exercises mix ideas from Parts 2 and 3. Try them on paper first, then check the answers.
 
-7. **Eigen.** Find eigenvalues of $\begin{bmatrix}5&0\cr 0&2\end{bmatrix}$ and $\begin{bmatrix}0&1\cr 1&0\end{bmatrix}$. *Answer:* $5,2$ (diagonal matrices: the diagonal entries) and $+1,-1$ (eigenvectors $(1,1)$ and $(1,-1)$; the matrix swaps coordinates, a reflection with $\det=-1$ ✓).
+7. **Eigen.** Find eigenvalues of $\begin{bmatrix}5&0\\ 0&2\end{bmatrix}$ and $\begin{bmatrix}0&1\\ 1&0\end{bmatrix}$. *Answer:* $5,2$ (diagonal matrices: the diagonal entries) and $+1,-1$ (eigenvectors $(1,1)$ and $(1,-1)$; the matrix swaps coordinates, a reflection with $\det=-1$ ✓).
 8. **SVD & determinant.** If $A$ has singular values $4$ and $0.5$, what is $|\det A|$ and $\kappa$? *Answer:* $|\det A|=2$, $\kappa=8$.
 9. **Trace/determinant.** A `2 × 2` matrix has $\mathrm{tr}=5$ and $\det=6$. Find its eigenvalues. *Answer:* $\lambda^2-5\lambda+6=0\Rightarrow2$ and $3$.
 10. **LoRA.** A layer is `1024 × 1024`. How many trainable parameters does LoRA with $r=16$ use, and what percentage of the full layer? *Answer:* $2\cdot1024\cdot16=32{,}768$; $32{,}768/1{,}048{,}576=3.125$ percent.
 11. **Gradient.** For $y=Wx$ with $W\in\mathbb{R}^{3\times4}$, what is the shape of $\partial L/\partial W$ and $\partial L/\partial x$? *Answer:* `3 × 4` and `4`.
-12. **PD test.** Is $\begin{bmatrix}1&2\cr 2&1\end{bmatrix}$ positive definite? *Answer:* No. Eigenvalues are $3$ and $-1$ ($\det=-3<0$), so it is indefinite.
+12. **PD test.** Is $\begin{bmatrix}1&2\\ 2&1\end{bmatrix}$ positive definite? *Answer:* No. Eigenvalues are $3$ and $-1$ ($\det=-3<0$), so it is indefinite.
 
 Run a quick self-check:
 
@@ -2389,16 +2515,16 @@ where `x` is an input vector, `W` a weight matrix, `b` a bias vector, and `y` an
 For:
 
 $$
-x=\begin{bmatrix}2\cr 3\end{bmatrix},\quad
-W=\begin{bmatrix}1&2\cr 3&4\end{bmatrix},\quad
-b=\begin{bmatrix}0\cr 0\end{bmatrix}
+x=\begin{bmatrix}2\\ 3\end{bmatrix},\quad
+W=\begin{bmatrix}1&2\\ 3&4\end{bmatrix},\quad
+b=\begin{bmatrix}0\\ 0\end{bmatrix}
 $$
 
 We get:
 
 $$
-y=Wx=\begin{bmatrix}1(2)+2(3)\cr 3(2)+4(3)\end{bmatrix}
-=\begin{bmatrix}8\cr 18\end{bmatrix}
+y=Wx=\begin{bmatrix}1(2)+2(3)\\ 3(2)+4(3)\end{bmatrix}
+=\begin{bmatrix}8\\ 18\end{bmatrix}
 $$
 
 And:
@@ -2436,7 +2562,7 @@ Here `x` is a vector, $\mu$ the mean vector, and $\Sigma$ the covariance matrix.
 Example:
 
 $$
-\Sigma=\begin{bmatrix}4&0\cr 0&9\end{bmatrix},\qquad
+\Sigma=\begin{bmatrix}4&0\\ 0&9\end{bmatrix},\qquad
 \det(\Sigma)=36
 $$
 
@@ -2465,13 +2591,13 @@ The **Jacobian matrix** $J_f$ contains the partial derivatives of the transforma
 For:
 
 $$
-f(x,y)=\begin{bmatrix}2x\cr 3y\end{bmatrix}
+f(x,y)=\begin{bmatrix}2x\\ 3y\end{bmatrix}
 $$
 
 Its Jacobian is:
 
 $$
-J_f=\begin{bmatrix}2&0\cr 0&3\end{bmatrix}
+J_f=\begin{bmatrix}2&0\\ 0&3\end{bmatrix}
 $$
 
 So:
@@ -2502,14 +2628,14 @@ Calculating a large arbitrary Jacobian determinant can be expensive, so flow arc
 A coordinate transformation can be written:
 
 $$
-\begin{bmatrix}x'\cr y'\end{bmatrix}
-=A\begin{bmatrix}x\cr y\end{bmatrix}
+\begin{bmatrix}x'\\ y'\end{bmatrix}
+=A\begin{bmatrix}x\\ y\end{bmatrix}
 $$
 
 For:
 
 $$
-A=\begin{bmatrix}2&0\cr 0&2\end{bmatrix}
+A=\begin{bmatrix}2&0\\ 0&2\end{bmatrix}
 $$
 
 We have $\det(A)=4$. Both axes double, and a geometric region of area 100 becomes area 400.
@@ -2675,7 +2801,7 @@ print(np.linalg.det(L))                     # 0.0: the Laplacian is always singu
 A **stochastic matrix** $P$ (rows sum to 1) gives transition probabilities: $\pi_{t+1}=\pi_tP$.
 
 $$
-P=\begin{bmatrix}0.9&0.1\cr 0.5&0.5\end{bmatrix}
+P=\begin{bmatrix}0.9&0.1\\ 0.5&0.5\end{bmatrix}
 $$
 
 The long-run (stationary) distribution satisfies $\pi P=\pi$: it is a **left eigenvector with eigenvalue 1**. Solving gives $\pi=(5/6,\ 1/6)$. Check: $\tfrac56(0.9)+\tfrac16(0.5)=0.75+0.0833=0.8333=\tfrac56$ ✓.
@@ -2751,7 +2877,7 @@ A nonzero determinant does **not** guarantee good numerical conditioning.
 Consider:
 
 $$
-A=\begin{bmatrix}1&0\cr 0&0.000001\end{bmatrix}
+A=\begin{bmatrix}1&0\\ 0&0.000001\end{bmatrix}
 $$
 
 Its determinant is $10^{-6}$, and its 2-norm condition number is $1,000,000$.
@@ -2759,7 +2885,7 @@ Its determinant is $10^{-6}$, and its 2-norm condition number is $1,000,000$.
 Now consider:
 
 $$
-B=\begin{bmatrix}0.001&0\cr 0&0.001\end{bmatrix}
+B=\begin{bmatrix}0.001&0\\ 0&0.001\end{bmatrix}
 $$
 
 Its determinant is also $10^{-6}$, but its condition number is `1`.
