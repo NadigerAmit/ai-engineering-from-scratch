@@ -67,19 +67,19 @@ Imagine drawing several arrows on a rubber sheet and stretching the sheet horizo
 A vector is an ordered list of numbers:
 
 $$
-v=\begin{bmatrix}1\\ 1\end{bmatrix}
+v=\begin{bmatrix}1\cr 1\end{bmatrix}
 $$
 
 A matrix is a rectangular arrangement of numbers. A square matrix can transform vectors of the matching dimension:
 
 $$
-A=\begin{bmatrix}2&0\\ 0&3\end{bmatrix}
+A=\begin{bmatrix}2&0\cr 0&3\end{bmatrix}
 $$
 
 **How to multiply a matrix by a vector (row times column):** each output entry is one row of the matrix multiplied entry-by-entry with the vector and added up.
 
 $$
-\begin{bmatrix}2&0\\ 0&3\end{bmatrix}\begin{bmatrix}1\\ 1\end{bmatrix}=\begin{bmatrix}2\cdot1+0\cdot1\\ 0\cdot1+3\cdot1\end{bmatrix}=\begin{bmatrix}2\\ 3\end{bmatrix}
+\begin{bmatrix}2&0\cr 0&3\end{bmatrix}\begin{bmatrix}1\cr 1\end{bmatrix}=\begin{bmatrix}2\cdot1+0\cdot1\cr 0\cdot1+3\cdot1\end{bmatrix}=\begin{bmatrix}2\cr 3\end{bmatrix}
 $$
 
 The vector `[1,1]` changes direction, so it is **not** an eigenvector of this matrix.
@@ -87,11 +87,11 @@ The vector `[1,1]` changes direction, so it is **not** an eigenvector of this ma
 But:
 
 $$
-A\begin{bmatrix}1\\ 0\end{bmatrix}=2\begin{bmatrix}1\\ 0\end{bmatrix}
+A\begin{bmatrix}1\cr 0\end{bmatrix}=2\begin{bmatrix}1\cr 0\end{bmatrix}
 $$
 
 $$
-A\begin{bmatrix}0\\ 1\end{bmatrix}=3\begin{bmatrix}0\\ 1\end{bmatrix}
+A\begin{bmatrix}0\cr 1\end{bmatrix}=3\begin{bmatrix}0\cr 1\end{bmatrix}
 $$
 
 Thus:
@@ -200,18 +200,18 @@ flowchart TD
 Take:
 
 $$
-A=\begin{bmatrix}4&2\\ 1&3\end{bmatrix}
+A=\begin{bmatrix}4&2\cr 1&3\end{bmatrix}
 $$
 
 ### Step 1: Form $A-\lambda I$
 
 $$
-A-\lambda I=\begin{bmatrix}4-\lambda&2\\ 1&3-\lambda\end{bmatrix}
+A-\lambda I=\begin{bmatrix}4-\lambda&2\cr 1&3-\lambda\end{bmatrix}
 $$
 
 ### Step 2: Set its determinant to zero
 
-Recall $`\det\begin{bmatrix}a&b\\ c&d\end{bmatrix}=ad-bc`$.
+Recall $`\det\begin{bmatrix}a&b\cr c&d\end{bmatrix}=ad-bc`$.
 
 $$
 (4-\lambda)(3-\lambda)-2=0
@@ -238,37 +238,37 @@ $$
 ### Step 4: Eigenvector for $\lambda=5$
 
 $$
-A-5I=\begin{bmatrix}-1&2\\ 1&-2\end{bmatrix}
+A-5I=\begin{bmatrix}-1&2\cr 1&-2\end{bmatrix}
 $$
 
 Let $v=[x,y]^T$. Then $-x+2y=0$, so $x=2y$. (The second row, $x-2y=0$, says the same thing, which is what you expect: the rows of a singular matrix are redundant.) Choosing $y=1$:
 
 $$
-\boxed{v_1=\begin{bmatrix}2\\ 1\end{bmatrix}}
+\boxed{v_1=\begin{bmatrix}2\cr 1\end{bmatrix}}
 $$
 
 Verify:
 
 $$
-Av_1=\begin{bmatrix}10\\ 5\end{bmatrix}=5v_1
+Av_1=\begin{bmatrix}10\cr 5\end{bmatrix}=5v_1
 $$
 
 ### Step 5: Eigenvector for $\lambda=2$
 
 $$
-A-2I=\begin{bmatrix}2&2\\ 1&1\end{bmatrix}
+A-2I=\begin{bmatrix}2&2\cr 1&1\end{bmatrix}
 $$
 
 Then $x+y=0$, so $x=-y$. Choosing $y=1$:
 
 $$
-\boxed{v_2=\begin{bmatrix}-1\\ 1\end{bmatrix}}
+\boxed{v_2=\begin{bmatrix}-1\cr 1\end{bmatrix}}
 $$
 
 Verify:
 
 $$
-Av_2=\begin{bmatrix}-2\\ 2\end{bmatrix}=2v_2
+Av_2=\begin{bmatrix}-2\cr 2\end{bmatrix}=2v_2
 $$
 
 ### Result
@@ -309,7 +309,7 @@ $$
 
 **Use this as a free check:** after finding eigenvalues, add them and compare with the trace, multiply them and compare with the determinant. If either check fails, you made an arithmetic slip.
 
-**Shortcut in action:** for $`A=\begin{bmatrix}4&2\\ 1&3\end{bmatrix}`$ you can skip expanding the determinant. Write $\lambda^2-7\lambda+10=0$ straight from $\mathrm{tr}=7$ and $\det=10$.
+**Shortcut in action:** for $`A=\begin{bmatrix}4&2\cr 1&3\end{bmatrix}`$ you can skip expanding the determinant. Write $\lambda^2-7\lambda+10=0$ straight from $\mathrm{tr}=7$ and $\det=10$.
 
 ## 7. NumPy: compute and verify
 
@@ -468,7 +468,7 @@ print(np.cov(X, rowvar=False))
 For two variables:
 
 $$
-\boxed{C=\begin{bmatrix}\mathrm{Var}(X)&\mathrm{Cov}(X,Y)\\\ mathrm{Cov}(Y,X)&\mathrm{Var}(Y)\end{bmatrix}}
+\boxed{C=\begin{bmatrix}\mathrm{Var}(X)&\mathrm{Cov}(X,Y)\cr \ mathrm{Cov}(Y,X)&\mathrm{Var}(Y)\end{bmatrix}}
 $$
 
 Because $\mathrm{Cov}(X,Y)=\mathrm{Cov}(Y,X)$, covariance matrices are symmetric.
@@ -476,7 +476,7 @@ Because $\mathrm{Cov}(X,Y)=\mathrm{Cov}(Y,X)$, covariance matrices are symmetric
 For our example:
 
 $$
-\boxed{C=\begin{bmatrix}1&2\\ 2&4\end{bmatrix}}
+\boxed{C=\begin{bmatrix}1&2\cr 2&4\end{bmatrix}}
 $$
 
 **Read it like this:**
@@ -517,18 +517,18 @@ Every covariance matrix is **symmetric positive semidefinite**. This means:
 For the covariance matrix:
 
 $$
-C=\begin{bmatrix}1&2\\ 2&4\end{bmatrix}
+C=\begin{bmatrix}1&2\cr 2&4\end{bmatrix}
 $$
 
 The eigenvalues are $5$ and $0$, with unit eigenvectors:
 
 $$
-u_1=\frac{1}{\sqrt5}\begin{bmatrix}1\\ 2\end{bmatrix},\qquad u_2=\frac{1}{\sqrt5}\begin{bmatrix}-2\\ 1\end{bmatrix}
+u_1=\frac{1}{\sqrt5}\begin{bmatrix}1\cr 2\end{bmatrix},\qquad u_2=\frac{1}{\sqrt5}\begin{bmatrix}-2\cr 1\end{bmatrix}
 $$
 
 **How to see this quickly (Section 6 shortcut):** $\mathrm{tr}(C)=1+4=5$ and $\det(C)=1\cdot4-2\cdot2=0$, so $\lambda^2-5\lambda+0=0$, giving $\lambda(\lambda-5)=0$, so $\lambda=5$ and $\lambda=0$.
 
-**Check:** $`Cu_1=\frac1{\sqrt5}\begin{bmatrix}1+4\\ 2+8\end{bmatrix}=\frac5{\sqrt5}\begin{bmatrix}1\\ 2\end{bmatrix}=5u_1`$ and $`Cu_2=\frac1{\sqrt5}\begin{bmatrix}-2+2\\ -4+4\end{bmatrix}=0`$.
+**Check:** $`Cu_1=\frac1{\sqrt5}\begin{bmatrix}1+4\cr 2+8\end{bmatrix}=\frac5{\sqrt5}\begin{bmatrix}1\cr 2\end{bmatrix}=5u_1`$ and $`Cu_2=\frac1{\sqrt5}\begin{bmatrix}-2+2\cr -4+4\end{bmatrix}=0`$.
 
 Interpretation:
 
@@ -559,7 +559,7 @@ PCA does not simply pick existing feature columns. It creates new axes as linear
 
 ![A cloud of points with two arrows along its long and short axes labelled PC1 with eigenvalue 3 and PC2 with eigenvalue 1](eigen-guide-figures/fig-eg-principal-axes.svg)
 
-**The eigenvectors of the covariance matrix are the long and short axes of the cloud, and the eigenvalues say how spread out the data is along each.** Read the picture: the points were generated with covariance $`C=\begin{bmatrix}2&1\\ 1&2\end{bmatrix}`$ (Exercise B), whose eigenvectors are $[1,1]$ (PC1, $\lambda=3$) and $[1,-1]$ (PC2, $\lambda=1$). Arrow length is proportional to the standard deviation $\sqrt\lambda$. Computed by `eigen-guide-figures/src/build.py`.
+**The eigenvectors of the covariance matrix are the long and short axes of the cloud, and the eigenvalues say how spread out the data is along each.** Read the picture: the points were generated with covariance $`C=\begin{bmatrix}2&1\cr 1&2\end{bmatrix}`$ (Exercise B), whose eigenvectors are $[1,1]$ (PC1, $\lambda=3$) and $[1,-1]$ (PC2, $\lambda=1$). Arrow length is proportional to the standard deviation $\sqrt\lambda$. Computed by `eigen-guide-figures/src/build.py`.
 
 > **In plain words:** PCA looks at a cloud of data and asks "which direction is the cloud longest?". It uses that direction as the first new axis. The second axis is the next-longest direction at a right angle to the first, and so on. If the cloud is almost flat, you can keep just the first axis and lose little.
 
@@ -721,7 +721,7 @@ For a general matrix, stability is more nuanced, especially with non-normal matr
 
 > **In plain words:** if you apply the same matrix again and again, directions with $|\lambda|>1$ blow up and directions with $|\lambda|<1$ fade away. This is why very deep or recurrent networks can have *exploding* or *vanishing* signals.
 
-**Tiny example:** $`W=\begin{bmatrix}1.1&0\\ 0&0.5\end{bmatrix}`$ has eigenvalues $1.1$ and $0.5$. After 10 steps the first direction is multiplied by $1.1^{10}\approx2.59$ and the second by $0.5^{10}\approx0.001$.
+**Tiny example:** $`W=\begin{bmatrix}1.1&0\cr 0&0.5\end{bmatrix}`$ has eigenvalues $1.1$ and $0.5$. After 10 steps the first direction is multiplied by $1.1^{10}\approx2.59$ and the second by $0.5^{10}\approx0.001$.
 
 ## 19. Spectral clustering
 
@@ -777,7 +777,7 @@ This makes repeated transformations easier to analyze. **Not every square matrix
 
 > **In plain words:** $A=PDP^{-1}$ says "switch to the eigenvector axes ($P^{-1}$), stretch each axis by its eigenvalue ($D$), then switch back ($P$)". In the eigenvector axes the matrix is just simple stretching, which is why powers $A^m$ are easy: you only raise each eigenvalue to the power $m$.
 
-**Example with the matrix from Section 5:** $`P=\begin{bmatrix}2&-1\\ 1&1\end{bmatrix}`$, $`D=\begin{bmatrix}5&0\\ 0&2\end{bmatrix}`$. Then $A^{3}=PD^{3}P^{-1}$ uses $D^3=\mathrm{diag}(125,8)$, with no need to multiply $A$ by itself three times.
+**Example with the matrix from Section 5:** $`P=\begin{bmatrix}2&-1\cr 1&1\end{bmatrix}`$, $`D=\begin{bmatrix}5&0\cr 0&2\end{bmatrix}`$. Then $A^{3}=PD^{3}P^{-1}$ uses $D^3=\mathrm{diag}(125,8)$, with no need to multiply $A$ by itself three times.
 
 For a real symmetric matrix, the spectral theorem gives:
 
@@ -869,7 +869,7 @@ flowchart TD
 Find eigenvalues and eigenvectors of:
 
 $$
-A=\begin{bmatrix}3&0\\ 0&5\end{bmatrix}
+A=\begin{bmatrix}3&0\cr 0&5\end{bmatrix}
 $$
 
 **Check:** eigenvalues 3 and 5, directions `[1,0]` and `[0,1]`.
@@ -884,7 +884,7 @@ For a diagonal matrix, $\det(A-\lambda I)=(3-\lambda)(5-\lambda)=0$, so $\lambda
 ### Exercise B: Symmetric matrix
 
 $$
-A=\begin{bmatrix}2&1\\ 1&2\end{bmatrix}
+A=\begin{bmatrix}2&1\cr 1&2\end{bmatrix}
 $$
 
 **Check:** eigenvalues 3 and 1; directions `[1,1]` and `[1,-1]`.
@@ -892,7 +892,7 @@ $$
 <details>
 <summary>Hint and solution</summary>
 
-Use the Section 6 shortcut: $\mathrm{tr}=4$ and $\det=2\cdot2-1\cdot1=3$, so $\lambda^2-4\lambda+3=(\lambda-3)(\lambda-1)=0$. For $\lambda=3$: $`A-3I=\begin{bmatrix}-1&1\\ 1&-1\end{bmatrix}`$ gives $x=y$, direction $[1,1]$. For $\lambda=1$: $`A-I=\begin{bmatrix}1&1\\ 1&1\end{bmatrix}`$ gives $x=-y$, direction $[1,-1]$. The two directions are perpendicular, as expected for a symmetric matrix.
+Use the Section 6 shortcut: $\mathrm{tr}=4$ and $\det=2\cdot2-1\cdot1=3$, so $\lambda^2-4\lambda+3=(\lambda-3)(\lambda-1)=0$. For $\lambda=3$: $`A-3I=\begin{bmatrix}-1&1\cr 1&-1\end{bmatrix}`$ gives $x=y$, direction $[1,1]$. For $\lambda=1$: $`A-I=\begin{bmatrix}1&1\cr 1&1\end{bmatrix}`$ gives $x=-y$, direction $[1,-1]$. The two directions are perpendicular, as expected for a symmetric matrix.
 
 </details>
 
@@ -903,7 +903,7 @@ Use $X=[1,2,3]$, $Y=[2,4,6]$. Calculate means, sample variances, sample covarian
 <details>
 <summary>Solution</summary>
 
-Means are $2$ and $4$; sample variances are $1$ and $4$; sample covariance is $2$, so $`C=\begin{bmatrix}1&2\\ 2&4\end{bmatrix}`$ (worked through in Sections 10 and 11). The eigenvalues are $5$ and $0$ (Section 12). The zero eigenvalue means there is **no spread at all** in the direction $[-2,1]$: the points lie exactly on a line, so one number per point is enough.
+Means are $2$ and $4$; sample variances are $1$ and $4$; sample covariance is $2$, so $`C=\begin{bmatrix}1&2\cr 2&4\end{bmatrix}`$ (worked through in Sections 10 and 11). The eigenvalues are $5$ and $0$ (Section 12). The zero eigenvalue means there is **no spread at all** in the direction $[-2,1]$: the points lie exactly on a line, so one number per point is enough.
 
 </details>
 
