@@ -160,6 +160,49 @@ def pca_projection():
     save(fig, "fig-eg-pca-projection.svg")
 
 
+def rnn_powers():
+    steps = np.arange(0, 51)
+    fig, ax = plt.subplots(figsize=(7, 3.8))
+    for lam, c in [(1.1, RED), (1.0, TEAL), (0.9, INDIGO)]:
+        ax.plot(steps, lam ** steps, color=c, lw=2.2, label=f"|lambda| = {lam}")
+    ax.set_yscale("log")
+    ax.set_xlabel("time step t (same matrix applied again and again)")
+    ax.set_ylabel("signal size (log scale)")
+    ax.set_title("Repeated multiplication: grow, stay, or fade")
+    ax.annotate(f"1.1^50 = {1.1 ** 50:.1f}", (50, 1.1 ** 50), xytext=(-70, -4), textcoords="offset points", color=RED)
+    ax.annotate(f"0.9^50 = {0.9 ** 50:.4f}", (50, 0.9 ** 50), xytext=(-95, 8), textcoords="offset points", color=INDIGO)
+    ax.legend(frameon=False, loc="upper left")
+    save(fig, "fig-eg-rnn-powers.svg")
+
+
+def descent_conditioning():
+    def run(lams, lr, n):
+        x = np.array([1.0, 1.0])
+        pts = [x.copy()]
+        for _ in range(n):
+            x = x - lr * np.array(lams) * x
+            pts.append(x.copy())
+        return np.array(pts)
+
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10.5, 4.4))
+    for ax, lams, lr, n, title in [
+        (a, (1, 1), 0.5, 8, "Curvatures 1 and 1 (round bowl)"),
+        (b, (1, 10), 0.19, 25, "Curvatures 1 and 10 (long narrow valley)"),
+    ]:
+        g = np.linspace(-1.2, 1.2, 200)
+        X, Y = np.meshgrid(g, g)
+        ax.contour(X, Y, 0.5 * (lams[0] * X ** 2 + lams[1] * Y ** 2), levels=10, colors="#ddd", linewidths=0.8)
+        pts = run(lams, lr, n)
+        ax.plot(*pts.T, "-o", color=INDIGO, ms=3.5, lw=1.2)
+        ax.scatter([0], [0], color=AMBER, zorder=3)
+        ax.set_aspect("equal")
+        ax.set_xlim(-1.2, 1.2)
+        ax.set_ylim(-1.2, 1.2)
+        ax.set_title(f"{title}\nlearning rate {lr}, {n} steps", fontsize=10)
+    fig.suptitle("Eigenvalues of the Hessian decide how easy gradient descent is", y=1.03)
+    save(fig, "fig-eg-descent-conditioning.svg")
+
+
 if __name__ == "__main__":
     eigen_directions()
     eigenvalue_meaning()
@@ -167,4 +210,6 @@ if __name__ == "__main__":
     covariance_signs()
     principal_axes()
     pca_projection()
+    rnn_powers()
+    descent_conditioning()
     print("wrote figures to", OUT)

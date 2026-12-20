@@ -951,3 +951,237 @@ For **data analysis**, the covariance matrix connects that idea to the shape of 
 That is the foundation of PCA and one of the clearest practical links between engineering linear algebra and machine learning.
 
 **Recommended next hands-on step:** Implement PCA from scratch with NumPy, plot the centered data cloud and principal axes using Matplotlib, and compare against `sklearn.decomposition.PCA`.
+
+---
+
+# Part VI: Where These Ideas Make a Difference in AI and ML
+
+## 29. The big picture: one idea, many jobs
+
+You now know three tools: **eigenvalues and eigenvectors** (special directions and their stretch factors), **covariance matrices** (the shape of data), and their close cousin **SVD** (Section 22). Modern AI uses them in two very different ways:
+
+1. **To understand and compress data:** find the few directions that matter (PCA, embeddings, LoRA, latent semantic analysis).
+2. **To understand and stabilise repeated computation:** when a matrix is applied again and again (RNNs, deep networks, gradient descent, attention layers), eigenvalues tell you whether signals explode, fade, or stay healthy.
+
+```mermaid
+flowchart TD
+    T["Eigenvalues, eigenvectors,<br/>covariance, SVD"] --> D["Understand and compress data"]
+    T --> S["Control repeated computation"]
+    D --> D1["Embeddings: PCA, whitening"]
+    D --> D2["LoRA and low-rank adapters"]
+    D --> D3["Text: latent semantic analysis"]
+    S --> S1["RNNs: exploding and vanishing signals"]
+    S --> S2["Training: Hessian and learning rate"]
+    S --> S3["Transformers: attention and weight norms"]
+```
+
+> **Honest note:** not every popular AI component uses these tools directly. Tokenization and Mixture-of-Experts routing, for example, are mostly *not* eigenvalue methods. Sections 32 and 33 say exactly where these ideas do and do not apply, so you do not over-credit them.
+
+| Area | What is used | The difference it makes |
+|---|---|---|
+| Transformers | Attention-matrix eigenvalues, embedding covariance, weight spectral norm, SVD in LoRA | Explains over-smoothing, uneven embedding spaces, stable training, and cheap fine-tuning |
+| RNNs / LSTMs | Eigenvalues of the recurrent matrix | Decides if memory fades or blows up over long sequences |
+| Mixture of Experts | Mostly diagnostics (PCA/SVD of activations and weights) | Helps spot collapsed or redundant experts; routing itself is softmax-based |
+| Tokenization / text | Mostly none in the tokenizer; SVD/PCA for the resulting embeddings and for classic LSA | Finds topics and compresses word vectors |
+| Optimization | Eigenvalues of the Hessian | Sets the largest safe learning rate and how fast training can go |
+| Data preprocessing | Covariance and whitening | Removes redundancy between features |
+| Graphs, ranking, anomalies | Dominant eigenvector, Mahalanobis distance | PageRank, spectral clustering, outlier detection |
+
+## 30. Transformers
+
+### 30.1 Attention weights form a matrix with a known eigenvalue
+
+Each row of an attention-weight matrix $P=\mathrm{softmax}(QK^T/\sqrt{d_k})$ is a probability distribution, so every row sums to 1. A square matrix whose rows each sum to 1 always has the eigenvalue $1$, with the all-ones vector as its eigenvector: $P\mathbf 1=\mathbf 1$. All its other eigenvalues have magnitude at most 1.
+
+```python
+import numpy as np
+from scipy.special import softmax
+
+rng = np.random.default_rng(0)
+P = softmax(rng.normal(size=(4, 4)), axis=1)   # a toy 4-token attention matrix
+
+print(P.sum(axis=1))                                       # [1. 1. 1. 1.]
+print(np.sort(np.abs(np.linalg.eigvals(P)))[::-1].round(3))  # [1.    0.238 0.238 0.174]
+```
+
+**Why it matters:** attention *mixes* (averages) token vectors. Mixing the same way over many layers pulls token vectors towards each other. The singular values show it: multiplying the toy matrix by itself 1, 2, 4 and 8 times leaves one large singular value (about 1.04) while the others shrink from about `[0.34, 0.22, 0.13]` towards `[0, 0, 0]`. This is the **over-smoothing / rank-collapse** effect studied in deep attention and graph networks, and a reason Transformers use **residual connections**, which keep an identity path so that the "mix" is added to the signal instead of replacing it.
+
+### 30.2 Embeddings: covariance shows how the space is used
+
+Take a matrix of embeddings (one row per token or document) and compute its covariance matrix. The eigenvalues tell you how the variance is spread across directions.
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(1)
+Z = rng.normal(size=(2000, 5)) * np.array([5, 1, 1, 0.5, 0.2])   # very uneven spread
+R, _ = np.linalg.qr(rng.normal(size=(5, 5)))                      # rotate it
+X = Z @ R                                                          # "embeddings"
+
+C = np.cov(X, rowvar=False)
+w = np.linalg.eigvalsh(C)[::-1]
+print(w.round(2))                 # [24.03  1.01  0.97  0.26  0.04]
+print((w / w.sum()).round(3))     # [0.913 0.038 0.037 0.01  0.001]
+```
+
+One direction carries about 91% of the variance. Real embedding spaces often show a milder version of this (a few dominant directions, sometimes called **anisotropy**), which can make cosine similarities look more alike than they should.
+
+**What people do about it:**
+
+- **Centering and PCA** remove or reduce the dominant directions, and can compress vectors (Section 17).
+- **Whitening** rescales each principal direction to variance 1, so that the new covariance matrix is the identity:
+
+$$
+X_w=X_c\,V\,\Lambda^{-1/2}
+$$
+
+where $V$ holds the eigenvectors, $\Lambda$ the eigenvalues, and $X_c$ is the centered data. In the example above, every whitened feature gets variance 1.
+
+### 30.3 Weight matrices: spectral norm and low rank
+
+- **Spectral norm** $\Vert W\Vert_2$ is the largest singular value of a weight matrix, which is the maximum amount the layer can stretch any input. Training can become unstable if it grows too large, so methods such as spectral normalisation and weight clipping keep it bounded (see Section 22 and the norms section of the matrix guide).
+- **LoRA** (low-rank adaptation) fine-tunes a big weight matrix $W$ by learning only a small update $\Delta W=BA$ with a low rank $r$. It works because useful changes to $W$ tend to live in a few directions. The mathematical basis is that the best rank-$r$ approximation of any matrix keeps its top $r$ singular values and vectors (the SVD, Section 22).
+
+$$
+\text{full update: } d\times d\text{ numbers}\qquad\text{LoRA update: }2dr\text{ numbers}
+$$
+
+For $d=4096$ and $r=8$ that is about $16.8$ million versus $65{,}536$ numbers per matrix, roughly 256 times fewer.
+
+### 30.4 Why $\sqrt{d_k}$? A covariance idea
+
+The scaling in attention comes from a variance argument (Section 23 of the Softmax guide): a dot product of $d_k$ independent unit-variance numbers has variance $d_k$, so dividing by $\sqrt{d_k}$ brings the variance back to about 1. This keeps Softmax away from its saturated, near-zero-gradient region.
+
+## 31. Recurrent networks (RNNs, LSTMs, GRUs)
+
+An RNN applies **the same weight matrix** at every time step. Ignoring the nonlinearity for a moment, the hidden state evolves as $h_t=W^t h_0$, exactly the repeated-transformation picture of Section 18. Along an eigenvector with eigenvalue $\lambda$ the signal is multiplied by $\lambda^t$.
+
+![Log-scale plot of 1.1 to the power t growing to 117, 1.0 to the power t staying at 1, and 0.9 to the power t shrinking to 0.005 over 50 steps](eigen-guide-figures/fig-eg-rnn-powers.svg)
+
+**After 50 steps a factor of 1.1 grows to about 117 and a factor of 0.9 shrinks to about 0.005, so tiny differences in eigenvalue become huge differences in behaviour.** Read left to right: only an eigenvalue magnitude of exactly 1 keeps the signal steady. Computed by `eigen-guide-figures/src/build.py`.
+
+| Eigenvalue magnitude of the recurrent matrix | What happens over a long sequence | Name |
+|---|---|---|
+| greater than 1 | Signals and gradients grow without limit | **Exploding gradients** |
+| less than 1 | Signals and gradients fade to nearly zero | **Vanishing gradients**: the network "forgets" early tokens |
+| about 1 | Information is preserved | The target |
+
+The same multiplication happens to the **gradient** during backpropagation through time, which is why a vanilla RNN struggles to learn long-range dependencies.
+
+**What the field does about it, using eigenvalue ideas:**
+
+- **Gradient clipping** caps the gradient size when eigenvalues above 1 make it explode.
+- **Orthogonal (or identity) initialisation** starts the recurrent matrix with all eigenvalue magnitudes equal to exactly 1, so nothing explodes or vanishes at the start. The check below shows that a random orthogonal matrix has all eigenvalue magnitudes $1$ and spectral norm $1$:
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(1)
+Q, _ = np.linalg.qr(rng.normal(size=(4, 4)))      # random orthogonal matrix
+print(np.abs(np.linalg.eigvals(Q)).round(3))       # [1. 1. 1. 1.]
+print(np.linalg.norm(Q, 2).round(3))               # 1.0
+```
+
+- **LSTM and GRU gates** add a path where the memory is carried forward mostly unchanged (like an eigenvalue near 1) and only modified when a gate says so.
+- **Echo state networks** go further: they keep the recurrent matrix fixed and choose its largest eigenvalue magnitude (the *spectral radius*) to be a little below 1.
+
+> **Why Transformers took over:** a Transformer does not apply one matrix over and over along the sequence. Every token can attend to every other token directly, so there is no long chain of multiplications to explode or vanish. That is one of the main reasons Transformers handle long-range dependencies better than classic RNNs.
+
+## 32. Mixture of Experts (MoE)
+
+In an MoE layer, a small **router** scores each token against several expert networks and sends the token to the top few. The router's scores are turned into probabilities with a **Softmax** (Part II), and a load-balancing loss encourages tokens to be spread across experts.
+
+**Where eigen-ideas fit, and where they do not:**
+
+- The routing decision itself is **not** an eigenvalue computation. It is a Softmax over expert scores plus a top-k choice.
+- Eigenvalues, PCA and SVD are used mainly as **diagnostic and compression tools** around MoE:
+  - PCA of the router's input vectors or of expert activations shows whether different experts are really handling different regions of the data.
+  - The singular values of each expert's weight matrix show how many directions the expert actually uses; very low effective rank can hint at an expert that has collapsed or is redundant.
+  - Low-rank ideas from SVD/LoRA are used to make experts cheaper to store or to fine-tune.
+
+So for MoE, think of eigenvalues as a **microscope for checking that the experts are doing different jobs**, not as the mechanism that picks the expert.
+
+## 33. Tokenization and text
+
+**Be careful here: standard tokenizers do not use eigenvalues.** Algorithms such as BPE, WordPiece and the Unigram model split text using frequency statistics and counting. No matrix decomposition is involved.
+
+Eigen-ideas appear **after** tokenization, when tokens become numbers:
+
+- **Embedding tables** (the matrix with one row per token) can be analysed with PCA and SVD to see structure, compress them, or remove dominant directions (Section 30.2).
+- **Latent semantic analysis (LSA)** is the classic text use of SVD. Build a term-by-document count matrix, keep the top singular directions, and documents about the same topic move closer together even when they use different words. A tiny example (rows are terms, columns are documents):
+
+```python
+import numpy as np
+
+# terms: cat, dog, pet, stock, market, trade
+D = np.array([[3, 1, 0, 0],
+              [1, 2, 0, 0],
+              [2, 1, 0, 1],
+              [0, 0, 2, 1],
+              [0, 1, 1, 3],
+              [0, 0, 1, 2]], dtype=float)
+
+U, s, Vt = np.linalg.svd(D, full_matrices=False)
+docs = Vt[:2].T * s[:2]                                   # each document in 2 "topic" dimensions
+docs = docs / np.linalg.norm(docs, axis=1, keepdims=True)
+print((docs @ docs.T).round(2))
+```
+
+Documents 1 and 2 are about pets and documents 3 and 4 about finance. The cosine similarity between documents 1 and 2 rises from $0.71$ (raw counts) to $0.94$ after keeping two singular directions, and between documents 3 and 4 from $0.74$ to $0.98$, while pet-versus-finance similarities stay clearly lower (at most $0.47$). Compressing with SVD removes noise and groups documents by topic.
+
+- **Word vectors** such as word2vec and GloVe have been shown to be closely related to factorising a word co-occurrence matrix, which is the same low-rank idea.
+
+## 34. Optimization and training stability
+
+When we train a model we minimise a loss. Near a minimum, the loss surface looks like a bowl described by the **Hessian** matrix (the matrix of second derivatives). The Hessian is symmetric, so its eigenvalues are real, and they are the *curvatures* along its eigenvector directions.
+
+- A **large** eigenvalue means a steep direction.
+- A **small** eigenvalue means a flat direction.
+- Plain gradient descent is stable only if the learning rate is below $2/\lambda_{\max}$, so the steepest direction limits how big a step you may take.
+- The ratio $\lambda_{\max}/\lambda_{\min}$ is the **condition number**. A large ratio means a long narrow valley, where the steep direction forces small steps and the flat direction then crawls.
+
+![Gradient descent paths on a round bowl, which reaches the minimum quickly, and on a narrow valley, which zigzags](eigen-guide-figures/fig-eg-descent-conditioning.svg)
+
+**With curvatures 1 and 1 the path goes straight to the minimum, and with curvatures 1 and 10 the same method zigzags across the valley.** Read left to right: for the valley, the largest safe learning rate is $2/10=0.2$, and the plot uses $0.19$, just inside that limit. Computed by `eigen-guide-figures/src/build.py`.
+
+A quick count on the same two bowls (stopping when the loss falls below $10^{-6}$): the round bowl with learning rate $1.0$ needs **1** step. The narrow valley needs **74** steps with learning rate $0.19$, and a learning rate of $0.21$ (above $2/10$) **diverges**.
+
+This is why practical training uses:
+
+- **Adaptive optimisers** such as Adam, which rescale each parameter's step and act like an approximate fix for badly scaled curvature.
+- **Normalisation layers** (BatchNorm, LayerNorm), which keep activations well scaled and so reduce extreme curvature differences.
+- **Learning-rate warm-up and clipping**, which protect against the steepest directions early in training.
+- **Whitening** of input features (Section 30.2), which makes the data covariance close to the identity so that the loss bowl is rounder.
+
+## 35. More places you will meet them
+
+- **Computer vision:** *eigenfaces* apply PCA to face images; corner detectors use eigenvalues of local gradient matrices (Section 20).
+- **Graphs and ranking:** PageRank is the dominant eigenvector of a link matrix, and spectral clustering uses Laplacian eigenvectors (Section 19). Graph neural networks repeat a graph "mixing" matrix, so they face the same over-smoothing effect as deep attention (Section 30.1).
+- **Anomaly detection:** the **Mahalanobis distance** uses the inverse covariance matrix to measure how unusual a point is *given the shape of the data cloud*, so a point far along a narrow direction counts as more unusual than one the same raw distance away along a wide direction.
+- **Gaussian models and Kalman filters:** covariance matrices describe uncertainty, and their eigenvalues give the size and orientation of the uncertainty ellipse.
+- **Model compression:** truncated SVD of weight matrices shrinks layers, keeping only the top singular directions.
+- **Recommenders:** factorising a user-by-item matrix into a few latent factors is a low-rank (SVD-style) idea.
+
+## 36. Summary: what difference do they make?
+
+```mermaid
+flowchart LR
+    A["Large eigenvalue<br/>direction"] --> A1["Most variance: keep it in PCA"]
+    A --> A2["Steep loss direction: limits learning rate"]
+    A --> A3["Above 1 in a recurrent matrix: explodes"]
+    B["Small eigenvalue<br/>direction"] --> B1["Little variance: safe to drop in PCA"]
+    B --> B2["Flat loss direction: slow to learn"]
+    B --> B3["Below 1 in a recurrent matrix: fades"]
+    C["Eigenvalue near 1"] --> C1["Signal preserved:<br/>orthogonal init, LSTM memory path"]
+```
+
+| Question you are asking | Look at | What it tells you |
+|---|---|---|
+| Which directions hold the information in my data or embeddings? | Eigenvalues of the covariance matrix | Keep the big ones, drop or compress the tiny ones |
+| Will this network forget or blow up over long sequences? | Eigenvalue magnitudes of the recurrent matrix | Below 1 fades, above 1 explodes |
+| Why is training slow or unstable? | Eigenvalues of the Hessian | Large spread means a narrow valley and a small safe learning rate |
+| Why do deep attention or graph layers make tokens look alike? | Singular values of the product of mixing matrices | One direction dominates, so the rest collapses |
+| Can I fine-tune cheaply? | Singular values of weight updates | A few directions are enough, which is the basis of LoRA |
+| Do my experts or features really differ? | PCA/SVD of activations or weights | Reveals redundancy or collapse |
+
+> **One sentence to remember:** eigenvalues tell you **how much** a matrix stretches each special direction, and AI uses that to decide **which directions to keep, which to compress, and which to keep under control**.
