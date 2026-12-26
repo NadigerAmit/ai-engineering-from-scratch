@@ -7,6 +7,7 @@
 
 ## Table of Contents
 1. Big Picture: Encoder vs Decoder
+   - 1.1 Training vs Inference: Same Architecture, Two Modes
 2. Tokenizer
 3. Embedding
 4. Positional Encoding and RoPE
@@ -42,6 +43,59 @@ Two families:
 - **Encoder-Decoder:** Original 2017, T5, Whisper decoder part. Translation, speech to text.
 
 Same block inside, difference is masking and final head.
+
+### 1.1 Training vs Inference: Same Architecture, Two Modes
+
+**Beginner Idea:**
+The Transformer architecture is used for **both training and inference**. It is the exact same blueprint of layers (Attention, Feed-Forward, Normalization, Residual) in both stages, only used in different modes.
+
+Think of the Transformer like a car engine:
+- **Training** = building and tuning the engine on a test track.
+- **Inference** = driving the finished engine on the open road.
+
+The wiring diagram (layers and math blocks) stays identical. Four things change:
+
+| Feature | Training (Learning Mode) | Inference (Using the Trained Model) |
+|---|---|---|
+| **Internal weights** | **Constantly changing.** Updated after every batch of mistakes using calculus (gradient descent, AdamW). | **Frozen (locked).** Weights are only read to calculate answers. |
+| **Direction of math** | **Forward + Backward.** Data goes forward to make a guess, then error signals travel backward (backpropagation, chain rule) to fix weights. | **Forward only.** Data flows from input prompt to output token with zero backward pass. |
+| **How tokens are processed** | **All at once (parallel).** The full training sentence is already known, so every position is processed simultaneously (causal mask stops a position from seeing the future). This is called teacher forcing. | **One token at a time (sequential) for generation.** The model predicts one next token, appends it to the prompt, and loops again (autoregressive). |
+| **Training helpers (e.g. Dropout)** | **ON.** Randomly switches off neurons so the model does not memorize answers. | **OFF.** Every neuron is active for the best answer. |
+
+**Quick real-world picture:**
+1. **Training:** Engineers feed trillions of tokens through the Transformer. Every time it predicts the wrong next token, the calculus engine (backprop + gradient descent) nudges billions of weights until the model gets really good at language.
+2. **Inference:** The trained weights are saved into a file (for example `.safetensors`, GGUF, ONNX). When you type a prompt into ChatGPT or Gemini, your text runs through that **exact same architecture** (forward pass only) to generate the answer token by token.
+
+**Calculation (what differs in practice):**
+
+| Aspect | Training | Inference |
+|---|---|---|
+| PyTorch mode | `model.train()` | `model.eval()` + `torch.no_grad()` |
+| Loss function | Computed (cross-entropy vs the true next token) | Not needed |
+| Gradients | Computed and stored for every weight | Not computed |
+| Memory needed | Weights + gradients + optimizer states (AdamW keeps 2 extra numbers per weight) + saved activations, roughly 3-4x the weights alone or more | Weights + KV cache only |
+| Weight precision | Usually bf16/fp16 with fp32 master copy | Can be compressed to int8 / 4-bit (Q4_K_M) |
+| Output tokens | Predicts the next token at **every** position at once, for the loss | Only the **last** position's logits matter for sampling |
+| Randomness | Dropout noise, data shuffling | Controlled by temperature / top-p (T=0 greedy is deterministic) |
+
+**Advanced Note:**
+- **Inference has two phases (decoder-only models):** *Prefill* processes your whole prompt in parallel (looks like training, but no backward pass), then *Decode* generates one token per step, reusing the **KV cache** so earlier tokens are not recomputed (see section 16).
+- **Encoder-only inference is not sequential.** BERT / MiniLM read the whole sentence in one parallel forward pass and output an embedding or class. "One token at a time" applies only to decoder generation.
+- **Fine-tuning and LoRA are training**, not inference: backward pass is on, only a small set of weights (the LoRA adapters or your classification head) is updated while the rest stay frozen.
+- **Variants:** companies sometimes use only half of the original Transformer: **Decoder-only** (GPT, Llama) for text generation, **Encoder-only** (BERT, MiniLM) for search and classification, or **Encoder-Decoder** (T5, Whisper) for translation / speech. Whichever variant is picked, the **same architecture is used for both training and inference** of that model.
+
+```
+TRAINING                                   INFERENCE
+tokens -> forward -> logits                prompt -> forward -> logits (last pos)
+          |                                          |
+        loss (vs truth)                       softmax(logits / T)
+          |                                          |
+   backward (backprop)                        sample next token
+          |                                          |
+   update weights (AdamW)                     append to prompt, repeat
+          |                                   (weights never change)
+   repeat on next batch
+```
 
 ## 2. Tokenizer
 
