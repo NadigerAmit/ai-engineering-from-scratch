@@ -36,6 +36,8 @@ Today's AI does not invent new mathematics. It combines first- and second-year e
 
 **Reading strategy:** each section has (a) *what it is*, (b) *formulas*, (c) *a worked example*, (d) *where AI uses it*. If a section is familiar, jump to (d).
 
+**Look for the 🧠 boxes.** Under most headings you will find a box called **"Why does this exist?"**. It explains, in everyday words, *what problem people were trying to solve* when they invented that formula, so the equation stops being a rule to memorise and becomes common sense. Read the 🧠 box first, then the formulas.
+
 ### Priority map — what matters most for AI
 
 | Priority | Topics |
@@ -110,6 +112,14 @@ $$\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd}, \qquad \frac{a}{b}\cdot\frac{c
 
 ### 1.4 The straight line $y = mx + c$ → the artificial neuron $y = wx + b$
 
+> **🧠 Why does this exist? (plain words)**
+> A straight line is the simplest possible relationship: **every extra unit of $x$ adds the same amount to $y$**.
+> Think of a taxi fare: you pay a fixed **starting charge** ($b$) plus a **rate per kilometre** ($w$) times the **distance** ($x$). Total fare $= w\,x + b$.
+> - $w$ (the slope / weight) answers: *"how much does the answer move when the input moves by 1?"* A big $w$ means the input matters a lot; a negative $w$ means "more input → less output".
+> - $b$ (the intercept / bias) answers: *"what do I get when the input is zero?"* It is the baseline, the starting charge.
+>
+> **Why AI starts here:** when you know nothing about how things are related, the simplest sensible guess is a straight line. "Training" is nothing more than turning two knobs ($w$ and $b$) until the line passes as close as possible to all the data points. Everything more complicated (deep networks) is many such lines glued together with bends in between.
+
 | Algebra | AI name | Meaning |
 |---|---|---|
 | $x$ | input / feature | pixel value, word ID, sensor reading |
@@ -123,9 +133,30 @@ Slope between two points: $m = \dfrac{y_2 - y_1}{x_2 - x_1}$. This *is* the idea
 
 ### 1.5 Laws of exponents
 
+> **🧠 Why does this exist? (plain words)**
+> An exponent is just **shorthand for "multiply by itself this many times"**: $2^3 = 2\times2\times2 = 8$. Every law is simply *counting copies*:
+> - $a^m\cdot a^n = a^{m+n}$ — $m$ copies multiplied by $n$ more copies gives $m+n$ copies in total. ($2^3\cdot2^2 = 8\cdot4 = 32 = 2^5$.)
+> - $(a^m)^n = a^{mn}$ — $n$ groups of $m$ copies is $m\times n$ copies.
+> - $a^0 = 1$ — because $\frac{a^n}{a^n}=1$, and by the subtraction law that is also $a^{n-n}=a^0$.
+> - $a^{-n}=\frac1{a^n}$ — keep the pattern going downwards: $8,\,4,\,2,\,1,\,\tfrac12,\,\tfrac14,\dots$ Each step down in the exponent **divides by 2**, so after $2^0=1$ the next one must be $\tfrac12 = 2^{-1}$.
+> - $a^{1/2}=\sqrt a$ — "half a multiplication" must be something that, done twice, gives one full multiplication: $(a^{1/2})^2 = a^1$. That is exactly the square root.
+
 $$a^m \cdot a^n = a^{m+n}, \quad \frac{a^m}{a^n} = a^{m-n}, \quad (a^m)^n = a^{mn}, \quad a^0 = 1, \quad a^{-n} = \frac{1}{a^n}, \quad a^{1/2} = \sqrt{a}$$
 
 ### 1.6 The number $e$ and the exponential function
+
+> **🧠 Why does this exist? (plain words — the bank-interest story)**
+> Suppose a bank gives **100% interest per year** on ₹1.
+> - Paid once at year-end: $1\times2 = 2.00$.
+> - Paid twice (50% each half-year, interest earns interest): $(1+\tfrac12)^2 = 2.25$.
+> - Paid monthly: $(1+\tfrac1{12})^{12} = 2.613$.
+> - Paid daily: $2.7146$.
+> - Paid **every instant** (continuously): $2.71828\ldots = e$.
+>
+> So **$e$ is what you get when growth happens continuously, with every bit of growth immediately growing too.** It is *nature's* growth rate: population growth, radioactive decay, a capacitor discharging, a cooling cup of tea — anything whose speed of change is proportional to how much of it there currently is.
+>
+> **Why $e^x$ is the star:** its slope equals its own height ($\frac{d}{dx}e^x=e^x$), which makes calculus super clean.
+> **Why AI loves it:** (1) $e^x$ is **always positive**, so it can turn *any* score (even negative) into a valid positive weight; (2) it **exaggerates differences** ($e^3\approx20$ vs $e^1\approx2.7$), which is exactly what "pick the most likely answer, but stay soft" needs — this is the heart of **softmax**.
 
 $$e = \lim_{n\to\infty}\left(1 + \frac1n\right)^n \approx 2.71828$$
 
@@ -143,6 +174,17 @@ $$e = \lim_{n\to\infty}\left(1 + \frac1n\right)^n \approx 2.71828$$
 Key property: $e^x > 0$ **always**, so it converts any real number into a positive number — perfect for building probabilities.
 
 ### 1.7 Logarithms
+
+> **🧠 Why does this exist? (plain words)**
+> A logarithm answers one question: **"How many times do I have to multiply to reach this number?"** $\log_{10}1000 = 3$ because $10\times10\times10 = 1000$ — it simply *counts the zeros*.
+>
+> **The original trigger (1614, John Napier):** astronomers had to multiply enormous numbers by hand for navigation — slow and error-prone. Logs turn **multiplication into addition**: $10^3\times10^4 = 10^{3+4} = 10^7$. Look up the logs in a table, add, look up the answer. The slide rule an engineer used 21 years ago is just this idea made of wood.
+>
+> **Second reason:** logs **squash huge ranges** into friendly numbers. That's why earthquakes (Richter), sound (decibels) and acidity (pH) are measured on log scales — a quantity going from 1 to 1,000,000 becomes 0 to 6.
+>
+> **Why AI uses them:**
+> - A model gives a sentence probability by multiplying thousands of numbers below 1 — the result is so tiny the computer rounds it to 0. Taking logs turns that product into a **sum**, which is stable.
+> - $-\ln p$ is a natural **"surprise meter"**: if the model was sure ($p\approx1$) and right, surprise $\approx0$; if it gave the true answer only $p=0.01$, surprise is large. That is the cross-entropy loss.
 
 $\log_a x = y \iff a^y = x$. The **natural log** $\ln x = \log_e x$.
 
@@ -162,6 +204,11 @@ $\log_a x = y \iff a^y = x$. The **natural log** $\ln x = \log_e x$.
 
 ### 1.8 Solving equations
 
+> **🧠 Why does this exist? (plain words)**
+> Solving an equation means **working backwards**: you know the result and want the input that produced it. "I need a ₹500 total; the fare is $3x+5$ — how many km?"
+> - **Quadratic formula:** it is not magic — it is just "completing the square" done once for all cases. Rewrite $ax^2+bx+c=0$ as $\left(x+\frac b{2a}\right)^2=\frac{b^2-4ac}{4a^2}$ and take the square root. The part under the root, $b^2-4ac$ (the *discriminant*), tells you whether an answer exists: if it is negative the parabola never touches the x-axis, so there is no real solution.
+> - **Simultaneous equations:** each equation is a line (a "clue"); the solution is **where the lines cross**. With millions of clues and unknowns this becomes the matrix equation $A\mathbf x=\mathbf b$ — the language of machine learning.
+
 **Linear equation:** $3x + 5 = 20 \Rightarrow x = 5$.
 
 **Quadratic:** $ax^2 + bx + c = 0$
@@ -180,6 +227,10 @@ $|x|$ = distance from zero. $|x| < a \iff -a < x < a$. Used in L1 norms, L1 regu
 
 ### 1.10 Summation $\Sigma$ and product $\Pi$ notation
 
+> **🧠 Why does this exist? (plain words)**
+> Writing $x_1+x_2+x_3+\dots+x_{1000}$ is tiresome, so mathematicians invented a one-letter shortcut: Greek capital **S**igma ($\Sigma$ = "sum"). It is literally a **`for` loop with `total += ...`**. $\Pi$ is the same loop with `total *= ...`.
+> In a neuron, $\sum w_ix_i$ means: *"every input casts a vote ($x_i$) weighted by how much I trust it ($w_i$); add up all the votes."*
+
 $$\sum_{i=1}^{n} x_i = x_1 + x_2 + \dots + x_n, \qquad \prod_{i=1}^{n} x_i = x_1 \cdot x_2 \cdots x_n$$
 
 Handy results: $\sum_{i=1}^n i = \frac{n(n+1)}{2}$, $\sum_{i=1}^n i^2 = \frac{n(n+1)(2n+1)}{6}$, geometric series $\sum_{k=0}^{\infty} r^k = \frac{1}{1-r}$ for $|r|<1$.
@@ -187,6 +238,11 @@ Handy results: $\sum_{i=1}^n i = \frac{n(n+1)}{2}$, $\sum_{i=1}^n i^2 = \frac{n(
 A neuron: $z = \sum_{i=1}^{n} w_i x_i + b$. Think of $\Sigma$ as a `for` loop with `+=`.
 
 ### 1.11 Functions
+
+> **🧠 Why does this exist? (plain words)**
+> A function is a **machine**: put something in, get exactly one thing out (a vending machine: press B4, get a specific snack). Composition $f(g(x))$ is an **assembly line** — the output of station $g$ feeds station $f$. A neural network is an assembly line with dozens of stations.
+>
+> **Why we must add "bends" (non-linearity):** two straight-line machines in a row are still just one straight-line machine: $w_2(w_1x)=(w_2w_1)x$. No matter how many linear layers you stack, you can never draw a curve. Inserting a bend after each layer (like ReLU) is what lets the network learn curved, complicated patterns such as "a cat's ear".
 
 A function maps each input to exactly one output: $y = f(x)$.
 
@@ -222,6 +278,11 @@ $y = a_0 + a_1x + a_2x^2 + \dots + a_nx^n$. A high-degree polynomial can pass th
 
 ### 2.1 Angles: degrees and radians
 
+> **🧠 Why does this exist? (plain words)**
+> **Degrees are a human convention** (the Babylonians liked 360 because it divides evenly by many numbers and is close to the days in a year). Nothing in nature says a circle "is" 360 of anything.
+> **The radian is the natural unit:** walk along the edge of a circle a distance equal to its radius — the angle you have turned through is **1 radian**. So angle $=\dfrac{\text{arc length}}{\text{radius}}$, and a full circle (circumference $2\pi r$) is $2\pi$ radians.
+> **Why calculus insists on radians:** the clean rule $\frac{d}{d\theta}\sin\theta=\cos\theta$ is only true in radians. In degrees an ugly factor $\frac{\pi}{180}$ would appear in every formula. That is why NumPy, PyTorch and every programming language use radians.
+
 A full circle = $360^\circ = 2\pi$ radians. Hence
 
 $$\pi \text{ rad} = 180^\circ, \qquad 1 \text{ rad} = \frac{180^\circ}{\pi} \approx 57.296^\circ$$
@@ -229,6 +290,24 @@ $$\pi \text{ rad} = 180^\circ, \qquad 1 \text{ rad} = \frac{180^\circ}{\pi} \app
 Radian = arc length ÷ radius. **All calculus and all programming languages use radians.** $\theta_{\text{rad}} = \theta_{\text{deg}}\times\frac{\pi}{180}$.
 
 ### 2.2 The right-angled triangle — SOH-CAH-TOA
+
+> **🧠 Why does this exist? (plain words)**
+> **We define $\sin\theta$ and $\cos\theta$ as *ratios* of sides because in any right-angled triangle, if the angle $\theta$ stays the same, the ratio between any two sides never changes — no matter how big or small you scale the triangle.**
+> Ancient astronomers, surveyors and builders needed a reliable way to measure **unreachable distances** (the height of a pyramid, the distance to a star) using only an **angle** and one **known ground measurement**.
+>
+> **1. The trigger: similar triangles & scale invariance.** Imagine walking up a straight ramp inclined at $30^\circ$:
+> - Walk **10 m** along the ramp (hypotenuse) → you rise **5 m** (opposite). Ratio $\frac{5}{10}=\mathbf{0.5}$.
+> - Walk **100 m** along the same ramp → you rise **50 m**. Ratio $\frac{50}{100}=\mathbf{0.5}$.
+> - Walk **1,000 m** → you rise **500 m**. Ratio still $\mathbf{0.5}$.
+>
+> Even though the triangle grew 100× bigger, $\frac{\text{Opposite}}{\text{Hypotenuse}}$ stayed locked to the angle $30^\circ$. So someone could measure a *small* triangle once, write the ratios in a **lookup table** (the first sine tables, Hipparchus, ~150 BC), and then find the height of a mountain or the orbit of a planet **without ever climbing it**. Stand 100 m from a tower, measure the angle to its top as $60^\circ$: $\tan60^\circ\approx1.732$ ⇒ height $\approx173$ m. No ladder needed.
+>
+> **2. Why divide by the hypotenuse?** Comparing to the hypotenuse ("how far I actually travelled") splits any diagonal movement into two independent, perpendicular parts:
+> - Tie a rock to a rope of length $H=1$ and spin it. When the rope is at angle $\theta$, the rock is at horizontal distance $x$ (adjacent) and height $y$ (opposite).
+> - Because $H=1$: $\sin\theta=\frac{\text{Opp}}{1}=y$ (exact height) and $\cos\theta=\frac{\text{Adj}}{1}=x$ (exact horizontal position).
+> - Dividing by the hypotenuse "normalises" every triangle to a standard circle of radius 1 (the **unit circle**, §2.3). Any diagonal force or movement $H$ cleanly splits into a pure-vertical part ($H\sin\theta$) and a pure-horizontal part ($H\cos\theta$) — exactly how engineers resolve forces on an inclined plane.
+>
+> **3. Why tangent is Opposite ÷ Adjacent:** it is **"rise over run"** — the slope. A road with a 10% gradient rises 10 m for every 100 m of horizontal run, i.e. $\tan\theta=0.1$. That is why the *derivative* (slope, §6) of a curve is literally the tangent of the angle of its tangent line, and why $\tan\theta=\frac{\sin\theta}{\cos\theta}$ (rise ÷ run $=\frac{\text{rise}/H}{\text{run}/H}$).
 
 For angle $\theta$ (theta) in a right-angled triangle with sides *Opposite* (to θ), *Adjacent* (next to θ) and *Hypotenuse* (longest side):
 
@@ -249,6 +328,13 @@ Reciprocals: $\csc\theta = \frac1{\sin\theta}$, $\sec\theta = \frac1{\cos\theta}
 
 ### 2.3 The unit circle (the better, general definition)
 
+> **🧠 Why does this exist? (plain words)**
+> The triangle definition only works for angles below $90^\circ$ (a triangle can't have a $200^\circ$ corner!). Yet wheels, waves and rotating things go round and round. The unit circle fixes this: **draw a circle of radius 1 and let a point travel round it.**
+> - **$\cos\theta$ = the point's shadow on the ground** (its x-coordinate) when the sun is directly overhead.
+> - **$\sin\theta$ = the point's shadow on a wall** (its y-coordinate) when the light comes from the side.
+> - Past $90^\circ$ the shadows simply become negative (the point is left of / below the centre), and after $360^\circ$ it repeats — so we get a definition that works for **any angle**, and the repeating (periodic) behaviour that describes every wave.
+> - It also explains why $\sin$ and $\cos$ never exceed $\pm1$: they are shadows of a rope of length 1.
+
 Draw a circle of radius 1. A point at angle $\theta$ measured anticlockwise from the +x axis has coordinates
 
 $$(x, y) = (\cos\theta,\ \sin\theta)$$
@@ -260,6 +346,13 @@ $$(x, y) = (\cos\theta,\ \sin\theta)$$
 - Angles beyond $360^\circ$ just keep going round: **periodic**, period $2\pi$.
 
 ### 2.4 Standard angle table (memorise this!)
+
+> **🧠 Why are these values so "nice"? (plain words)**
+> They come from just **two special triangles** you can draw with a ruler:
+> - **45°–45°–90°:** cut a square of side 1 along its diagonal. Sides are $1,\,1,\,\sqrt2$ (Pythagoras) ⇒ $\sin45^\circ=\cos45^\circ=\frac1{\sqrt2}=0.707$, $\tan45^\circ=1$.
+> - **30°–60°–90°:** cut an equilateral triangle of side 2 in half. Sides are $1,\,\sqrt3,\,2$ ⇒ $\sin30^\circ=\frac12$, $\cos30^\circ=\frac{\sqrt3}2$, $\sin60^\circ=\frac{\sqrt3}2$, $\cos60^\circ=\frac12$.
+>
+> Everything else in the table follows from the unit circle (the $0^\circ$ point is $(1,0)$, the $90^\circ$ point is $(0,1)$, …).
 
 | $\theta$ (deg) | $\theta$ (rad) | $\sin\theta$ | $\cos\theta$ | $\tan\theta$ |
 |---|---|---|---|---|
@@ -277,6 +370,23 @@ $$(x, y) = (\cos\theta,\ \sin\theta)$$
 **Signs by quadrant — "ASTC / All Students Take Coffee":** Q1 All positive; Q2 only **S**in (+); Q3 only **T**an (+); Q4 only **C**os (+).
 
 ### 2.5 The identities
+
+> **🧠 Why do these identities exist? (plain words)**
+> Identities are not extra facts to memorise — each one is a **consequence of the unit circle** and tells you something practical.
+>
+> **1. $\sin^2\theta+\cos^2\theta=1$ — the circle's own equation.** A point on the unit circle is at $(x,y)=(\cos\theta,\sin\theta)$ and sits exactly 1 away from the centre. Pythagoras says $x^2+y^2=1^2$. Substitute and you get the identity. In words: **the two shadows can't both be large — if one grows the other must shrink, so their squares always add up to the full length of the rope.** Practical use: if you know $\sin\theta$, you instantly know $|\cos\theta|=\sqrt{1-\sin^2\theta}$. In AI: it guarantees waves stay bounded in $[-1,1]$, and a rotation never changes a vector's length.
+>
+> **2. $1+\tan^2\theta=\sec^2\theta$:** just divide the first identity by $\cos^2\theta$ (same fact, rewritten for slopes).
+>
+> **3. Sum formulas $\sin(A+B)$, $\cos(A+B)$ — "turn by A, then turn by B".** Rotating by $A$ and then by $B$ must equal rotating by $A+B$. Write each rotation as a matrix (§2.9), multiply the two matrices, and compare with the single rotation matrix by $A+B$: the entries of the product are exactly $\cos A\cos B-\sin A\sin B$ and $\sin A\cos B+\cos A\sin B$. **That's the proof** — the formulas are "two successive rotations = one combined rotation". Practical use: adding two shifted waves, phase shifts in AC circuits, relative positions in RoPE.
+>
+> **4. Double-angle formulas:** just the sum formula with $A=B$ (rotate by $\theta$ twice). Practical use: simplifying $\sin^2$ and $\cos^2$ in integrals; power-reduction $\sin^2\theta=\frac{1-\cos2\theta}{2}$ tells you the *average* of $\sin^2$ over a cycle is $\tfrac12$ (why AC power is $\frac{V_{peak}^2}{2R}$).
+>
+> **5. Product-to-sum:** multiplying two waves creates waves at the **sum and difference** of the frequencies. That is how AM radio works, how beats form when two guitar strings are slightly out of tune, and why multiplying signals in time shifts their frequency.
+>
+> **6. Cosine rule $c^2=a^2+b^2-2ab\cos C$:** Pythagoras for *non-right* triangles. If $C=90^\circ$, $\cos C=0$ and you get plain Pythagoras back. The $-2ab\cos C$ is a correction for the corner being "open" or "tight". Rearranged for vectors it becomes the dot-product formula (§4.3).
+>
+> **7. Sine rule:** in any triangle a longer side always faces a bigger angle, and the *ratio* of side to the sine of its opposite angle is constant — used in surveying/triangulation when you can't make a right angle.
 
 **Fundamental (Pythagorean) identities** — derived from $x^2+y^2=1$:
 
@@ -324,6 +434,15 @@ The cosine rule is Pythagoras plus a correction term. Rearranged for vectors it 
 
 ### 2.6 Graphs, amplitude, frequency, phase
 
+> **🧠 Why does sine describe waves? (plain words)**
+> Take a point on a wheel rotating at a constant speed and watch only its **height** as time passes. Plot it: that is a sine curve. So **a sine wave is the "shadow" of circular motion**. Anything that goes round or swings back and forth smoothly — an AC generator, a pendulum, a spring, a planet seen edge-on, a sound tone — traces a sine.
+> - **Amplitude $A$** = the wheel's radius (how big the swing is).
+> - **Frequency $f$** = rotations per second. **Period $T=1/f$** = time for one rotation.
+> - **Angular frequency $\omega=2\pi f$** = radians per second. The $2\pi$ appears because one full rotation is $2\pi$ radians.
+> - **Phase $\varphi$** = where on the wheel the point *started* (a head start, which shifts the wave left/right).
+>
+> **Why springs and circuits give sines:** a spring pulls back harder the further it is stretched ($F=-kx$), which gives $x''=-\frac kmx$. The function whose second derivative is minus itself is $\sin$ (differentiate sine twice and you get $-\sin$). So any "restoring force" system naturally swings as a sine.
+
 $$y(t) = A\sin(\omega t + \varphi) = A\sin(2\pi f t + \varphi)$$
 
 | Parameter | Name | Meaning |
@@ -338,9 +457,16 @@ Handy: $a\sin\omega t + b\cos\omega t = R\sin(\omega t + \varphi)$ with $R = \sq
 
 ### 2.7 Inverse trig functions
 
+> **🧠 Why does this exist? (plain words)**
+> $\sin$ goes *angle → ratio*. Often you measured the ratio and need the angle: "the ramp rises 1 m per 2 m of run — what angle is it?" → $\arctan(0.5)\approx26.6^\circ$. Inverse trig runs the machine backwards (like $\ln$ undoes $e^x$).
+
 $\arcsin$, $\arccos$, $\arctan$ (a.k.a. $\sin^{-1}$ etc.) recover the angle: $\theta = \arccos(0.5) = 60^\circ$. `atan2(y, x)` gives the full-quadrant angle of a point $(x,y)$.
 
 ### 2.8 Hyperbolic functions (the cousin that appears in AI)
+
+> **🧠 Why does this exist? (plain words)**
+> $\cos$ and $\sin$ trace a **circle**; $\cosh$ and $\sinh$ trace a **hyperbola**. They are built only from $e^x$ and $e^{-x}$ (growth and decay mixed together), and appear whenever something both grows and decays — a hanging chain (catenary), relativity, heat flow.
+> **Why AI uses $\tanh$:** its graph is a smooth "S" that squashes any input into $(-1,+1)$ — a **soft on/off switch** whose "off" is $-1$ and "on" is $+1$, centred on zero. That's handy inside RNNs/LSTMs where signals need to be able to go both up and down.
 
 $$\sinh x = \frac{e^x - e^{-x}}{2},\quad \cosh x = \frac{e^x + e^{-x}}{2},\quad \tanh x = \frac{\sinh x}{\cosh x} = \frac{e^x - e^{-x}}{e^x + e^{-x}}$$
 
@@ -349,6 +475,13 @@ Identity: $\cosh^2x - \sinh^2x = 1$ (minus sign — hyperbola instead of circle)
 
 ### 2.9 Rotation — trigonometry in matrix form
 
+> **🧠 Why is the rotation matrix built this way? (plain words)**
+> Ask: *"After rotating the whole plane by $\theta$, where do the two basic arrows end up?"*
+> - The arrow $(1,0)$ (pointing east) swings to $(\cos\theta,\ \sin\theta)$ — that is the unit circle definition.
+> - The arrow $(0,1)$ (pointing north) swings to $(-\sin\theta,\ \cos\theta)$.
+>
+> A matrix's **columns are exactly where the basic arrows land**, so those two results *are* the columns: $\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$. Every other point is a mix of east and north, so it rotates correspondingly. Rotation preserves lengths, so $\sin^2\theta+\cos^2\theta=1$ is hiding in the matrix too.
+
 Rotating a 2-D vector $(x,y)$ by angle $\theta$:
 
 $$\begin{bmatrix}x'\\y'\end{bmatrix} = \begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}$$
@@ -356,6 +489,16 @@ $$\begin{bmatrix}x'\\y'\end{bmatrix} = \begin{bmatrix}\cos\theta & -\sin\theta\\
 The rotation matrix $R(\theta)$ has $R^T R = I$ (orthogonal) and determinant 1 — it preserves lengths. This is the heart of **RoPE (Rotary Position Embedding)** used in LLaMA, Mistral, Gemma, etc.
 
 ### 2.10 How AI uses trigonometry
+
+> **🧠 Why does AI use angles and waves? (plain words)**
+> **Cosine similarity — why angle instead of distance?** Imagine a document about cricket, and another that is the *same text pasted 10 times*. Their arrows are very far apart in length, but they point in **exactly the same direction**. In embedding space, **direction carries the meaning (topic); length just carries "how much / how long / how loud"**. Comparing the angle ignores size and asks only *"are these two pointing at the same idea?"* — that is why $\cos\theta$ is the standard measure for search, recommendations and RAG.
+>
+> **Why sine *and* cosine for word position?** Think of a **clock**. The hour hand alone repeats every 12 hours, the minute hand repeats every hour, the second hand every minute — but looking at all three hands together gives a time that is unique. Positional encoding gives every word position a set of "clock hands" turning at *different speeds* (low frequencies = coarse position, high frequencies = fine position). Why sin/cos specifically?
+> - they are **bounded** between $-1$ and $1$ (never explode, however long the sentence);
+> - they work for **any** length, even positions never seen in training;
+> - because of the sum formula, "move $k$ steps forward" is just a **rotation** of the clock hands, so the network can easily learn *relative* distance ("the word 3 places back") — the basis of RoPE.
+>
+> **Why RoPE rotates query/key vectors:** the dot product of two rotated arrows depends only on the **difference of their angles** ($\cos(A-B)$) — i.e. on how far apart the words are, not on where in the document they sit.
 
 **(a) Cosine similarity — "how alike are two things?"**
 
@@ -389,6 +532,11 @@ Each position gets a unique "fingerprint" made of waves of many frequencies (lik
 
 ### 3.1 Basics
 
+> **🧠 Why were complex numbers invented? (plain words)**
+> The equation $x^2=-1$ has no answer on the ordinary number line — squaring never gives a negative. Instead of declaring it "impossible", mathematicians **invented** a new number $i$ with $i^2=-1$ (people argued about it for centuries and even called it "imaginary").
+> **The surprise:** $i$ turned out to be the **"turn left by 90°" instruction.** Multiply by $i$ once: rotate $90^\circ$. Multiply by $i$ again: rotate another $90^\circ$ — now you face backwards, which is the same as multiplying by $-1$. So $i\times i=-1$ is just *"two quarter-turns make a half-turn"*.
+> So a complex number is simply **a 2-D arrow where multiplication means "rotate and stretch"**. Electrical engineers love this: an AC voltage with a phase shift is one complex number (a **phasor**), and adding/shifting waves becomes simple arithmetic.
+
 $i = \sqrt{-1},\; i^2 = -1$. A complex number $z = a + bi$ (real part $a$, imaginary part $b$) is a point/arrow on a 2-D plane.
 
 | Quantity | Formula |
@@ -401,6 +549,11 @@ $i = \sqrt{-1},\; i^2 = -1$. A complex number $z = a + bi$ (real part $a$, imagi
 | $z\bar z$ | $= \lvert z\rvert^2$ |
 
 ### 3.2 Euler's formula — the bridge between exponentials and trigonometry
+
+> **🧠 Why is $e^{i\theta}=\cos\theta+i\sin\theta$ true? (plain words)**
+> Recall: $e^{kt}$ is a quantity whose speed of change is $k$ times its current value. Now let $k=i$ — remember $i$ means "turn 90°". Then **"the speed of change of $z$ is $i\times z$"** means *the velocity is always a quarter-turn away from the position* — velocity perpendicular to position.
+> And an object whose velocity is always perpendicular to its position **moves in a circle at constant speed**. So $e^{i\theta}$ doesn't grow or shrink — it **goes around the unit circle**, and its coordinates are $(\cos\theta,\sin\theta)$.
+> **Why engineers use it:** messy trig identities become simple exponent rules ($e^{i(A+B)}=e^{iA}e^{iB}$), and *"rotation by $\theta$"* becomes *"multiply by $e^{i\theta}$"*. This is why Fourier and Laplace transforms are written with $e^{-j\omega t}$, and why RoPE can be written as complex multiplication.
 
 $$\boxed{e^{i\theta} = \cos\theta + i\sin\theta}$$
 
@@ -430,6 +583,11 @@ An ordered list of numbers: $\mathbf{x} = (x_1, x_2, \dots, x_n) \in \mathbb{R}^
 
 ### 4.2 Basic operations
 
+> **🧠 Why does the length formula look like that? (plain words)**
+> The norm $\sqrt{x_1^2+x_2^2+\dots}$ is **Pythagoras extended to many dimensions**: walk $x_1$ east and $x_2$ north; the straight-line distance is $\sqrt{x_1^2+x_2^2}$. Add a third direction and repeat.
+> - **L2 norm** = "as the crow flies" (straight line). **L1 norm** $\sum|x_i|$ = "taxi-cab distance" (only along city blocks). L1 punishes many small values less harshly and tends to give sparse answers; L2 punishes one large value more.
+> - **Normalising** (dividing by the length) keeps the direction but sets the length to 1, so you can compare *directions* fairly.
+
 - Add: $(a_1,a_2) + (b_1,b_2) = (a_1+b_1,\, a_2+b_2)$
 - Scale: $k\,(a_1,a_2) = (ka_1, ka_2)$
 - **Norm (length):** $\|\mathbf{x}\|_2 = \sqrt{x_1^2 + \dots + x_n^2}$ (Euclidean / L2).
@@ -438,6 +596,13 @@ An ordered list of numbers: $\mathbf{x} = (x_1, x_2, \dots, x_n) \in \mathbb{R}^
 - **Distance** between points: $\|\mathbf a - \mathbf b\|_2$.
 
 ### 4.3 Dot product (inner product) — the most important operation in ML
+
+> **🧠 Why "multiply matching numbers and add" measures similarity (plain words)**
+> **Physics trigger — work done.** Pull a sled with a rope at an angle. Only the part of your force **pointing along the direction of motion** actually moves the sled; the sideways part is wasted. Work $=|\mathbf F|\,|\mathbf d|\cos\theta$. That is the dot product: **"how much of one arrow lies along the other, times the other's length."**
+> **The shadow picture:** shine light perpendicular to $\mathbf b$. The shadow of $\mathbf a$ on $\mathbf b$ has length $|\mathbf a|\cos\theta$; multiply by $|\mathbf b|$ and you have $\mathbf a\cdot\mathbf b$.
+> **Why the "multiply and add" formula equals the geometric one:** apply the cosine rule (§2.5) to the triangle formed by $\mathbf a$, $\mathbf b$ and $\mathbf a-\mathbf b$: $|\mathbf a-\mathbf b|^2=|\mathbf a|^2+|\mathbf b|^2-2|\mathbf a||\mathbf b|\cos\theta$. Expanding the left side in coordinates, the squares cancel and what remains is $-2\sum a_ib_i$. Hence $\sum a_ib_i=|\mathbf a||\mathbf b|\cos\theta$.
+> **What it tells you:** big positive = pointing the same way (agree), zero = perpendicular (unrelated), negative = opposed.
+> **In a neuron:** the weight vector $\mathbf w$ is a **template** of what the neuron is looking for; $\mathbf w\cdot\mathbf x$ is large when the input looks like the template. **In attention:** query·key = "how well does what I'm looking for match what this word offers?"
 
 $$\mathbf{a}\cdot\mathbf{b} = \sum_i a_ib_i = \|\mathbf a\|\|\mathbf b\|\cos\theta$$
 
@@ -459,6 +624,9 @@ Two vectors are **orthogonal** if $\mathbf a\cdot\mathbf b = 0$.
 $\mathbf a\times\mathbf b$ is a vector perpendicular to both, of magnitude $\|\mathbf a\|\|\mathbf b\|\sin\theta$ (the area of the parallelogram). Used in graphics, robotics, physics; far less in mainstream ML.
 
 ### 4.5 Lines, planes and hyperplanes
+
+> **🧠 Why does this exist? (plain words)**
+> A line on paper splits the page into **two sides**; a wall splits a room into two sides; in 100 dimensions a "hyperplane" splits the whole space into two sides. A **classifier's job is just to decide which side of a wall a data point is on** — "spam / not spam", "cat / dog". The equation $\mathbf w\cdot\mathbf x+b=0$ is the wall; the sign of $\mathbf w\cdot\mathbf x+b$ tells you the side; and $\mathbf w$ points straight out of the wall (perpendicular to it).
 
 - 2-D line: $w_1x_1 + w_2x_2 + b = 0$. 3-D plane: same with 3 terms.
 - In n dimensions: a **hyperplane** $\mathbf w\cdot\mathbf x + b = 0$. $\mathbf w$ is the normal (perpendicular) direction.
@@ -498,6 +666,13 @@ A **tensor** generalises this to 3+ dimensions (e.g. a batch of colour images: `
 
 ### 5.3 Matrix multiplication
 
+> **🧠 Why is matrix multiplication defined this strange way? (plain words)**
+> A matrix is a **machine that transforms space** (rotates, stretches, shears). Multiplying matrices $AB$ means **"do $B$ first, then do $A$"** — chaining two machines into one. The weird "row × column" rule is simply what you *must* do so that the single combined matrix gives the same answer as running the two machines one after the other.
+> - **Why not just multiply entry-by-entry?** That is a different operation (Hadamard) and doesn't chain transformations.
+> - **Why the shape rule $(m\times n)(n\times p)$?** The first machine outputs $n$ numbers; the second machine must accept exactly $n$ numbers.
+> - **Why a neural layer is a matrix:** if each of $m$ neurons looks at all $n$ inputs, neuron $j$ computes a dot product of the input with its own weight row. Stack all those rows into a matrix and *one* multiplication does every neuron at once — which is why GPUs (built to multiply matrices) trained modern AI.
+> - **Why $AB\ne BA$:** rotating then stretching is not the same as stretching then rotating (put on socks, then shoes ≠ shoes, then socks).
+
 If $A$ is $m\times n$ and $B$ is $n\times p$, then $C = AB$ is $m\times p$ with
 
 $$C_{ij} = \sum_{k=1}^{n} A_{ik}B_{kj} \quad(\text{row } i \text{ of } A \;\cdot\; \text{column } j \text{ of } B)$$
@@ -528,6 +703,11 @@ where $X$ is `[batch × n_in]`, $W$ is `[n_in × n_out]`, $\mathbf b$ is `[n_out
 
 ### 5.5 Determinant and inverse
 
+> **🧠 Why does this exist? (plain words)**
+> - **Determinant = the area-scaling factor.** Take the unit square (area 1) and push it through the matrix: it becomes a parallelogram of area $ad-bc$. If $\det=2$ the machine doubles areas; if $\det=0$ it **squashes the square flat onto a line**.
+> - **Why $\det=0$ means "no inverse":** flattening loses information (many different inputs land on the same output), so there is no way to undo it — like trying to recover a 3-D object from its shadow.
+> - **Inverse = the "undo" button:** $A^{-1}$ reverses what $A$ did, so $A^{-1}A\mathbf x=\mathbf x$. Solving $A\mathbf x=\mathbf b$ means "find the input that the machine turned into $\mathbf b$" — apply undo: $\mathbf x=A^{-1}\mathbf b$.
+
 For 2×2: $\det\begin{bmatrix}a&b\\c&d\end{bmatrix} = ad - bc$, and
 
 $$A^{-1} = \frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}, \qquad AA^{-1} = I$$
@@ -546,6 +726,9 @@ $$\mathbf w = (X^TX)^{-1}X^T\mathbf y$$
 
 ### 5.7 Linear independence, basis, span, rank
 
+> **🧠 Why does this exist? (plain words)**
+> "Independent" means **each vector adds a genuinely new direction**. East and North are independent; East and "East-and-a-bit-more-East" are not (the second adds nothing new). A **basis** is the smallest set of directions that lets you reach every point. **Rank** counts how many *really new* directions a data table contains. If 1000 columns have rank 20, the data secretly lives in 20 dimensions — so it can be **compressed** without losing anything (the idea behind LoRA and PCA).
+
 - Vectors are **linearly independent** if none can be built from the others.
 - **Span:** all combinations $c_1\mathbf v_1 + c_2\mathbf v_2+\dots$
 - **Basis:** a minimal set of independent vectors that spans the space (e.g. $\hat{\mathbf i},\hat{\mathbf j},\hat{\mathbf k}$).
@@ -556,6 +739,13 @@ $$\mathbf w = (X^TX)^{-1}X^T\mathbf y$$
 A matrix is a machine that **stretches, rotates, shears, reflects or projects** space. Each column of $A$ shows where a basis vector lands. A neural-network layer first transforms space linearly ($W\mathbf x$), then bends it with the non-linear activation.
 
 ### 5.9 Eigenvalues and eigenvectors
+
+> **🧠 Why does this exist? (plain words)**
+> Feed a stream of arrows into a matrix machine: **most get both rotated and stretched**, which is messy. But a few special arrows come out pointing the *same way* — only longer or shorter. Those are the **eigenvectors** (German *eigen* = "own, characteristic"), and the stretch factor is the **eigenvalue**. They are the machine's **natural axes**.
+> - **Everyday pictures:** the natural vibration modes of a bridge or a guitar string; the axes about which a spinning object rotates stably; the "grain" in wood.
+> - **Why knowing them is a superpower:** if you describe an arbitrary input along the eigen-axes, the matrix acts on each axis as *plain multiplication*. Then applying the matrix 100 times is just $\lambda^{100}$ — the largest $|\lambda|$ wins. That tells you immediately whether a repeated process **explodes** ($|\lambda|>1$), **fades** ($|\lambda|<1$) or stays stable — exactly the stability question for RNNs, state-space models and control systems.
+> - **Why the equation $\det(A-\lambda I)=0$:** we want a non-zero $\mathbf v$ with $(A-\lambda I)\mathbf v=\mathbf 0$. That is only possible if the matrix $A-\lambda I$ squashes space flat, i.e. has determinant zero (§5.5).
+> - **In data science:** the eigenvectors of the covariance matrix are the directions along which the data varies most (PCA).
 
 An **eigenvector** $\mathbf v$ of $A$ is a direction that is only *scaled*, not turned:
 
@@ -575,6 +765,9 @@ Relation to ODEs/Laplace: eigenvalues of a system matrix = **poles** of the tran
 
 ### 5.10 Singular Value Decomposition (SVD)
 
+> **🧠 Why does this exist? (plain words)**
+> Eigenvectors only work nicely for square, well-behaved matrices. SVD says something stronger: **any** matrix, however ugly, is just *three simple moves* — **rotate, stretch along the axes, rotate again** ($U\Sigma V^T$). The stretch amounts (singular values) rank the "importance" of each direction. Keep only the big ones and throw away the small ones, and you get the best possible compressed approximation — like a JPEG keeping the important details and dropping the barely visible ones. That's why SVD is behind image compression, noise removal, recommendation engines and LoRA.
+
 *Any* $m\times n$ matrix factors as
 
 $$A = U\,\Sigma\,V^T$$
@@ -582,6 +775,9 @@ $$A = U\,\Sigma\,V^T$$
 $U,V$ orthogonal (rotations), $\Sigma$ diagonal with **singular values** $\sigma_1\ge\sigma_2\ge\dots\ge0$ (stretches). Keep only the top $k$ singular values ⇒ the best rank-$k$ approximation of $A$. Uses: image/data compression, noise removal, recommender systems, embedding analysis, LoRA ($W + \Delta W$, with $\Delta W = BA$ low-rank), pseudo-inverse.
 
 ### 5.11 PCA — Principal Component Analysis
+
+> **🧠 Why does this exist? (plain words)**
+> Data often has hundreds of columns, but many are redundant (height in cm and in inches). PCA finds **the best "camera angle"** to photograph the data cloud: look along the direction where the cloud is **most spread out**, because spread = information. Imagine a cigar-shaped cloud of points in 3-D — one number (position along the cigar) captures most of it. The covariance matrix records how features vary together; its eigenvectors are the cloud's natural axes, and the eigenvalues say how much spread lies along each. Keep the top few axes, drop the rest.
 
 Goal: reduce dimension while keeping as much variance as possible.
 1. Centre the data (subtract the mean).
@@ -616,10 +812,21 @@ Goal: reduce dimension while keeping as much variance as possible.
 
 ### 6.1 Intuition: rate of change
 
+> **🧠 Why does calculus exist? (plain words — the car trip)**
+> A car's **odometer** tells you where you are; its **speedometer** tells you how fast the odometer is changing *right now*. The derivative is the speedometer.
+> - *Average* speed over a trip is easy: distance ÷ time.
+> - But "speed at this exact instant" seems impossible — at one instant no time passes and no distance is covered ($\frac00$!). Newton and Leibniz's trick: measure the average speed over a **tiny** interval $h$, then ask what that number *approaches* as $h$ shrinks towards zero. That "approaches" is a **limit**, and the result is the derivative.
+> - **Why AI needs it:** training asks *"if I nudge this one weight by a tiny amount, does the error go up or down, and by how much?"* That is exactly a derivative.
+
 - **Average rate of change** between two points: $\dfrac{f(x+h) - f(x)}{h}$ = slope of the *secant* line (like average speed).
 - **Instantaneous rate of change:** shrink the gap $h\to0$ → slope of the *tangent* line (like the speedometer reading).
 
 ### 6.2 Limits and the formal definition of derivative
+
+> **🧠 Why does the formula look like that? (plain words)**
+> $\dfrac{f(x+h)-f(x)}{h}$ is "(how much the output changed) ÷ (how much I nudged the input)" — a rise over a run, the slope of a short chord between two nearby points. Let $h\to0$ and the chord becomes the **tangent line** touching the curve at one point; its slope is the derivative.
+> **Why "slope = 0" means a minimum or maximum:** picture a ball at the bottom of a bowl — it is neither going up nor down, the ground is flat for an instant. That is why *to find the best value, set the derivative to zero* — the basis of all training.
+> **Why large derivative = sensitive:** a steep road means a small step forward changes your height a lot; a large derivative means a small change in the input changes the output a lot.
 
 $$\boxed{f'(x) = \frac{dy}{dx} = \lim_{h\to0}\frac{f(x+h) - f(x)}{h}}$$
 
@@ -643,6 +850,13 @@ At $x=3$ the slope is 6: if you nudge $x$ by a tiny $0.001$, $f$ changes by abou
 
 ### 6.3 Derivative table (memorise!)
 
+> **🧠 Why do these results look the way they do? (plain words)**
+> - **Constant → 0:** a number that never changes has zero speed of change.
+> - **Power rule $x^2\to2x$ — the square picture:** $x^2$ is the *area of a square of side $x$*. Grow the side by a tiny $h$: the area gains two thin strips (each $x\times h$) plus a microscopic corner $h^2$. Change $\approx 2xh$, so the rate is $2x$. For $x^3$ (a cube) you gain **three** faces, giving $3x^2$. In general $n$ faces' worth ⇒ $nx^{n-1}$.
+> - **$e^x\to e^x$:** $e^x$ is *the* function whose growth rate always equals its current size (the bank-interest story, §1.6).
+> - **$\ln x\to\frac1x$:** the log grows very fast near 0 and very slowly for large $x$ — its slope is big for small $x$ and tiny for big $x$, which is $\frac1x$. (Each extra unit matters less when you already have a lot.)
+> - **$\sin x\to\cos x$:** the point on the circle moves at constant speed, and its *velocity arrow is perpendicular to its position arrow*. The height's rate of change is therefore the horizontal coordinate: $\cos$. Likewise $\cos x\to-\sin x$ (the minus sign because moving to the right makes you slide back towards the middle).
+
 | $f(x)$ | $f'(x)$ |
 |---|---|
 | constant $c$ | $0$ |
@@ -665,6 +879,12 @@ At $x=3$ the slope is 6: if you nudge $x$ by a tiny $0.001$, $f$ changes by abou
 
 ### 6.4 Rules of differentiation
 
+> **🧠 Why do the rules look like that? (plain words)**
+> - **Sum rule:** if two things grow separately, their combined growth is the sum of the two growths.
+> - **Product rule $(fg)'=f'g+fg'$ — the rectangle picture:** a rectangle has area $f\times g$. If both sides grow slightly, the area gains **two thin strips**: one of size $f'\!\cdot g$ (the width grows) and one of size $f\cdot g'$ (the height grows) — plus a microscopic corner that is negligible. Hence $f'g+fg'$.
+> - **Quotient rule:** divide = multiply by the reciprocal; apply product and chain rules to $f\cdot\frac1g$.
+> - **Chain rule:** see §6.6 — the "gears" story.
+
 | Rule | Formula |
 |---|---|
 | Constant multiple | $(cf)' = cf'$ |
@@ -684,6 +904,13 @@ At $x=3$ the slope is 6: if you nudge $x$ by a tiny $0.001$, $f$ changes by abou
 
 ### 6.6 The chain rule — the single most important rule in deep learning
 
+> **🧠 Why does the chain rule work? (plain words)**
+> **Units cancel like fractions:** if petrol costs ₹100 per litre and your car uses 0.1 litre per km, the cost per km is $100\times0.1=10$ rupees per km:
+> $$\frac{\text{Rs}}{\text{km}}=\frac{\text{Rs}}{\text{litre}}\times\frac{\text{litre}}{\text{km}}$$
+> The chain rule $\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$ is the same: "how fast $y$ changes per $u$" times "how fast $u$ changes per $x$" gives "how fast $y$ changes per $x$". The $du$ "cancels".
+> **Gear picture:** gear A turns 3× faster than gear B, B turns 2× faster than C ⇒ A turns $3\times2=6\times$ faster than C. **Rates multiply along a chain.**
+> **Why this is the engine of deep learning:** a network is a long chain *weight → layer 1 → layer 2 → … → loss*. To learn how a weight in layer 1 affects the final loss, **multiply the sensitivities along the chain**. That multiplication, done backwards from the loss, is backpropagation.
+
 If $y = f(u)$ and $u = g(x)$ then
 
 $$\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}$$
@@ -695,6 +922,9 @@ For a longer chain $y = f(g(h(x)))$: $\;\dfrac{dy}{dx} = \dfrac{dy}{dg}\dfrac{dg
 A neural net is a long chain: input → layer 1 → layer 2 → … → loss. **Backpropagation is simply the chain rule applied from the loss backwards**, reusing intermediate results so all gradients cost about the same as one forward pass.
 
 ### 6.7 Higher derivatives and curvature
+
+> **🧠 Why look at a second derivative? (plain words)**
+> If position → speed is the first derivative, then speed → **acceleration** is the second. It tells you whether the slope itself is increasing or decreasing — the **bend** of the curve. Curving upward like a smile ($f''>0$) means you're at the bottom of a valley (a minimum); curving downward like a frown ($f''<0$) means the top of a hill (a maximum). In AI, large curvature means the loss landscape is steep and twisty, so big steps overshoot — which is why the learning rate must be small enough.
 
 $f''(x) = \dfrac{d^2y}{dx^2}$ = rate of change of the slope = **curvature** (acceleration vs. velocity).
 
@@ -708,12 +938,21 @@ This is "training" in one dimension: *find the $x$ where the slope is zero*.
 
 ### 6.8 Partial derivatives — many variables
 
+> **🧠 Why does this exist? (plain words)**
+> A real model's loss depends on **millions of weights at once**. A partial derivative asks about **one weight at a time while freezing all the others** — like a mixing desk with many knobs: turn one knob slightly, keep the others fixed, and listen to how the sound changes. Do this for every knob and you know how each one should be adjusted.
+
 When $f$ depends on several variables, e.g. loss $L(w_1, w_2, b)$, a **partial derivative** $\dfrac{\partial L}{\partial w_1}$ is the slope with respect to $w_1$ **holding all others constant**.
 
 *Example:* $f(x,y) = x^2y + 3y^3$.
 $\dfrac{\partial f}{\partial x} = 2xy,\quad \dfrac{\partial f}{\partial y} = x^2 + 9y^2.$
 
 ### 6.9 Gradient, Jacobian, Hessian
+
+> **🧠 Why does the gradient point uphill? (plain words)**
+> Stand on a foggy hillside. You can feel the slope in the east–west direction ($\partial f/\partial x$) and the north–south direction ($\partial f/\partial y$). Combine the two into one arrow — that is the **gradient** — and it points **straight up the steepest slope**.
+> **Why *steepest*, mathematically:** the slope in any direction $\mathbf u$ (a unit arrow) is $\nabla f\cdot\mathbf u=|\nabla f|\cos\theta$ (dot product, §4.3). This is biggest when $\cos\theta=1$, i.e. when you walk *exactly along* the gradient — and most negative when you walk exactly against it. So **$-\nabla f$ is the fastest way downhill**.
+> **Jacobian:** when a function has many outputs, the Jacobian is the table of "how each output reacts to each input" (a gradient for every output).
+> **Hessian:** the table of *curvatures* in every direction — tells you whether you're in a round bowl (steps work well), a long narrow valley (zig-zag), or on a saddle (a mountain pass: down in one direction, up in another).
 
 **Gradient** — stack all partials into a vector:
 
@@ -732,6 +971,16 @@ $$\nabla f = \begin{bmatrix}\dfrac{\partial f}{\partial x_1}\\ \vdots\\ \dfrac{\
 
 ### 6.10 Taylor series — approximating any function by polynomials
 
+> **🧠 Why does this exist? (plain words)**
+> Computers can only add and multiply, so how do they compute $\sin$, $e^x$ or $\ln$? By approximating them with **polynomials**. Taylor's idea: knowing a function's value *and all its derivatives at one point* lets you rebuild it nearby.
+> **The moving-car picture:** where will the car be after a short time $h$?
+> - Crudest guess: *where it is now* ($f$).
+> - Better: add *speed × time* ($f'h$).
+> - Better still: add *acceleration* correction ($\tfrac12f''h^2$) …
+> Each extra derivative adds one more level of detail. That is the Taylor series.
+> **Zoom-in picture:** zoom far enough into any smooth curve and it looks like a straight line (the tangent). **Gradient descent trusts exactly this straight-line view** (a first-order Taylor approximation) to decide which way is downhill — which is *why only small steps are safe*: the straight-line view is only valid close by.
+> **Handy consequence:** for small $x$, $\sin x\approx x$ and $e^x\approx1+x$ — engineers use these "small-angle" shortcuts constantly.
+
 $$f(x+h) \approx f(x) + f'(x)h + \frac{f''(x)}{2!}h^2 + \frac{f'''(x)}{3!}h^3 + \cdots$$
 
 Famous expansions (about 0):
@@ -747,6 +996,12 @@ $$\ln(1+x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots,\qquad \frac1{1-x} = 1 +
 - You can *verify* Euler's formula by adding the series of cos and $i\sin$ — you get the series of $e^{i\theta}$.
 
 ### 6.11 Derivatives of the key AI functions
+
+> **🧠 What do these derivatives tell us? (plain words)**
+> - **Sigmoid $\sigma'=\sigma(1-\sigma)$:** the slope is greatest in the middle (when the neuron is unsure, $\sigma=0.5$, slope $=0.25$) and almost flat at both ends (when it is very sure of 0 or 1). Flat means "nudging the weight changes nothing", so a saturated sigmoid **stops learning** — the *vanishing gradient*. Also, $\sigma(1-\sigma)$ is neat because it reuses the already-computed output $\sigma$, so backprop is cheap.
+> - **ReLU:** slope is exactly 1 for positive inputs (the signal passes through untouched) and 0 for negative ones (the neuron is "off"). Super cheap and never saturates on the positive side.
+> - **Squared error $\tfrac12(\hat y-y)^2\to\hat y-y$:** the push on the prediction equals **how wrong it is**. Bigger mistake ⇒ stronger correction.
+> - **Softmax + cross-entropy $\to p_i-y_i$:** the gradient is simply "what I predicted minus what was true" — like a teacher writing exactly how far off you were on each option. This clean result is why classification trains so smoothly.
 
 **Sigmoid** $\sigma(z) = \dfrac1{1+e^{-z}}$:
 $$\sigma'(z) = \sigma(z)\bigl(1-\sigma(z)\bigr)$$
@@ -767,6 +1022,13 @@ $$\frac{\partial L}{\partial z_i} = p_i - y_i$$
 **Linear layer** $z = \mathbf w\cdot\mathbf x + b$: $\dfrac{\partial z}{\partial w_i} = x_i$, $\dfrac{\partial z}{\partial b} = 1$, $\dfrac{\partial z}{\partial x_i} = w_i$.
 
 ### 6.12 Gradient descent — how AI learns
+
+> **🧠 Why walk downhill in small steps instead of just solving it? (plain words)**
+> - **Why not solve "gradient = 0" directly?** For a straight-line fit you can (the normal equation). For a network with billions of weights and curved layers, the equations are impossibly tangled. But **checking the local slope is always easy** — so we *walk* to the answer.
+> - **Why the minus sign:** the gradient points uphill, we want to go down, so we subtract it.
+> - **Why small steps (learning rate $\eta$):** the slope you measure is only true *right where you stand* (like a tangent). Take too big a stride and you leap over the valley and land higher up the other side, or even bounce out of control. Too tiny a stride and you reach the bottom after a century.
+> - **Why steps shrink on their own:** near the bottom the slope flattens, so $\eta\times\text{slope}$ becomes small automatically — a natural brake.
+> - **Everyday picture:** descending a foggy mountain by feeling the ground with your feet: feel the slope, step down, repeat.
 
 Define a **loss** $L(\mathbf w)$ measuring error. Repeat:
 
@@ -792,6 +1054,10 @@ Effect of $\eta$: too small ⇒ painfully slow; $\eta=1$ ⇒ $w$ flips $5\to-5\t
 
 ### 6.13 Backpropagation in plain words
 
+> **🧠 Why backwards? (plain words — the blame game)**
+> A factory has 50 stations in a row and the final product is defective. Who is to blame, and by how much? Start at the end and work backwards: *"the last station contributed this much of the error; given that, the station before it contributed that much…"* — each step multiplies by the local sensitivity (chain rule).
+> **Why one backward sweep is magical:** it hands you the blame for **every** weight at once, at about the cost of one forward pass. The alternative — wiggle each of a billion weights separately and re-run the network — would need a billion forward passes. Backprop made training deep networks feasible.
+
 1. **Forward pass:** compute outputs layer by layer and the loss; *save* intermediate values.
 2. **Backward pass:** start with $\partial L/\partial L=1$; for each layer going backwards multiply by its local derivative (chain rule) to get the gradient for that layer's inputs and weights.
 3. **Update:** gradient-descent step on every weight.
@@ -805,6 +1071,9 @@ A full numeric example is in **§14**.
 **Automatic differentiation (autograd):** PyTorch/TensorFlow/JAX record the computation graph and apply the chain rule for you — you never code derivatives by hand. Contrast: *numerical differentiation* $\frac{f(x+h)-f(x-h)}{2h}$ (slow, approximate, used to *check* gradients) and *symbolic differentiation* (expression swell).
 
 ### 6.14 Vanishing and exploding gradients (chain rule consequence)
+
+> **🧠 Why does this happen? (plain words)**
+> The chain rule *multiplies* many numbers. Multiply ten numbers that are each 0.25 (the maximum slope of a sigmoid): $0.25^{10}\approx0.000001$ — the learning signal reaching the first layers is a whisper. Multiply ten numbers that are each 3: $3^{10}=59{,}049$ — the signal screams. It is like the **telephone game** (message fades or distorts down a long chain) or **compound interest** (a tiny rate over many periods gives a huge change). The fixes (ReLU, residual connections, normalisation, good initialisation) all try to keep each multiplier close to 1.
 
 Backprop multiplies many local derivatives. If they are mostly $<1$ (sigmoid: ≤0.25) the product shrinks exponentially ⇒ early layers learn nothing. If mostly $>1$ it explodes. Remedies: ReLU/GELU, residual connections ($y=x+f(x)$ gives derivative $1+f'$), normalisation layers, careful initialisation (Xavier/He), gradient clipping.
 
@@ -826,6 +1095,10 @@ Backprop multiplies many local derivatives. If they are mostly $<1$ (sigmoid: �
 *(You mostly need the **ideas** — AI frameworks rarely integrate symbolically — but integrals underlie all of probability.)*
 
 ### 7.1 Two views of an integral
+
+> **🧠 Why does this exist? (plain words)**
+> Reverse the car trip: you only have the **speedometer log** and want the distance travelled. Chop time into tiny slices; in each slice distance $\approx$ speed × slice-width (a thin rectangle). **Add up all the thin rectangles** and you get the area under the speed curve = total distance. Make the slices infinitely thin and that sum is the **integral**.
+> **Why integrals and derivatives are opposites (Fundamental Theorem):** the speedometer is the *rate of change* of the odometer; the odometer is the *accumulation* of the speedometer. So to compute an area, find a function whose slope is your curve (an antiderivative) and subtract its values at the two ends. In short: **derivative = "rate of change", integral = "total accumulated".**
 
 1. **Anti-derivative (reverse of differentiation):** $\int f(x)\,dx = F(x) + C$ where $F' = f$.
 2. **Area under a curve:** $\displaystyle\int_a^b f(x)\,dx$ = the signed area between the curve and the x-axis from $a$ to $b$ — the limit of a Riemann sum $\sum f(x_i)\Delta x$ as $\Delta x\to0$.
@@ -850,6 +1123,12 @@ $$\int_a^b f(x)\,dx = F(b) - F(a)$$
 | $\dfrac1{1+x^2}$ | $\arctan x + C$ |
 
 ### 7.3 Techniques
+
+> **🧠 Why these techniques? (plain words)**
+> - **Substitution** is the chain rule run backwards: if you spot a function and (a multiple of) its inner derivative, rename the inner part $u$ to simplify.
+> - **Integration by parts** is the product rule run backwards.
+> - **Why $\int e^{-x^2}dx=\sqrt\pi$ matters:** probability must add up to 100%, so the area under a bell curve has to equal exactly 1. The constant $\frac{1}{\sqrt{2\pi}\,\sigma}$ in the Gaussian formula is there only to *make the total area exactly 1*.
+> - **Why sines are "orthogonal":** over a whole cycle, $\sin(mx)\sin(nx)$ spends as much time positive as negative, so its average (integral) is zero — exactly like two perpendicular arrows having zero dot product. This is why Fourier analysis can pull out each frequency separately.
 
 - **Substitution** (reverse chain rule): $\int 2x\,e^{x^2}dx$, let $u=x^2$, $du=2x\,dx$ ⇒ $e^{x^2}+C$.
 - **Integration by parts** (reverse product rule): $\int u\,dv = uv - \int v\,du$.
@@ -881,6 +1160,15 @@ $\iint f(x,y)\,dx\,dy$ — volume under a surface. Used for joint probability di
 
 ### 8.1 Idea
 
+> **🧠 Why do differential equations exist? (plain words)**
+> Many laws of nature don't tell you the value directly — they tell you **how fast something changes depending on its current state**:
+> - A hot cup of tea cools *faster* when it is hotter (Newton's cooling).
+> - A capacitor discharges *faster* when it holds more charge.
+> - A population grows *faster* when it is larger.
+> - A spring pulls *harder* the more it is stretched.
+>
+> "Rate of change depends on the current value" **is** a differential equation. Solving it means predicting the whole future from the rule. Their solutions are exactly the exponentials and sines you met earlier, which is why $e^x$ and $\sin x$ are everywhere in engineering.
+
 An equation involving a function and its derivatives. You know these from RC/RL circuits and spring–mass systems.
 
 ### 8.2 First-order linear (decay / growth)
@@ -897,6 +1185,9 @@ Characteristic equation $ms^2 + cs + k=0$ with roots $s=\sigma\pm j\omega$:
 - real negative roots → overdamped; repeated → critically damped; complex with negative real part → **oscillating decay**; positive real part → unstable. (Exactly the pole analysis of §9.6.)
 
 ### 8.4 Numerical solution — Euler's method
+
+> **🧠 Why does this exist? (plain words)**
+> Most real differential equations can't be solved with a neat formula. So **simulate**: stand where you are, look at the current slope (the equation tells you), take one small step in that direction, look at the new slope, repeat — like navigating by compass, correcting course every few steps. That is Euler's method. It is the *same idea* as gradient descent (follow the local slope in small steps) and as a residual network layer ($\mathbf h\leftarrow\mathbf h+f(\mathbf h)$: "current state plus a small update").
 
 $$y_{n+1} = y_n + \Delta t\cdot f(y_n, t_n)$$
 
@@ -923,6 +1214,9 @@ Partial differential equations (heat, wave, Navier–Stokes) govern physics. **P
 
 ### 9.1 Signals and systems — vocabulary
 
+> **🧠 Why "linear time-invariant" matters (plain words)**
+> Two promises make a system easy to understand: **linear** (double the input → double the output; two inputs together → the sum of their separate outputs) and **time-invariant** (clap in a hall today or tomorrow, the echo is identical). If both hold, you only need to **clap once** (the impulse) and record the echo ($h$). *Every* other input is just a pile of claps, so you can predict the response to anything. That one recording is the system's complete fingerprint — which leads directly to convolution.
+
 - **Signal:** a function of time (or space): audio $x(t)$, a stock price, an image $I(x,y)$, a token sequence $x[n]$.
 - **Continuous-time** $x(t)$ vs **discrete-time** $x[n]$ (sampled; all digital data is discrete).
 - **System:** something that maps an input signal to an output signal (a filter, an amplifier, a neural-network layer).
@@ -930,6 +1224,16 @@ Partial differential equations (heat, wave, Navier–Stokes) govern physics. **P
 - **Unit impulse** $\delta[n]$: 1 at $n=0$, 0 elsewhere. **Unit step** $u[n]$: 0 before 0, 1 from 0 onwards.
 
 ### 9.2 Convolution — the sliding, weighted sum
+
+> **🧠 Why does convolution exist? (plain words — the echo story)**
+> Clap once in a big hall: you hear the clap followed by a decaying echo pattern — call it $h$ (the **impulse response**). Now someone *speaks*. Speech is just a rapid series of tiny claps of different loudness. Each tiny clap produces its **own echo, delayed to when it happened and scaled to how loud it was**. What you actually hear is **all those delayed, scaled echoes added together**. That addition *is* convolution.
+> **Why the formula has "flip" ($h[n-k]$):** an input that arrived $k$ moments ago is now in the $(n-k)$-th step of its echo. So today's output uses the *latest* input with the *start* of the echo and the *oldest* input with the *late* part of the echo — which looks like the echo laid backwards (flipped) against the input. The flip is just bookkeeping for "how long ago".
+> **Everyday examples:**
+> - **Moving average / smoothing:** convolve with $[\tfrac13,\tfrac13,\tfrac13]$ — each output is the average of a point and its two neighbours.
+> - **Blur in photos:** each pixel becomes a weighted mix of its neighbours.
+> - **Reverb / echo effects** in audio.
+> **Why AI uses it:** to recognise a pattern (an edge, a letter, a beat) *wherever it appears*, slide a small detector across the data and score every position. That is a convolutional layer.
+> **Why the convolution theorem is so useful:** convolution is a lot of work ($N^2$), but in the frequency world it becomes simple multiplication (§9.4) — so you can do it quickly with the FFT.
 
 **Continuous:**
 
@@ -971,6 +1275,15 @@ So big convolutions are computed fast via FFT: FFT both, multiply, inverse FFT �
 
 ### 9.3 2-D convolution & Convolutional Neural Networks (CNNs)
 
+> **🧠 Why does a CNN look the way it does? (plain words)**
+> Three common-sense observations about pictures:
+> 1. **Meaning is local.** An eye is made of nearby pixels; you don't need pixel #1 and pixel #50,000 together to see an edge. → look through a **small window**.
+> 2. **The same pattern can appear anywhere.** A cat's ear in the top-left is the same ear as in the bottom-right. → use the **same detector everywhere** (weight sharing), which also slashes the number of parameters.
+> 3. **Simple things build complex things.** Edges → corners → eyes → faces. → **stack layers**.
+>
+> **Why an edge detector works:** an edge is a place where brightness changes quickly — *a derivative*. The Sobel kernel is just "right pixel minus left pixel" (a difference ≈ a slope). So calculus and convolution join hands.
+> **Why the output-size formula $\frac{W-K+2P}{S}+1$:** a $K$-wide window can start in $W-K+1$ positions along a row of width $W$; padding adds extra room, stride skips positions.
+
 Slide a small **kernel/filter** over an image; at each position take the dot product of the kernel with the patch underneath:
 
 $$(I * K)[i,j] = \sum_{m}\sum_{n}I[i+m,\,j+n]\;K[m,n]$$
@@ -995,6 +1308,13 @@ Edge detection is differentiation — calculus meets convolution! In a CNN **the
 - **Transposed convolution** upsamples (U-Net, GAN generators, diffusion UNets).
 
 ### 9.4 Fourier analysis — time ↔ frequency
+
+> **🧠 Why does Fourier analysis exist? (plain words)**
+> **A prism splits white light into its pure colours. A Fourier transform splits a signal into its pure tones.** Press a piano chord: the sound wave is a messy squiggle, yet your ear hears three separate notes. Fourier is the maths that does what your ear does — it tells you *which frequencies are present and how strongly*.
+> **Why sines and cosines?** They are the only wave shapes that pass through any linear time-invariant system unchanged in *shape* — they just come out scaled and shifted. So you can analyse a complicated signal by (1) splitting it into pure tones, (2) seeing what the system does to each tone (a simple multiplication), (3) adding them back. Heavy calculus becomes simple arithmetic.
+> **Why "multiply by $e^{-j\omega t}$ and integrate" extracts a frequency:** it's a **similarity test** (a dot product, §4.3) between the signal and a pure tone of frequency $\omega$. If the signal contains that tone, the product keeps the same sign and the integral grows large; if not, positive and negative parts cancel and the integral is near zero (the orthogonality of §7.3).
+> **Why Nyquist ($f_s>2f_{max}$):** you need at least two snapshots per wave cycle to know it's a wave. Film cameras sample at ~24 frames/s, so a fast-spinning wagon wheel appears to rotate *backwards* — that illusion is **aliasing**.
+> **Why the FFT:** the plain DFT redoes the same sub-calculations over and over; the FFT reuses them (divide-and-conquer), dropping the cost from $N^2$ to $N\log N$ — what makes real-time audio and spectrograms possible.
 
 **Fourier series** (periodic signals): any periodic function = sum of harmonics
 
@@ -1024,6 +1344,13 @@ The **FFT** computes it in $O(N\log N)$ instead of $O(N^2)$.
 **Where AI uses Fourier:** speech recognition & TTS, music generation, radar/ECG/vibration analysis, **FFT-based fast convolution**, spectral normalisation, Fourier features for coordinate networks / NeRF ($\sin,\cos$ of positions), FNet (replace attention by FFT), Fourier Neural Operators for PDEs, positional encodings (§2.10).
 
 ### 9.5 Laplace transform — your old friend from circuit analysis
+
+> **🧠 Why does the Laplace transform exist? (plain words)**
+> **Problem:** engineers had to solve differential equations for circuits and machines (derivatives and integrals everywhere) — painful.
+> **Trick:** pick a "language" in which calculus becomes **algebra**. Exponentials $e^{st}$ have a magical property: differentiating them just multiplies by $s$ ($\frac{d}{dt}e^{st}=s\,e^{st}$). So in the "$s$-world", **differentiate = multiply by $s$** and **integrate = divide by $s$**. A differential equation turns into an ordinary algebra equation; solve it, then translate back with the table.
+> **Why $e^{-st}$ with a complex $s=\sigma+j\omega$ (and not just Fourier's $j\omega$)?** Fourier needs signals that eventually settle; a growing signal like $e^{2t}$ never settles, so its integral blows up. The extra factor $e^{-\sigma t}$ acts as a **damping brake** that tames growing signals so the integral converges. Think of $s$ as a 2-D dial: $\sigma$ = how fast things grow/decay, $\omega$ = how fast they oscillate. It also neatly includes **initial conditions** (the $-f(0)$ term).
+> **Why convolution becomes multiplication:** the transform of an "echo-sum" is the product of transforms — so chained systems in a block diagram simply multiply their transfer functions.
+> **Why the transform table is useful:** you rarely do the integral yourself — you recognise patterns ($\frac1{s+a}\leftrightarrow e^{-at}$), like using a dictionary.
 
 $$F(s) = \mathcal L\{f(t)\} = \int_{0}^{\infty}f(t)\,e^{-st}\,dt,\qquad s=\sigma+j\omega\ \text{(complex)}$$
 
@@ -1063,6 +1390,15 @@ Fourier is the special case $s=j\omega$ (vertical axis). The extra $e^{-\sigma t
 
 ### 9.6 Transfer function, poles & zeros, stability
 
+> **🧠 Why poles? (plain words — tapping a wine glass)**
+> Tap a wine glass: it *rings* at a particular pitch for a particular time, then fades. That ringing behaviour is the glass's **natural response**, and it is determined by the system itself, not by how you tapped it. **Poles are the mathematical description of that natural ringing:**
+> - the **imaginary part** of a pole = the pitch (oscillation frequency);
+> - the **real part** = how fast the ringing dies (negative) or grows (positive).
+>
+> **Why left half-plane = stable:** a pole at $s=-a$ gives a response $e^{-at}$, which decays. A pole at $s=+a$ gives $e^{+at}$, which explodes. So "all poles on the left" = "every natural response dies out" = stable.
+> **Why the transfer function $H(s)$ is handy:** it is the system's fingerprint in one fraction. Multiply by the input's transform to get the output's transform — no differential equation needed. Zeros are frequencies the system blocks; poles are frequencies it "resonates" at.
+> **Link to AI:** the same stability test applies to the eigenvalues of an RNN or state-space model's matrix.
+
 $$H(s) = \frac{Y(s)}{X(s)} = \mathcal L\{h(t)\}$$
 
 - **Poles:** roots of the denominator; **zeros:** roots of the numerator.
@@ -1080,6 +1416,9 @@ CNN blur ≈ low-pass; CNN edge detector ≈ high-pass.
 
 ### 9.7 Z-transform (discrete-time Laplace)
 
+> **🧠 Why does this exist? (plain words)**
+> Computers don't see continuous time; they see **ticks** (samples). The Z-transform is Laplace for data that arrives tick by tick. In it, **$z^{-1}$ means "one tick ago"** (a delay), so a rule like "today's output = $a\times$ yesterday's output + today's input" becomes a neat fraction. Stability changes from "poles in the left half-plane" to "poles **inside the unit circle**" (i.e. $|a|<1$, so the old value shrinks each tick instead of growing). Running averages in optimisers (momentum, Adam) are exactly this one-tick-memory filter.
+
 $$X(z) = \sum_{n=-\infty}^{\infty}x[n]z^{-n},\qquad z = e^{sT}$$
 
 - A delay by one sample is multiplication by $z^{-1}$.
@@ -1088,6 +1427,10 @@ $$X(z) = \sum_{n=-\infty}^{\infty}x[n]z^{-n},\qquad z = e^{sT}$$
 - FIR filter ⇔ convolution with a finite kernel (CNN); IIR filter ⇔ recurrence (RNN).
 
 ### 9.8 State-space models — how modern signal theory is back in LLMs
+
+> **🧠 Why does this exist? (plain words)**
+> A **state** $\mathbf h$ is a *notebook of everything the system remembers about the past*. At each step: (1) the notebook is updated — old notes fade according to $A$ and the new input is written in via $B$; (2) the answer is read from the notebook via $C$. This compact "memory + update rule" lets control engineers handle multi-input, multi-output systems that single transfer functions struggle with.
+> **Why it is back in AI:** Transformers compare every word with every other word, so cost grows with the *square* of the text length. A state-space model carries a fixed-size notebook along, so cost grows **linearly** — long documents, audio and DNA become affordable. It can be computed as a step-by-step recurrence (cheap when generating) or unrolled into one big convolution (fast when training in parallel). Mamba additionally lets the model decide *what to write in and what to forget* depending on the input.
 
 Control engineers' standard form:
 
@@ -1128,6 +1471,12 @@ AI is about **uncertainty**: models output probabilities, are trained on noisy d
 
 ### 10.2 Conditional probability, independence, Bayes' theorem
 
+> **🧠 Why does Bayes' theorem exist? (plain words — "update your belief")**
+> Probability starts as a *belief*. When new evidence arrives, a rational person **updates** the belief. Bayes' theorem says exactly how.
+> **Use plain counts, not formulas.** Take 10,000 people: 1% are sick → **100 sick, 9,900 healthy**. The test catches 90% of sick people → **90** sick people test positive. It wrongly flags 5% of healthy people → $0.05\times9{,}900=$ **495** healthy people test positive. Among all **585** positives only 90 are really sick: $90/585=15.4\%$. That's the same answer as the formula, but now it makes sense: *there are so many healthy people that even a small false-alarm rate produces more false alarms than true cases.*
+> **Why conditional probability $P(A|B)$ is a ratio:** once you know $B$ happened, the *universe shrinks* to just the $B$ cases, and you ask what fraction of them also have $A$.
+> **Why AI cares:** a model's output is "probability of the answer given the input". Spam filters, medical models, and Kalman filters (GPS tracking) are all repeated belief-updating.
+
 $$P(A\mid B) = \frac{P(A\cap B)}{P(B)},\qquad A,B\ \text{independent}\iff P(A\cap B)=P(A)P(B)$$
 
 $$\boxed{P(A\mid B) = \frac{P(B\mid A)\,P(A)}{P(B)}}\qquad\text{(Bayes)}$$
@@ -1140,6 +1489,12 @@ Only **15.4%**, despite the "90% accurate" test! (Rare events + imperfect tests.
 
 ### 10.3 Random variables & distributions
 
+> **🧠 Why these definitions? (plain words)**
+> - **Expected value** = the **long-run average**: roll a die a million times and the average approaches 3.5. Each outcome is weighted by how often it occurs (it is the "centre of mass" of the probabilities).
+> - **Variance** = the average *squared* distance from the mean — a measure of **spread**. *Why squared and not just the distance?* (1) Plain distances above and below the mean cancel to zero; squaring makes everything positive. (2) It punishes big deviations more than small ones. (3) It is smooth and easy to differentiate (the absolute value has a sharp corner). (4) For independent quantities variances simply **add** — it's Pythagoras for randomness.
+> - **Standard deviation** = square root of variance, so it's back in the *same units* as the data (metres, not metres²).
+> - **Covariance / correlation:** do two things move together? Correlation is just cosine similarity of the mean-centred data, scaled to $[-1,1]$.
+
 - **Discrete** r.v. → PMF $P(X=x)$. **Continuous** r.v. → PDF $p(x)$ (area under it = probability). CDF $F(x) = P(X\le x)$.
 - **Expected value:** $\mathbb E[X] = \sum xP(x)$ or $\int x\,p(x)dx$. Linear: $\mathbb E[aX+bY] = a\mathbb E[X]+b\mathbb E[Y]$.
 - **Variance:** $\operatorname{Var}(X) = \mathbb E[(X-\mu)^2] = \mathbb E[X^2]-\mu^2$; **standard deviation** $\sigma=\sqrt{\operatorname{Var}}$.
@@ -1148,6 +1503,11 @@ Only **15.4%**, despite the "90% accurate" test! (Rare events + imperfect tests.
 - Useful: $\operatorname{Var}(aX+b) = a^2\operatorname{Var}(X)$; for independent $X,Y$: $\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y$.
 
 ### 10.4 Important distributions
+
+> **🧠 Why is the Gaussian (bell curve) everywhere? (plain words)**
+> Picture a **bean machine** (Galton board): each bean bounces left or right at every peg. One bounce is random, but after many bounces the beans pile up in a **bell shape**. That is the **Central Limit Theorem**: *whenever many small, independent random effects add up, the total is bell-shaped* — regardless of the individual effects. Measurement errors, noise in a sensor, heights of people: all are sums of countless tiny causes, so they look Gaussian.
+> **Why $e^{-x^2/2}$?** It is smooth, symmetric, falls off very fast, and is the *least-assuming* distribution you can pick when all you know is a mean and a spread. The $\frac1{\sqrt{2\pi}\sigma}$ is only a scaling so the total area is 1 (§7.3).
+> **Other distributions in one line:** Bernoulli = one coin flip; Binomial = number of heads in $n$ flips; Categorical = a loaded die (an LLM's next-word probabilities); Poisson = number of rare events per hour (calls to a helpdesk); Uniform = "every outcome equally likely".
 
 | Distribution | Formula | AI use |
 |---|---|---|
@@ -1165,6 +1525,13 @@ Only **15.4%**, despite the "90% accurate" test! (Rare events + imperfect tests.
 **Central Limit Theorem:** the average of many independent random variables tends to a Gaussian regardless of the original distribution. **Law of Large Numbers:** sample mean → true mean. Together they justify mini-batch averaging and why the Gaussian is everywhere.
 
 ### 10.5 Maximum Likelihood Estimation (MLE) — where loss functions come from
+
+> **🧠 Why does this exist? (plain words — the detective)**
+> You see the data; you must guess which model settings produced it. Detective logic: *pick the settings under which the observed data would have been **least surprising***. That is maximum likelihood.
+> **Why we take the log:** the probability of the whole dataset is a product of thousands of small numbers (it would underflow to 0). The log turns the product into a sum, and since log is increasing, the best settings don't change.
+> **Where MSE comes from (the big reveal):** assume each measurement = truth + Gaussian noise. The Gaussian probability is $\propto e^{-(\text{error})^2/2\sigma^2}$; its negative log is $\propto(\text{error})^2$. So *maximising likelihood = minimising squared error*. MSE isn't arbitrary — it is the right loss **if noise is bell-shaped**.
+> **Where cross-entropy comes from:** for yes/no or multi-class outputs the likelihood is the probability the model assigned to the true class; its negative log is $-\ln p$ — cross-entropy.
+> **Where regularisation comes from:** add a prior belief that weights are probably small (Gaussian prior ⇒ L2 penalty; "most are exactly zero" Laplace prior ⇒ L1).
 
 Choose parameters $\theta$ that make the observed data most probable:
 
@@ -1189,6 +1556,11 @@ Equivalent to **minimising the negative log-likelihood**:
 
 ### 11.1 Entropy — average surprise
 
+> **🧠 Why does this exist? (plain words — Twenty Questions)**
+> Entropy measures **how many yes/no questions, on average, you need to ask to learn the outcome.** A fair coin: 1 question (1 bit). A coin that always lands heads: 0 questions — no surprise. A fair 8-sided die: 3 questions (heads/tails-style halving: $\log_28=3$).
+> **Why a logarithm?** Information from two *independent* events should **add** (learning two separate facts = both amounts of information), but their probabilities **multiply**. The only function that turns multiplication into addition is the log. And rare events are more informative (surprising), hence $-\log p$.
+> **So entropy = the average surprise.** Maximum when everything is equally likely (you know nothing), minimum when the outcome is certain.
+
 Surprise of an event: $-\log_2P(x)$ bits (rare ⇒ more surprising).
 
 $$H(P) = -\sum_xP(x)\log P(x)$$
@@ -1197,6 +1569,9 @@ $$H(P) = -\sum_xP(x)\log P(x)$$
 - Uniform over $K$ classes: $H=\log K$ (the maximum).
 
 ### 11.2 Cross-entropy
+
+> **🧠 Why does this exist? (plain words)**
+> Suppose reality follows distribution $P$ but you *believe* it follows $Q$. Cross-entropy is **your average surprise when reality (P) keeps producing events and you judge them with your beliefs (Q)**. If your beliefs match reality, you are surprised only as much as is unavoidable (the entropy). If your beliefs are wrong, you are surprised **more**. For classification the truth is "this is a cat" (probability 1 for cat). Your surprise is then just $-\ln(\text{probability you gave to "cat"})$. Confident and right → almost no surprise; confident and wrong → huge surprise. Training = **teaching the model to be less surprised by reality**.
 
 $$H(P,Q) = -\sum_xP(x)\ln Q(x)$$
 
@@ -1217,6 +1592,9 @@ Confident-and-wrong is punished brutally. For an LLM, *training = minimising the
 
 ### 11.3 KL divergence — "distance" between distributions
 
+> **🧠 Why does this exist? (plain words)**
+> KL divergence $=$ cross-entropy $-$ entropy $=$ **the extra surprise you suffer purely because your beliefs ($Q$) differ from reality ($P$)** — the "price of being wrong". It is never negative and is zero only when you are exactly right. It's not symmetric (so not a true distance): being sure of something that is actually rare costs more than the reverse. Used wherever we want one distribution kept close to another (VAEs, RLHF "don't drift too far from the original model", distillation).
+
 $$D_{KL}(P\|Q) = \sum_xP(x)\ln\frac{P(x)}{Q(x)} = H(P,Q) - H(P)\ \ge 0$$
 
 Zero only if $P=Q$; not symmetric. *Example:* $P=(0.5,0.5)$, $Q=(0.9,0.1)$ ⇒ $D_{KL}=0.5\ln\frac{0.5}{0.9}+0.5\ln\frac{0.5}{0.1}=0.511$ nats.
@@ -1225,6 +1603,14 @@ Used in: VAEs (regulariser), RLHF/PPO (stay close to the reference model), knowl
 **Mutual information** $I(X;Y)$ = how much knowing $X$ tells you about $Y$ (feature selection, contrastive learning/InfoNCE).
 
 ### 11.4 Softmax — turning scores into probabilities
+
+> **🧠 Why is softmax built with $e^{z}$? (plain words)**
+> A network ends with raw scores (**logits**) like $(2,\,1,\,0.1)$ — they can be negative and don't add up to 1. We need **probabilities: positive and summing to 1**. Recipe, step by step:
+> 1. **Make everything positive** — apply $e^{z}$ (always $>0$, keeps the ordering: bigger score ⇒ bigger value, and amplifies the gap).
+> 2. **Normalise** — divide each by the total so they sum to 1.
+>
+> *Why not just divide scores by their sum?* Negative scores would break it, and it wouldn't exaggerate the winner. *Why "soft"max?* A hard max would give 100% to the top score and 0% to the rest (not differentiable, no gradient to learn from); softmax is a smooth version: the leader gets the most probability but others keep a share.
+> **Temperature $T$:** dividing scores by $T$ before softmax is like a thermostat. Low $T$ → the favourite dominates (focused, predictable). High $T$ → probabilities even out (creative, random). It comes from physics: the Boltzmann distribution, where hot particles spread over many energy levels and cold ones sit in the lowest.
 
 $$\text{softmax}(\mathbf z)_i = \frac{e^{z_i}}{\sum_je^{z_j}}$$
 
@@ -1245,6 +1631,9 @@ Find parameters $\theta^*=\arg\min_\theta J(\theta)$ where $J$ = average loss + 
 
 ### 12.2 Convexity
 
+> **🧠 Why does this matter? (plain words)**
+> A **convex** landscape is a smooth **bowl**: wherever you start, going downhill ends at *the* bottom. A **non-convex** landscape is a mountain range with many valleys: going downhill may land you in a small local dip, not the deepest valley. Linear/logistic regression are bowls (guaranteed answer); deep networks are mountain ranges — yet in practice gradient descent finds good-enough valleys.
+
 A function is **convex** if the line segment between any two points on its graph lies above the graph (bowl shape; $f''\ge0$, Hessian positive semidefinite). Convex ⇒ every local minimum is the global minimum (linear regression, logistic regression, SVM). Deep networks are **non-convex** (many saddle points and flat regions) yet gradient methods work remarkably well.
 
 ### 12.3 Gradient descent variants
@@ -1258,6 +1647,14 @@ A function is **convex** if the line segment between any two points on its graph
 An **epoch** = one pass over the data; **iteration** = one weight update.
 
 ### 12.4 Momentum, RMSProp, Adam
+
+> **🧠 Why were these invented? (plain words)**
+> Plain gradient descent has two annoying habits: it **zig-zags** across narrow valleys and it uses **one step size for every weight**.
+> - **Momentum — a heavy ball rolling downhill.** A ball doesn't change direction every time the ground wiggles; it builds speed along a consistent slope and averages out the side-to-side jitters. The velocity $\mathbf v$ is a running average of past gradients (a low-pass filter, §9.7), so steady directions accelerate and zig-zags cancel.
+> - **RMSProp — a custom stride for each weight.** A weight with huge, noisy gradients should take careful small steps; a weight with tiny gradients can afford bigger steps. So divide each step by the recent typical size (RMS) of that weight's gradient.
+> - **Adam = momentum + RMSProp together.** The $\hat m,\hat v$ "hats" are a **bias correction**: both averages start at zero, so early on they under-estimate the truth; dividing by $1-\beta^t$ fixes this.
+> - **Warm-up & decay schedules:** start with small steps while estimates are unreliable, then shrink the step later to settle gently into the valley (like parking a car: fast on the highway, slow at the end).
+> - **Gradient clipping:** if the slope is absurdly steep, cap the step so one bad batch can't fling the weights away.
 
 **Momentum** (heavy-ball physics, a low-pass filter on gradients):
 
@@ -1280,9 +1677,20 @@ Newton: $\mathbf w\leftarrow\mathbf w - H^{-1}\nabla L$ (fast convergence near a
 
 ### 12.6 Constrained optimisation — Lagrange multipliers
 
+> **🧠 Why does this exist? (plain words — the hiking trail)**
+> You want the **lowest point**, but you must stay **on a given trail** (the constraint). On the trail, you've reached the lowest point when the trail runs **parallel to the contour lines** — if it crossed a contour you could slide a bit further along the trail and go lower. Contour lines are perpendicular to the gradient of $f$, and the trail is perpendicular to the gradient of $g$; "trail parallel to contour" means *the two gradients point the same way*: $\nabla f=-\lambda\nabla g$. The multiplier $\lambda$ is just the proportionality constant — and it also tells you the "price" of the constraint (how much better you could do if the rules were relaxed a little).
+
 Minimise $f(\mathbf x)$ subject to $g(\mathbf x)=0$: form $\mathcal L = f + \lambda g$ and set all $\partial\mathcal L/\partial x_i = 0,\ \partial\mathcal L/\partial\lambda=0$. At the optimum $\nabla f\parallel\nabla g$. Used in SVM derivation, PCA derivation (maximise variance subject to $\|\mathbf w\|=1$ ⇒ eigenvalue problem!), maximum-entropy, and constrained RL.
 
 ### 12.7 Over-fitting, bias–variance and regularisation
+
+> **🧠 Why does this exist? (plain words)**
+> **Over-fitting = a student who memorises last year's exam answers** instead of understanding the subject: perfect on the practice paper, hopeless on a new one. A model with too much freedom memorises the noise in the training data.
+> - **Bias–variance:** a too-simple model is consistently wrong in the same way (*bias*); a too-flexible model changes wildly with each new sample (*variance*). The goal is the sweet spot between them.
+> - **Regularisation = a penalty for complexity (Occam's razor: prefer the simpler explanation).**
+>   - **L2 / weight decay** adds $\lambda\sum w^2$ — large weights make a model wiggle wildly (steep slopes), so keeping them small keeps the curve smooth. Each step also nudges every weight slightly toward 0 (hence "decay").
+>   - **L1** adds $\lambda\sum|w|$ — its "diamond" shape has pointy corners on the axes, so the optimum often lands exactly on an axis, making many weights **exactly zero** (automatic feature selection).
+> - **Dropout** randomly switches neurons off during training so no single neuron can be relied upon. **Early stopping** simply stops training when validation error starts rising. **Data augmentation** gives the student more varied practice problems.
 
 - **Under-fit** (high bias): model too simple. **Over-fit** (high variance): memorises noise.
 - $\text{Error} = \text{Bias}^2 + \text{Variance} + \text{Irreducible noise}$.
@@ -1291,6 +1699,9 @@ Minimise $f(\mathbf x)$ subject to $g(\mathbf x)=0$: form $\mathcal L = f + \lam
 - **Dropout**, **early stopping**, **data augmentation**, **more data**, **batch/layer normalisation** (z-score of activations).
 
 ### 12.8 Initialisation
+
+> **🧠 Why does the starting point matter? (plain words)**
+> If every layer slightly *amplifies* the signal (say ×2), after 50 layers it is $2^{50}\approx10^{15}$ times bigger — it blows up. If every layer slightly shrinks it (×0.5), it fades to nothing. Initialisation picks starting weights whose **variance keeps the signal roughly the same size from layer to layer** (using the variance rules of §10.3: adding $n$ independent terms multiplies variance by $n$, so scale each weight's variance by $\frac1n$ or $\frac2n$). Also, starting weights must be **random and different**; if all were identical, all neurons would learn the same thing forever.
 
 Choose initial weights with variance $\sim\frac{2}{n_{in}}$ (He, for ReLU) or $\frac{2}{n_{in}+n_{out}}$ (Xavier, for tanh/sigmoid) so signals and gradients neither vanish nor explode — direct consequence of the variance rules in §10.3.
 
@@ -1306,6 +1717,14 @@ A layer = many neurons = a matrix multiply (§5.3). A deep network = composition
 
 ### 13.2 Activation functions
 
+> **🧠 Why each one exists? (plain words)**
+> An activation is a **gate** deciding how much of a neuron's signal to let through — and (crucially) it adds the *bend* that makes depth useful (§1.11).
+> - **Sigmoid:** a smooth switch from 0 to 1 — "how likely?". Natural for yes/no probabilities; weak for deep hidden layers because it saturates (flat ends ⇒ vanishing gradient).
+> - **Tanh:** the same S-shape but centred on 0 (from −1 to +1), so signals can be positive or negative.
+> - **ReLU = max(0, z):** "if the evidence is negative, stay silent; otherwise pass it on unchanged." Dirt-cheap, doesn't saturate for positive values — that's why deep nets became trainable.
+> - **Leaky ReLU:** lets a *trickle* through when negative so a neuron can't die permanently.
+> - **GELU / SiLU:** smooth versions of ReLU: instead of a hard cut-off at 0, the signal is multiplied by "how likely is this value to be significant" ($z\cdot\Phi(z)$ or $z\cdot\sigma(z)$). The smooth curve gives nicer gradients, which large Transformers like.
+
 | Name | Formula | Range | Derivative | Notes |
 |---|---|---|---|---|
 | **Sigmoid** | $\dfrac1{1+e^{-z}}$ | (0,1) | $\sigma(1-\sigma)$ | probabilities; vanishing gradient |
@@ -1320,6 +1739,14 @@ A layer = many neurons = a matrix multiply (§5.3). A deep network = composition
 
 ### 13.3 Loss functions
 
+> **🧠 Why these shapes? (plain words)**
+> A loss is a **report card**: one number saying how badly the model did, which training tries to reduce.
+> - **MSE (squared error):** squaring makes every error positive, punishes big misses much more than small ones (error 10 costs 100; error 1 costs 1), and gives a smooth bowl whose slope is simply proportional to the error — easy to descend. It is the right choice if noise is bell-shaped (§10.5). Downside: a single wild outlier dominates ⇒ MAE or Huber when data has outliers.
+> - **Cross-entropy:** for classification; "−ln(probability given to the right answer)". Being confidently wrong is punished brutally; being right costs almost nothing.
+> - **Binary cross-entropy:** the same, for two classes ($y\ln\hat y+(1-y)\ln(1-\hat y)$ picks the right term automatically).
+> - **Hinge:** "I only care that the correct class wins by a safe margin; after that, no more reward."
+> - **Contrastive / triplet:** "pull similar things together, push different things apart" (using cosine similarity).
+
 | Task | Loss | Formula |
 |---|---|---|
 | Regression | **MSE** | $\frac1n\sum(y-\hat y)^2$ |
@@ -1333,6 +1760,19 @@ A layer = many neurons = a matrix multiply (§5.3). A deep network = composition
 
 ### 13.4 Attention — the Transformer's core formula
 
+> **🧠 Why does attention look like this? (plain words — the library)**
+> Imagine looking for books in a library:
+> - **Query $Q$** = what you are looking for ("books about cooking").
+> - **Key $K$** = the label on each book's spine.
+> - **Value $V$** = the actual content of each book.
+>
+> **Step 1 — match:** compare your query with every label using a **dot product** ($QK^T$): high score = good match (§4.3).
+> **Step 2 — decide how much attention each gets:** **softmax** turns the scores into percentages that add to 100% (§11.4).
+> **Step 3 — read:** take a **weighted average of the contents** ($\times V$) — mostly the best-matching books, a little of the others.
+>
+> So a word "asks a question", every other word "advertises what it contains", and the word blends information from the most relevant ones — that's how "it" in *"The cat sat because **it** was tired"* learns to look at "cat".
+> **Why divide by $\sqrt{d_k}$?** A dot product adds up $d_k$ products, so its typical size grows like $\sqrt{d_k}$ (variances add, §10.3). Huge scores push softmax to an almost "all-or-nothing" answer, where gradients vanish (flat tails). Dividing by $\sqrt{d_k}$ keeps the scores at a comfortable size so softmax stays smooth and learnable.
+
 $$\text{Attention}(Q,K,V) = \text{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
 
 Every piece is something you already know:
@@ -1343,6 +1783,9 @@ Every piece is something you already know:
 - Plus positional information from $\sin/\cos$ (§2.10).
 
 ### 13.5 Normalisation
+
+> **🧠 Why does this exist? (plain words)**
+> Each layer's output feeds the next layer. If those numbers drift to huge or tiny values, learning becomes unstable — like trying to read a graph whose scale keeps changing. Normalisation applies the **z-score** (subtract the mean, divide by the standard deviation): "re-centre at 0 and re-scale to spread 1" before passing on. The learnable $\gamma,\beta$ then let the network undo this if a different scale is actually better. It makes training faster and allows larger learning rates.
 
 $$\hat x = \frac{x-\mu}{\sqrt{\sigma^2+\epsilon}},\qquad y = \gamma\hat x+\beta$$
 
